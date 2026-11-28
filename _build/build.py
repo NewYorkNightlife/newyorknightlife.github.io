@@ -342,10 +342,277 @@ def all_sources(v):
     return out
 
 
+def _geo_points():
+    path = ROOT / "data" / "venue_geo.json"
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {}
+    venues = data.get("venues") or {}
+    return venues if isinstance(venues, dict) else {}
+
+
+def _km(lat1, lng1, lat2, lng2):
+    import math
+    r = 6371.0
+    p1, p2 = math.radians(float(lat1)), math.radians(float(lat2))
+    dphi = math.radians(float(lat2) - float(lat1))
+    dlmb = math.radians(float(lng2) - float(lng1))
+    a = math.sin(dphi / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dlmb / 2) ** 2
+    return 2 * r * math.asin(min(1.0, math.sqrt(a)))
+
+
+def _night_span(v, now):
+    """The checked span for this New York evening. Event-only rooms have no fixed week."""
+    hours = v.get("hours") or {}
+    if hours.get("kind") != "fixed":
+        return None
+    week = hours.get("week") or {}
+    facts = events.night_facts(now)
+    key = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"][facts["begin"].weekday()]
+    span = week.get(key)
+    if not span or "-" not in str(span):
+        return None
+    return facts, span
+
+
+def _past_midnight(span):
+    end = str(span).split("-", 1)[1]
+    if end == "late" or ":" not in end:
+        return False
+    try:
+        hour, minute = (int(part) for part in end.split(":", 1))
+    except ValueError:
+        return False
+    return hour * 60 + minute > 24 * 60
+
+
+def _chip(label, value, late=False):
+    value = (value or "").strip()
+    if not value:
+        return ""
+    klass = "door-chip is-late" if late else "door-chip"
+    return (f'<li class="{klass}"><span class="door-k">{e(label)}</span>'
+            f'<span class="door-v">{e(value)}</span></li>')
+
+
+def door_chips(v, now):
+    """Glowing door facts. Empty fields are left off, not filled in."""
+    items = []
+    if v.get("status") == "closed":
+        items.append(_chip("Status", "Closed"))
+    elif v.get("status") == "unclear":
+        items.append(_chip("Status", "Status unclear"))
+    items.append(_chip("Cover", (v.get("cover") or {}).get("value")))
+    items.append(_chip("Dress", (v.get("dress") or {}).get("answer")))
+    items.append(_chip("Age", (v.get("age") or {}).get("value")))
+    if v.get("status") == "open":
+        found = _night_span(v, now)
+        if found:
+            facts, span = found
+            items.append(_chip("Tonight", f'{facts["short"]} {extras.span_text(span)}'))
+            if _past_midnight(span):
+                items.append(_chip("Late", "Open past midnight", late=True))
+    items = [item for item in items if item]
+    if not items:
+        return ""
+    return f'<ul class="door-chips">{"".join(items)}</ul>'
+
+
+def venue_hero(v, chips):
+    """Full-bleed photo, name, place, and the door chips. No photo, no hero image."""
+    name = v["name"]
+    hood = (v.get("neighborhood") or "").strip()
+    boro = (v.get("borough") or "").strip()
+    place = " · ".join(part for part in (hood, boro) if part)
+    kind = (v.get("type") or "").strip()
+    checked = (v.get("checked") or "").strip()
+    if not has_photo(v):
+        block = plate(v["slug"], name, " · ".join(part for part in (hood, kind) if part),
+                      area=hood, category=kind or "Nightlife")
+        return block + chips
+    photo = v.get("photo") or {}
+    lic, lurl = photo.get("license", ""), photo.get("license_url", "")
+    lic_html = f'<a href="{e(lurl)}" rel="license noopener">{e(lic)}</a>' if lurl else e(lic)
+    who = e(photo.get("credit", ""))
+    if photo.get("page"):
+        who = f'<a href="{e(photo["page"])}" rel="noopener">{who}</a>'
+    credit = (f'{who} · {lic_html} · resized and cropped by us'
+              + (f'. {e(photo["depicts"])}' if photo.get("depicts") else ""))
+    checked_html = ""
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", checked):
+        checked_html = (f'<p class="venue-checked">Checked on '
+                        f'<time datetime="{e(checked)}">{e(checked)}</time></p>')
+    type_html = f'<p class="eyebrow">{e(kind)}</p>' if kind else ""
+    place_html = f'<p class="venue-place">{e(place)}</p>' if place else ""
+    return (
+        f'<header class="plate photo venue-hero">{picture(v["slug"], "", "100vw", eager=True)}'
+        f'<div class="venue-hero-copy">{checked_html}{type_html}<h1>{e(name)}</h1>'
+        f'{place_html}{chips}</div></header>'
+        f'<p class="credit">Photo: {credit}</p>'
+    )
+
+
+def _event_rank(ev, v, here):
+    if ev.get("venue_slug") and ev.get("venue_slug") == v.get("slug"):
+        return 0
+    hood = (v.get("neighborhood") or "").strip().lower()
+    ev_hood = (ev.get("neighborhood") or "").strip().lower()
+    if hood and ev_hood and hood == ev_hood:
+        return 1
+    if here.get("lat") is not None and ev.get("lat") not in (None, "") and ev.get("lng") not in (None, ""):
+        try:
+            dist = _km(here["lat"], here["lng"], ev["lat"], ev["lng"])
+        except (TypeError, ValueError):
+            dist = None
+        if dist is not None and dist <= 2.5:
+            return 2
+    boro = (v.get("borough") or "").strip().lower()
+    ev_boro = (ev.get("borough") or "").strip().lower()
+    if boro and ev_boro and boro == ev_boro:
+        return 3
+    return None
+
+
+def tonight_here(v, now):
+    """Today's checked hours, plus up to three events from the feed that are actually nearby tonight."""
+    if v.get("status") != "open":
+        return ""
+    parts = []
+    found = _night_span(v, now)
+    if found:
+        facts, span = found
+        parts.append(
+            f'<p class="tonight-hours"><span class="door-k">{e(facts["long"])}</span>'
+            f'<time datetime="{e(facts["iso"])}">{e(facts["iso"])}</time>'
+            f' · {e(extras.span_text(span))}</p>'
+        )
+    begin, end = events.night_window(now)
+    here = _geo_points().get(v["slug"]) or {}
+    ranked = []
+    for ev in events.load_snapshot().get("events") or []:
+        start = events.parse_when(ev.get("start"))
+        title = (ev.get("title") or "").strip()
+        if not title or not start or not (begin <= start < end) or events.has_ended(ev, now, start):
+            continue
+        rank = _event_rank(ev, v, here)
+        if rank is None:
+            continue
+        ranked.append((rank, start.isoformat(), title, ev))
+    ranked.sort()
+    items = []
+    for _rank, _iso, title, ev in ranked[:3]:
+        when = present._when(ev)
+        where = " · ".join(
+            part for part in ((ev.get("venue_name") or "").strip(), (ev.get("borough") or "").strip()) if part)
+        meta = " · ".join(part for part in (when, where) if part)
+        href = (ev.get("url") or "").strip()
+        if href.startswith("https://"):
+            rel = ' rel="noopener" target="_blank"'
+        else:
+            href = u("/tonight/")
+            rel = ""
+        items.append(
+            f'<li><a href="{e(href)}"{rel}>{e(title)}</a>'
+            + (f'<span>{e(meta)}</span>' if meta else "") + "</li>"
+        )
+    if items:
+        parts.append(f'<ul class="tonight-events">{"".join(items)}</ul>')
+    if not parts:
+        return ""
+    return ('<section class="tonight-here" aria-labelledby="tonight-here">'
+            '<h2 id="tonight-here">Tonight here</h2>' + "".join(parts) + "</section>")
+
+
+def _nearby_venues(v, vs, limit=3):
+    geo = _geo_points()
+    here = geo.get(v["slug"]) or {}
+    hood = (v.get("neighborhood") or "").strip()
+    boro = (v.get("borough") or "").strip()
+    rows = []
+    for other in vs or []:
+        if other.get("slug") == v.get("slug") or other.get("status") == "closed":
+            continue
+        if not has_photo(other):
+            continue
+        same_hood = bool(hood) and (other.get("neighborhood") or "").strip() == hood
+        same_boro = bool(boro) and (other.get("borough") or "").strip() == boro
+        dist = None
+        point = geo.get(other["slug"]) or {}
+        if here.get("lat") is not None and point.get("lat") is not None:
+            try:
+                dist = _km(here["lat"], here["lng"], point["lat"], point["lng"])
+            except (TypeError, ValueError):
+                dist = None
+        if same_hood:
+            rank = 0
+        elif dist is not None and dist <= 2.0:
+            rank = 1
+        elif same_boro:
+            rank = 2
+        else:
+            continue
+        rows.append((rank, dist if dist is not None else 9999, (other.get("name") or "").lower(), other))
+    rows.sort()
+    return [row[3] for row in rows[:limit]]
+
+
+def nearby_map(v, vs):
+    """Up to three real-photo cards. A room with no photo is skipped, not drawn."""
+    cards = []
+    for other in _nearby_venues(v, vs, 3):
+        if not has_photo(other):
+            continue
+        place = " · ".join(
+            part for part in ((other.get("neighborhood") or "").strip(), (other.get("borough") or "").strip()) if part)
+        dress = ((other.get("dress") or {}).get("answer") or "").strip()
+        line = f'<span class="m">Dress: {e(dress)}</span>' if dress else ""
+        cards.append(
+            f'<a class="pcard nearby-card" href="{u("/venues/" + other["slug"] + ".html")}">'
+            f'<span class="pcard-media">{present.card_img(other["slug"], "")}</span>'
+            f'<span class="pcard-body"><span class="kicker">{e(place)}</span>'
+            f'<span class="t">{e(other["name"])}</span>{line}</span></a>'
+        )
+    if not cards:
+        return ""
+    return ('<section class="nearby-map" aria-labelledby="nearby-map">'
+            '<h2 id="nearby-map">Nearby on the Night Map</h2>'
+            f'<p class="small">Other checked rooms in this area. <a href="{u("/#night-map")}">Open the night map</a>.</p>'
+            f'<div class="pcards">{"".join(cards)}</div></section>')
+
+
+def business_node(v, path, answer, shot):
+    """BarOrPub / NightClub (both LocalBusiness) or Place. Description is the visible short answer."""
+    type_ = v.get("type") or ""
+    if v.get("status") in ("closed", "unclear"):
+        kind = "Place"
+    elif "club" in type_:
+        kind = "NightClub"
+    else:
+        kind = "BarOrPub"
+    node = {
+        "@context": "https://schema.org",
+        "@type": kind,
+        "name": v["name"],
+        "description": answer,
+        "url": SITE + path,
+    }
+    address = (v.get("address") or "").strip()
+    if address:
+        node["address"] = address
+    hours_spec = present.opening_hours(v)
+    if hours_spec and kind != "Place":
+        node["openingHoursSpecification"] = hours_spec
+    if shot:
+        node["image"] = SITE + f"/img/{v['slug']}.jpg"
+    return node
+
+
 def venue_page(v, vs=None):
     slug = v["slug"]
     path = f"/venues/{slug}.html"
-    checked = fmt_date(v.get("checked", "2026-10-18"))
+    checked_iso = v.get("checked", "2026-10-18")
+    checked = fmt_date(checked_iso)
     srcs = all_sources(v)
     dress = v.get("dress") or {}
     gi = v.get("getting_in") or {}
@@ -353,26 +620,16 @@ def venue_page(v, vs=None):
     hood = v.get("neighborhood", "")
     name = v["name"]
     closed = v.get("status") == "closed"
-
-    photo = v.get("photo") or {}
     shot = has_photo(v)
-    credit = None
-    if shot:
-        lic, lurl = photo.get("license", ""), photo.get("license_url", "")
-        lic_html = f'<a href="{e(lurl)}" rel="license noopener">{e(lic)}</a>' if lurl else e(lic)
-        who = e(photo.get("credit", ""))
-        if photo.get("page"):
-            who = f'<a href="{e(photo["page"])}" rel="noopener">{who}</a>'
-        credit = (f'{who} · {lic_html} · resized and cropped by us'
-                  + (f'. {e(photo["depicts"])}' if photo.get("depicts") else ""))
-    # The hero is decorative: the name is in the h1 right beside it and the
-    # credit sits underneath, so naming it again only doubles the announcement.
-    head_block = plate(slug, name, f"{e(hood)} · {e(type_)}", credit=credit, alt="",
-                       area=hood, category=type_ or "Nightlife")
+    now = events.local_now()
+    answer = present.short_answer(v)
+    # The hero photo is decorative: the name is the h1, and the credit sits under it.
+    head_block = venue_hero(v, door_chips(v, now))
+    lead = present.answer_box(answer) + tonight_here(v, now)
 
     if closed:
         body = f"""<div class="answer"><div class="label">Status</div><div class="value">Closed</div><p>{e(v.get('status_note', ''))}</p></div>
-<a class="stamp" href="#sources">Checked {checked} · {len(srcs)} sources<span class="go">Sources ↓</span></a>"""
+<a class="stamp" href="#sources">Checked on {e(checked_iso)} · {len(srcs)} sources<span class="go">Sources ↓</span></a>"""
     else:
         dchip = STATUS_CHIP.get(dress.get("status", ""), "")
         warn = ""
@@ -380,7 +637,7 @@ def venue_page(v, vs=None):
             warn = f'<div class="card" style="border:1px solid var(--bronze)"><b>Status unclear.</b> {e(v.get("status_note", ""))} Check the venue before heading out.</div>'
         body = warn + f"""<section class="answer" aria-labelledby="dc"><div class="label" id="dc">Dress code</div>
 <div class="value">{e(dress.get('answer') or 'Not found yet')}</div><p>{e(dress.get('detail', ''))}</p>{dchip}</section>
-<a class="stamp" href="#sources">Checked {checked} · {len(srcs)} sources · editor review pending<span class="go">Sources ↓</span></a>
+<a class="stamp" href="#sources">Checked on {e(checked_iso)} · {len(srcs)} sources · editor review pending<span class="go">Sources ↓</span></a>
 <dl class="facts">
 {fact('Age', v.get('age'), big=True)}
 {fact('Cover', v.get('cover'))}
@@ -404,17 +661,7 @@ def venue_page(v, vs=None):
             body += "<h2>Skip it if</h2><ul class=\"clean skip\">" + "".join(f"<li>{e(s)}</li>" for s in skip) + "</ul>"
 
     faqs = present.venue_faqs(v)
-    body += present.answer_box(present.short_answer(v))
     body += present.faq_html(faqs)
-    pool = [x for x in vs or [] if x["slug"] != slug and x.get("status") != "closed"]
-    same_h = sorted((x for x in pool if x.get("neighborhood") == v.get("neighborhood")), key=lambda x: x["name"].lower())
-    same_b = sorted((x for x in pool if x.get("borough") == v.get("borough") and x not in same_h), key=lambda x: x["name"].lower())
-    near = (same_h + same_b)[:3]
-    if near:
-        body += '<h2>Nearby</h2><div class="vlist">' + "".join(
-            vcard(x, f'{x.get("neighborhood", "")} · {x.get("borough", "")}',
-                  "Dress: " + e((x.get("dress") or {}).get("answer") or "not found yet"))
-            for x in near) + "</div>"
     mine = [ev for ev in (events.load_snapshot().get("events") or []) if ev.get("venue_slug") == slug][:4]
     if mine:
         body += present.events_html(
@@ -422,7 +669,7 @@ def venue_page(v, vs=None):
             "Matched from the daily event feed. Ticketmaster links go to that event's page.",
             "")
     body += f"""<h2 id="sources">Sources</h2>
-<p class="small">We checked these on {checked}. Facts change; confirm with the venue before you go. Something wrong at the door? <a href="mailto:hello@nynightlife.com?subject={urllib.parse.quote('Door report: ' + name)}">Tell us</a>.</p>
+<p class="small">We checked these on {e(checked_iso)}. Facts change; confirm with the venue before you go. Something wrong at the door? <a href="mailto:hello@nynightlife.com?subject={urllib.parse.quote('Door report: ' + name)}">Tell us</a>.</p>
 <ol class="sources">{''.join(f'<li><a href="{e(url)}" rel="nofollow noopener">{e(n)}</a></li>' for n, url in srcs) or '<li>No sources recorded yet.</li>'}</ol>
 <p class="small"><a href="{u('/venues/')}">← All venues</a> · <a href="{u('/guides/nyc-dress-codes.html')}">NYC dress codes</a> · <a href="{u('/guides/nyc-bar-closing-time.html')}">What time NYC bars close</a> · <a href="{u('/guides/under-21-nyc-bars-clubs.html')}">Under 21 in NYC</a> · <a href="{u('/tonight/')}">Open tonight</a></p>"""
 
@@ -434,10 +681,12 @@ def venue_page(v, vs=None):
         if v.get("address"):
             q = urllib.parse.quote(f"{name}, {v['address']}")
             btns += f'<a class="btn ghost" href="https://www.google.com/maps/search/?api=1&amp;query={q}" rel="noopener">Directions</a>'
-    bar = actions(btns, disclose=f"Checked {checked}", side_title="Go there") if btns else ""
+    bar = actions(btns, disclose=f"Checked on {e(checked_iso)}", side_title="Go there") if btns else ""
     if bar:
-        body = f'<div class="vgrid"><div class="vmain">{body}</div><div class="vside">{bar}</div></div>'
-    body = head_block + body
+        body = lead + f'<div class="vgrid"><div class="vmain">{body}</div><div class="vside">{bar}</div></div>'
+    else:
+        body = lead + body
+    body = head_block + body + nearby_map(v, vs)
     # Only a venue we believe is trading is marked up as a business; a closed or
     # unclear one is a plain Place, so the machine-readable page cannot say
     # "open" where the visible page says otherwise.
@@ -454,7 +703,8 @@ def venue_page(v, vs=None):
     schema = [{"@context": "https://schema.org", "@type": "WebPage", "name": f"{name}: dress code, age & how to get in",
               "url": SITE + path, "dateModified": v.get("checked"),
               "author": {"@type": "Person", "name": "Dan Herlehy"}, "about": about},
-             present.faq_schema(faqs)]
+             present.faq_schema(faqs),
+             business_node(v, path, answer, shot)]
     schema += [s for s in (present.event_schema(ev) for ev in mine) if s]
     if closed:
         desc = f"{name} ({hood}) has closed. {v.get('status_note', '')[:110]}".strip()
@@ -474,7 +724,7 @@ def venue_page(v, vs=None):
     if boro:
         crumbs.append((boro, "/venues/#" + re.sub(r"[^a-z0-9]+", "-", boro.lower()).strip("-")))
     crumbs.append((name, path))
-    write(path, page(title, desc, path, body, schema, "" if btns else "no-bar",
+    write(path, page(title, desc, path, body, schema, "venue-page" if btns else "venue-page no-bar",
                      image=f"/img/og/{slug}.jpg",   # make_og.py draws one per venue; check_output() enforces it
                      img_alt=f"{name}, {hood}: dress code, age and cover",
                      crumbs=crumbs, updated=v.get("checked"), crumb_label=name))

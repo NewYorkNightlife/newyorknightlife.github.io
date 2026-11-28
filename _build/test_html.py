@@ -325,8 +325,51 @@ def main():
     for vp in sorted((ROOT / "venues").glob("*.html")):
         if vp.name == "index.html":
             continue
-        if 'class="plate photo"' not in vp.read_text(encoding="utf-8"):
+        text = vp.read_text(encoding="utf-8")
+        if 'class="plate photo"' not in text:
             fail(f"{vp.name} has no photo plate")
+        if 'class="plate photo venue-hero"' not in text:
+            fail(f"{vp.name} missing the full-bleed venue hero")
+        if not re.search(r'Checked on <time datetime="(\d{4}-\d{2}-\d{2})">\1</time>', text):
+            fail(f"{vp.name} missing the checked ISO date")
+        if 'class="door-chips"' not in text:
+            fail(f"{vp.name} missing door-fact chips")
+        if 'class="short-answer"' not in text:
+            fail(f"{vp.name} missing the short answer")
+        if 'id="dc"' in text and text.find('class="short-answer"') > text.find('id="dc"'):
+            fail(f"{vp.name} short answer is below the dress block")
+        if 'class="tonight-here"' in text:
+            strip = text.split('class="tonight-here"', 1)[1].split("</section>", 1)[0]
+            if "tonight-hours" not in strip and "tonight-events" not in strip:
+                fail(f"{vp.name} shows an empty tonight strip")
+        if "Nearby on the Night Map" in text:
+            row = text.split("Nearby on the Night Map", 1)[1].split("</section>", 1)[0]
+            if "<img " not in row or "is-poster" in row:
+                fail(f"{vp.name} nearby row is not real photos")
+        visible = re.search(
+            r'<aside class="short-answer"[^>]*>\s*<p class="label">Short answer</p><p>(.*?)</p>',
+            text, re.S)
+        visible = html.unescape(visible.group(1)) if visible else ""
+        described = False
+        for raw in re.findall(r'<script type="application/ld\+json">(.*?)</script>', text, re.S):
+            try:
+                data = json.loads(raw)
+            except json.JSONDecodeError:
+                fail(f"{vp.name} JSON-LD does not parse")
+                continue
+            for item in (data if isinstance(data, list) else [data]):
+                if not isinstance(item, dict):
+                    continue
+                if item.get("@type") in ("BarOrPub", "NightClub", "Place") and "description" in item:
+                    described = True
+                    if item.get("description") != visible:
+                        fail(f"{vp.name} JSON-LD description does not match the short answer")
+                    if item.get("@type") == "Place" and item.get("openingHoursSpecification"):
+                        fail(f"{vp.name} marks a closed or unclear place as open")
+        if not described:
+            fail(f"{vp.name} missing BarOrPub, NightClub, or Place JSON-LD")
+        if "FAQPage" not in text:
+            fail(f"{vp.name} missing FAQ JSON-LD")
     for hp in ROOT.rglob("*.html"):
         if "_build" in hp.parts or ".git" in hp.parts:
             continue
