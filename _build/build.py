@@ -446,9 +446,9 @@ def venue_hero(v, chips):
     type_html = f'<p class="eyebrow">{e(kind)}</p>' if kind else ""
     place_html = f'<p class="venue-place">{e(place)}</p>' if place else ""
     return (
-        f'<header class="plate photo venue-hero">{picture(v["slug"], "", "100vw", eager=True)}'
+        f'<header class="venue-hero"><div class="plate photo">{picture(v["slug"], "", "100vw", eager=True)}'
         f'<div class="venue-hero-copy">{checked_html}{type_html}<h1>{e(name)}</h1>'
-        f'{place_html}{chips}</div></header>'
+        f'{place_html}{chips}</div></div></header>'
         f'<p class="credit">Photo: {credit}</p>'
     )
 

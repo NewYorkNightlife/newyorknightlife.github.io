@@ -328,7 +328,7 @@ def main():
         text = vp.read_text(encoding="utf-8")
         if 'class="plate photo"' not in text:
             fail(f"{vp.name} has no photo plate")
-        if 'class="plate photo venue-hero"' not in text:
+        if 'class="venue-hero"' not in text:
             fail(f"{vp.name} missing the full-bleed venue hero")
         if not re.search(r'Checked on <time datetime="(\d{4}-\d{2}-\d{2})">\1</time>', text):
             fail(f"{vp.name} missing the checked ISO date")

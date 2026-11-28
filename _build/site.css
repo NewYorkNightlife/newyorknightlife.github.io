@@ -1562,16 +1562,16 @@ body.venue-page main.wrap {
   grid-template-columns: 1fr min(var(--col), calc(100% - (var(--pad) * 2))) 1fr;
 }
 body.venue-page main.wrap > * { grid-column: 2; min-width: 0; }
-body.venue-page .venue-hero.plate {
-  grid-column: 1 / -1;
-  margin-top: 14px;
+body.venue-page main.wrap > .venue-hero { grid-column: 1 / -1; margin-top: 14px; }
+body.venue-page .venue-hero .plate.photo {
+  margin-top: 0;
   padding: 0;
   gap: 0;
   border-radius: 0;
   min-height: 560px;
   color: var(--cream);
 }
-body.venue-page .venue-hero.plate.photo::after {
+body.venue-page .venue-hero .plate.photo::after {
   background:
     linear-gradient(to top, rgba(5, 7, 12, .97) 0%, rgba(5, 7, 12, .82) 32%, rgba(5, 7, 12, .28) 62%, rgba(5, 7, 12, .48) 100%);
 }
@@ -1704,6 +1704,19 @@ body.venue-page .short-answer p { color: #f2f5fa; }
   overflow-wrap: anywhere;
 }
 .tonight-events a span { color: var(--muted); font-size: 13px; }
+body.venue-page .wordmark { display: inline-flex; align-items: center; min-height: 44px; }
+body.venue-page .head-nav a.txt { padding-top: 12px; padding-bottom: 12px; }
+body.venue-page .crumbs a,
+body.venue-page .sources a,
+body.venue-page .nearby-map .small a,
+body.venue-page .vmain > .small a,
+body.venue-page .credit a,
+body.venue-page .aff-note a,
+body.venue-page .site-foot a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
 body.venue-page .faq summary { min-height: 44px; display: flex; align-items: center; }
 .nearby-map { margin-top: 8px; }
 .nearby-map .pcards { grid-template-columns: 1fr; }
@@ -1714,7 +1727,7 @@ body.venue-page .faq summary { min-height: 44px; display: flex; align-items: cen
   .nearby-card .pcard-media { aspect-ratio: 4 / 5; }
 }
 @media (min-width: 960px) {
-  body.venue-page .venue-hero.plate { min-height: 680px; }
+  body.venue-page .venue-hero .plate.photo { min-height: 680px; }
   .venue-hero-copy { padding-top: 48px; padding-bottom: 28px; }
 }
 @media (prefers-reduced-motion: reduce) {
