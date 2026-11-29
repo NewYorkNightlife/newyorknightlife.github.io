@@ -194,8 +194,12 @@ def inputs_for(path: str) -> list:
 
     if path.startswith("/venues/") and path.endswith(".html"):
         slug = path.rsplit("/", 1)[1][:-5]
-        files([f"_build/data/venues/{slug}.json", f"_build/img/{slug}.jpg"])
+        files([f"_build/data/venues/{slug}.json", f"_build/img/{slug}.jpg", "_build/data/venue_geo.json"])
         fn("_build/build.py", "venue_page")
+        fn("_build/build.py", "venue_hero")
+        fn("_build/build.py", "door_chips")
+        fn("_build/build.py", "tonight_here")
+        fn("_build/build.py", "nearby_map")
         fn("_build/build.py", "plate")
         fn("_build/extras.py", "week_table")
         return specs
