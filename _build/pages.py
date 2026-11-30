@@ -31,6 +31,15 @@ def playbook(page, write, u, actions, fmt_date, pb, H):
 <div class="meta">{e(o['meta'])}</div>{chip}</div>"""
         srcs += [(o["name"], s["name"], s["url"]) for s in o["sources"]]
     c = pb["combo"]
+    faqs = [
+        (f"How much is {o['name']} per person for {pb['group']}?",
+         f"${o['low']}–{o['high']} per person. {o['meta']} Checked {checked}.")
+        for o in pb["options"]
+    ]
+    faqs.append((
+        f"What does {c['label'].lower()} cost each for a group of {pb['group']}?",
+        f"About ${c['low']}–{c['high']} per person, using the listing prices above. Those prices change by date and season, so confirm the total before you pay.",
+    ))
     share_text = f"{pb['title']}: {c['label'].lower()} is about ${c['low']}–{c['high']} each. {SITE}{path}"
     credit = f'<a href="{e(ph["page"])}" rel="noopener">{e(ph["credit"])}</a> · {e(ph["license"])}'
     book = ""
@@ -62,14 +71,18 @@ def playbook(page, write, u, actions, fmt_date, pb, H):
 <h2 id="worked">How we worked it out</h2>
 <p>Cruise prices are per ticket. Bus and yacht prices are the whole booking divided by {pb['group']} people, before tip, tolls and fees unless noted. Listing prices change by date and season, so confirm the total before you pay.</p>
 {'' if pb.get('group') == 6 else f'<p>These prices are for a group of {pb["group"]}. With 6 people the bus and yacht cost more per head, and the cruise price does not change.</p>'}
+{present.faq_html(faqs)}
 <h2 id="sources">Sources</h2>
 <p class="small">Checked {checked}.</p>
 <ol class="sources">{''.join(f'<li>{e(o)}: <a href="{e(url)}" rel="nofollow noopener">{e(n)}</a></li>' for o, n, url in srcs)}</ol>"""
     btns = (f'<a class="btn primary" href="{e(pb["primary"]["url"])}" rel="nofollow noopener">{e(pb["primary"]["label"])}</a>'
             f'<a class="btn quiet" href="sms:?&amp;body={urllib.parse.quote(share_text)}">Text the split to the group</a>')
     disclose = f'Links go to the listings we checked. Any affiliate link is labeled. Prices checked {checked}.'
-    schema = {"@context": "https://schema.org", "@type": "Article", "headline": pb["title"], "dateModified": pb["checked"],
-              "author": {"@type": "Person", "name": "Dan Herlehy"}, "image": ph["url"]}
+    schema = [
+        {"@context": "https://schema.org", "@type": "Article", "headline": pb["title"], "dateModified": pb["checked"],
+         "author": {"@type": "Person", "name": "Dan Herlehy"}, "image": ph["url"]},
+        present.faq_schema(faqs),
+    ]
     title = f"{pb['title']}: real prices per person for {pb['group']} | NY Nightlife"
     if len(title) > 60:
         title = f"{pb['title']} for {pb['group']}: prices | NY Nightlife"
@@ -167,8 +180,10 @@ def home(page, write, u, vs, H):
 <li>Every page shows the date it was checked. We never pretend it's fresher.</li></ul>
 <p><a href="{u('/how-we-check.html')}">How we check →</a></p></div>"""
     schema = [
-        {"@context": "https://schema.org", "@type": "WebSite", "name": "NY Nightlife", "url": SITE + "/",
-         "dateModified": fetched},
+        organization(),
+        {"@context": "https://schema.org", "@type": "WebSite", "@id": SITE + "/#website",
+         "name": "NY Nightlife", "url": SITE + "/", "dateModified": fetched,
+         "publisher": {"@id": SITE + "/#organization"}},
         present.item_list("What's on", [(ev["title"], "/tonight/") for ev in shown]),
     ]
     schema += [s for s in (present.event_schema(ev) for ev in shown) if s]
@@ -180,19 +195,66 @@ def home(page, write, u, vs, H):
                               updated_iso=fetched_at or fetched))
 
 
-def simple(page, write, path, title, desc, h1, html_body):
+def organization():
+    """The publisher. sameAs is the public GitHub repository. There is no social profile to add."""
+    return {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "@id": SITE + "/#organization",
+        "name": "NY Nightlife",
+        "url": SITE + "/",
+        "email": "hello@nynightlife.com",
+        "founder": {"@type": "Person", "name": "Dan Herlehy", "url": f"{SITE}/about.html"},
+        "publishingPrinciples": f"{SITE}/how-we-check.html",
+        "sameAs": ["https://github.com/NewYorkNightlife/newyorknightlife.github.io"],
+    }
+
+
+def simple(page, write, path, title, desc, h1, html_body, schema=None):
     body = f'<p class="eyebrow" style="margin-top:20px">NY Nightlife</p><h1>{e(h1)}</h1>{html_body}'
-    write(path, page(title, desc, path, body, None, "no-bar"))
+    write(path, page(title, desc, path, body, schema, "no-bar"))
 
 
 def trust_pages(page, write, u):
-    simple(page, write, "/about.html", "About NY Nightlife", "Who runs NY Nightlife and how it works.", "About",
-           f"""<p class="lede">NY Nightlife is a small, independent guide to getting into New York bars and clubs: what to wear, how old you need to be, whether there's a cover, and how the door works.</p>
+    import present
+    about_faqs = [
+        ("Who runs NY Nightlife?",
+         "Dan Herlehy. Research and drafting are done with AI tools; every fact is tied to a source you can click, and Dan reviews changes before they go live."),
+        ("Does NY Nightlife take payment for coverage?",
+         "No. Some links may earn a commission; those are labeled. Commissions do not decide what a page says."),
+    ]
+    simple(page, write, "/about.html",
+           "About NY Nightlife | who checks the facts",
+           "NY Nightlife is Dan Herlehy's independent guide to NYC bar and club doors: dress, age, cover, and how to get in.",
+           "About",
+           present.answer_box("NY Nightlife is an independent guide to getting into New York bars and clubs: what to wear, how old you need to be, whether there's a cover, and how the door works. It is run by Dan Herlehy.")
+           + f"""<p class="lede">NY Nightlife is a small, independent guide to getting into New York bars and clubs: what to wear, how old you need to be, whether there's a cover, and how the door works.</p>
 <p>It's run by Dan Herlehy. Research and drafting are done with AI tools; every fact is tied to a source you can click, and Dan reviews changes before they go live. Pages that haven't had that review yet say "editor review pending".</p>
 <p>We don't take payment for coverage. Some links may earn us a commission; those are labeled. See <a href="{u('/affiliate-disclosure.html')}">affiliate disclosure</a> and <a href="{u('/how-we-check.html')}">how we check</a>.</p>
-<p>Spot something wrong? <a href="mailto:hello@nynightlife.com">hello@nynightlife.com</a>.</p>""")
-    simple(page, write, "/how-we-check.html", "How we check facts | NY Nightlife", "Our method for checking NYC bar and club door facts.", "How we check",
-           """<p class="lede">The short version: we'd rather say "not found" than guess.</p>
+{present.faq_html(about_faqs)}
+<p>Spot something wrong? <a href="mailto:hello@nynightlife.com">hello@nynightlife.com</a>.</p>""",
+           [
+               {"@context": "https://schema.org", "@type": "AboutPage", "name": "About NY Nightlife",
+                "url": SITE + "/about.html", "dateModified": "2026-10-18",
+                "about": {"@id": SITE + "/#organization"}},
+               organization(),
+               present.faq_schema(about_faqs),
+           ])
+    method_faqs = [
+        ("What does confirmed mean?",
+         "Stated by the venue itself, or two independent sources agree."),
+        ("What does 1 source mean?",
+         "One decent source says so. Treat it as likely."),
+        ("What does unconfirmed mean?",
+         "Sources disagree or are weak."),
+        ("What happens when a fact is not found?",
+         "We leave it blank instead of inventing it."),
+    ]
+    simple(page, write, "/how-we-check.html", "How we check facts | NY Nightlife",
+           "A fact is confirmed when the venue states it or two sources agree. Otherwise NY Nightlife says not found instead of guessing.",
+           "How we check",
+           present.answer_box('We would rather say "not found" than guess. Confirmed means the venue stated it, or two independent sources agree.')
+           + """<p class="lede">The short version: we'd rather say "not found" than guess.</p>
 <h2>What counts as checked</h2>
 <ul class="clean"><li><b>Confirmed</b>: stated by the venue itself, or two independent sources agree.</li>
 <li><b>1 source</b>: one decent source says so. Treat it as likely.</li>
@@ -201,15 +263,28 @@ def trust_pages(page, write, u):
 <h2>Dates</h2><p>Every page shows when it was checked. The date changes only when we re-check, never automatically.</p>
 <h2>Who reviews</h2><p>AI tools help gather and draft facts. "Reviewed by Dan" appears only on pages Dan has approved; others say "editor review pending".</p>
 <h2>Door reports</h2><p>If you went and something was different, email us. We never hide negative reports, only spam.</p>
-<h2>Prices</h2><p>Prices come from the listing or venue on the date shown, include fees where the seller shows them, and change often. Confirm before you pay.</p>""")
-    simple(page, write, "/affiliate-disclosure.html", "Affiliate disclosure | NY Nightlife", "How NY Nightlife may earn money.", "Affiliate disclosure",
-           """<p class="lede">Some links on NY Nightlife may be affiliate links. If you book through one, we may earn a commission at no extra cost to you.</p>
+<h2>Prices</h2><p>Prices come from the listing or venue on the date shown, include fees where the seller shows them, and change often. Confirm before you pay.</p>"""
+           + present.faq_html(method_faqs),
+           [
+               {"@context": "https://schema.org", "@type": "WebPage", "name": "How we check facts",
+                "url": SITE + "/how-we-check.html", "dateModified": "2026-10-18",
+                "publisher": {"@id": SITE + "/#organization"}},
+               present.faq_schema(method_faqs),
+           ])
+    simple(page, write, "/affiliate-disclosure.html", "Affiliate disclosure | NY Nightlife",
+           "Viator (partner ID P00330813) and Klook (AID 145278) links may earn a commission. You pay the price the seller shows.",
+           "Affiliate disclosure",
+           present.answer_box("Some links on NY Nightlife may be affiliate links. If you book through one, we may earn a commission at no extra cost to you. Viator partner ID is P00330813. Klook account AID is 145278.")
+           + """<p class="lede">Some links on NY Nightlife may be affiliate links. If you book through one, we may earn a commission at no extra cost to you.</p>
 <p>Booking links to Viator are affiliate links (partner ID P00330813). They are marked sponsored. You pay the price Viator shows; we don't add a fee.</p>
 <p>Booking links to Klook are affiliate links (account AID 145278). They are marked sponsored. You pay the price Klook shows; we don't add a fee.</p>
 <p>Affiliate links are labeled where they appear. Commissions never decide what a page says: dress codes, ages and prices are reported as the sources show them, including when that's bad news for a venue.</p>
 <p>We don't accept payment for reviews or rankings. If we ever sell a sponsored placement, it will be labeled "Sponsored".</p>""")
-    simple(page, write, "/privacy.html", "Privacy | NY Nightlife", "What NY Nightlife collects.", "Privacy",
-           """<p class="lede">We keep this simple.</p>
+    simple(page, write, "/privacy.html", "Privacy | NY Nightlife",
+           "NY Nightlife counts visits without cookies, runs no ad trackers, and keeps the chat helper in your browser.",
+           "Privacy",
+           present.answer_box("We count page visits without cookies and without identifying you. We don't run ad trackers. Nyla, the chat helper, runs in your browser and does not save what you type.")
+           + """<p class="lede">We keep this simple.</p>
 <ul class="clean"><li>We count page visits and link clicks with privacy-friendly analytics that don't set cookies or identify you.</li>
 <li>We don't run ad trackers.</li>
 <li>Nyla, our chat helper, runs in your browser. What you type isn't sent or saved anywhere. If you ask her out loud, your browser's own speech service (Google in Chrome, Apple in Safari) turns your voice into text; we never receive or keep your audio. Her spoken answers are short recordings made ahead of time and loaded from this site like a picture, so playing one tells our host no more than opening a page does. She only remembers when she last said hello and whether her voice is on.</li>
@@ -221,8 +296,11 @@ def trust_pages(page, write, u):
 <li>When the build has a Ticketmaster key, concert, comedy, theatre, and nightlife listings on the homepage and Tonight page come from the Ticketmaster Discovery API. They are refreshed about daily and past events are dropped. Ticket links go to that event's page. Event images are loaded from Ticketmaster beside that listing and are not kept as a photo library. Continuing to Ticketmaster is covered by Ticketmaster's own privacy policy.</li>
 <li>If you email us, we use your email only to reply.</li></ul>
 <p>Questions: <a href="mailto:privacy@nynightlife.com">privacy@nynightlife.com</a>.</p>""")
-    simple(page, write, "/contact.html", "Contact | NY Nightlife", "Contact NY Nightlife.", "Contact",
-           """<p class="lede">Corrections, door reports and everything else: <a href="mailto:hello@nynightlife.com">hello@nynightlife.com</a>.</p>
+    simple(page, write, "/contact.html", "Contact NY Nightlife | door reports",
+           "Corrections, door reports, and venue fixes: email hello@nynightlife.com and include a link to the source.",
+           "Contact",
+           present.answer_box("Corrections, door reports, and everything else go to hello@nynightlife.com. Venues should include a link to where the fact is stated.")
+           + """<p class="lede">Corrections, door reports and everything else: <a href="mailto:hello@nynightlife.com">hello@nynightlife.com</a>.</p>
 <p>Venues: if something on your page is wrong, tell us with a link to where it's stated and we'll fix it.</p>""")
     miss = f"""<header class="guide-hero">
 <div class="route-glow" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -288,6 +366,14 @@ def cruise_guide(page, write, u, actions, fmt_date, H):
             "2 hours from Pier 83, with a live DJ and a full bar. 18+.",
             "G", photo="circle-line-pier-83")
     )
+    cruise_faqs = [
+        ("Where do the sunset cruises on this page leave from?",
+         "Circle Line Harbor Lights leaves from Pier 83 in Midtown for 2 hours, at 7pm for most of the year and at 6pm from January through March. Statue at Sunset leaves from Pier 16 at the South Street Seaport for about 90 minutes. Sip 'N Groove leaves from Pier 83 for 2 hours and is 18 and older."),
+        ("Is a dinner cruise the same ticket as a sunset cruise?",
+         "No. A dinner cruise is a different ticket from a sightseeing cruise that happens to sell drinks. NYC Tourism lists City Cruises Signature Dining at Pier 61, Chelsea Piers. That tourism page does not say how long the cruise runs or what to wear."),
+        ("Does this page publish a dinner-cruise price?",
+         "No. We are not publishing a dinner-cruise price. On Oct 18, 2026 two public sunset and harbor tickets, Circle Line Harbor Lights and the Grande Mariner DJ sunset cruise from Pier 36, were about $48–$55 a person. That number is not a dinner-cruise price."),
+    ]
     body = present.guide_hero("NYC Dinner & Sunset Cruises", "Guide · New York Harbor", checked,
                               ["Pier 83", "Pier 16", "Pier 61", "Midtown"], media) + f"""
 <p class="credit">Photo: {credit}</p>
@@ -307,6 +393,7 @@ def cruise_guide(page, write, u, actions, fmt_date, H):
 <p>New Year's Eve 2026 is Thursday, December 31. A sunset or dinner cruise on another night is not a New Year's Eve ticket. Boats that night are sold as their own sailings.</p>
 <p>The pier, the hours, the dress code, and the price belong to that sailing's listing. We have not checked one NYE boat's price for this page. Book the NYE listing and read it, including whether fireworks are included or only a view when conditions allow.</p>
 <p>Alcohol is 21+ in New York on every boat. <a href="{u('/guides/under-21-nyc-bars-clubs.html')}">Under 21 in NYC</a> explains the rule. Boarding age is separate and is printed on the ticket.</p>
+{present.faq_html(cruise_faqs)}
 {book}
 <h2 id="sources">Sources</h2>
 <p class="small">Circle Line and NYC Tourism checked {fmt_date(checked)}. The $48–$55 tickets were checked Oct 18, 2026.</p>
@@ -321,9 +408,12 @@ def cruise_guide(page, write, u, actions, fmt_date, H):
     btns = (f'<a class="btn primary" href="#book">See cruise listings</a>'
             f'<a class="btn quiet" href="{u("/plans/bachelorette-night.html")}">Bachelorette prices</a>')
     disclose = f"Affiliate links are labeled. Listing prices change. Facts checked {fmt_date(checked)}."
-    schema = {"@context": "https://schema.org", "@type": "Article",
-              "headline": "NYC Dinner & Sunset Cruises", "dateModified": checked,
-              "author": {"@type": "Person", "name": "Dan Herlehy"}, "image": ph["url"]}
+    schema = [
+        {"@context": "https://schema.org", "@type": "Article",
+         "headline": "NYC Dinner & Sunset Cruises", "dateModified": checked,
+         "author": {"@type": "Person", "name": "Dan Herlehy"}, "image": ph["url"]},
+        present.faq_schema(cruise_faqs),
+    ]
     write(path, page("NYC Dinner & Sunset Cruises | NY Nightlife",
                      "Sunset, dinner, and New Year's Eve cruises in NYC: piers and timing we could verify, plus Viator listings. Checked Nov 11, 2026.",
                      path, body + actions(btns, disclose), schema, "tall-bar",
@@ -334,10 +424,18 @@ def cruise_guide(page, write, u, actions, fmt_date, H):
 
 def plans_hub(page, write, u):
     import present
+    faqs = [
+        ("Where are the bachelorette prices?",
+         "Bachelorette Night for 10 prices a cruise, a party bus, or a yacht per person. Those listing prices were checked Oct 18, 2026."),
+        ("Where do the cruises leave from?",
+         "The dinner and sunset cruise guide covers piers and timing. It was checked Nov 11, 2026, and it does not publish a dinner-cruise price."),
+        ("What else is on this page?",
+         "A boat party page and a bachelor party page, both checked Nov 16, 2026, plus comedy clubs the rooms themselves publish."),
+    ]
     body = present.guide_hero(
         "Plan a group night", "Group nights", "2026-11-16",
         ["Harbor", "Comedy", "Clubs"]) + present.answer_box(
-        "Checked pages for a group of 10, a harbor cruise, a boat party, and a bachelor night. Each one only states what we could verify.") + present.jump_nav([
+        "Checked pages for a group of 10, a harbor cruise, a boat party, and a bachelor night. Each one only states what we could verify.") + present.faq_html(faqs) + present.jump_nav([
             ("weekend", "This weekend"), ("bach", "Bachelorette"), ("cruises", "Cruises"),
             ("boat", "Boat party"), ("bachelor", "Bachelor party"), ("comedy", "Comedy"),
             ("book-ahead", "Book ahead")]) + """
@@ -353,7 +451,12 @@ def plans_hub(page, write, u):
         heading_id="book-ahead")
     write("/plans/index.html", page("Group nights in NYC | NY Nightlife",
                                     "Bachelorette prices, NYC boat party, bachelor party ideas, and a checked guide to dinner and sunset cruises.",
-                                    "/plans/", body, None, "no-bar", updated="2026-11-16"))
+                                    "/plans/", body, [
+                                        {"@context": "https://schema.org", "@type": "WebPage",
+                                         "name": "Group nights in NYC", "url": SITE + "/plans/",
+                                         "dateModified": "2026-11-16"},
+                                        present.faq_schema(faqs),
+                                    ], "no-bar", updated="2026-11-16"))
 
 
 def image_credits(page, write):

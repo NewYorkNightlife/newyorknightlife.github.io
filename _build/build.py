@@ -581,8 +581,9 @@ def nearby_map(v, vs):
             f'<div class="pcards">{"".join(cards)}</div></section>')
 
 
-def business_node(v, path, answer, shot):
-    """BarOrPub / NightClub (both LocalBusiness) or Place. Description is the visible short answer."""
+def place_about(v, geo=None):
+    """The place node shared by the page's about block and the business node.
+    Address, phone, profiles, and coordinates come only from checked fields."""
     type_ = v.get("type") or ""
     if v.get("status") in ("closed", "unclear"):
         kind = "Place"
@@ -590,22 +591,45 @@ def business_node(v, path, answer, shot):
         kind = "NightClub"
     else:
         kind = "BarOrPub"
+    about = {"@type": kind, "name": v["name"]}
+    address = present.postal_address(v.get("address") or "")
+    if address:
+        about["address"] = address
+    phone = (v.get("phone") or "").strip()
+    if phone and v.get("status") not in ("closed", "unclear"):
+        about["telephone"] = phone
+    hours_spec = present.opening_hours(v)
+    if hours_spec and kind != "Place":
+        about["openingHoursSpecification"] = hours_spec
+    same = present.profile_urls(v)
+    if same:
+        about["sameAs"] = same
+    if geo and geo.get("lat") is not None and geo.get("lng") is not None:
+        about["geo"] = {
+            "@type": "GeoCoordinates",
+            "latitude": geo["lat"],
+            "longitude": geo["lng"],
+        }
+    return about
+
+
+def business_node(v, path, answer, shot, geo=None):
+    """BarOrPub / NightClub (both LocalBusiness) or Place. Description is the visible short answer."""
+    about = place_about(v, geo)
     node = {
         "@context": "https://schema.org",
-        "@type": kind,
+        "@type": about["@type"],
         "name": v["name"],
         "description": answer,
         "url": SITE + path,
     }
-    address = (v.get("address") or "").strip()
-    if address:
-        node["address"] = address
-    hours_spec = present.opening_hours(v)
-    if hours_spec and kind != "Place":
-        node["openingHoursSpecification"] = hours_spec
+    for key in ("address", "telephone", "openingHoursSpecification", "sameAs", "geo"):
+        if key in about:
+            node[key] = about[key]
     if shot:
         node["image"] = SITE + f"/img/{v['slug']}.jpg"
-    return node
+        about["image"] = node["image"]
+    return node, about
 
 
 def venue_page(v, vs=None):
@@ -616,7 +640,6 @@ def venue_page(v, vs=None):
     srcs = all_sources(v)
     dress = v.get("dress") or {}
     gi = v.get("getting_in") or {}
-    type_ = v.get("type", "bar")
     hood = v.get("neighborhood", "")
     name = v["name"]
     closed = v.get("status") == "closed"
@@ -690,21 +713,13 @@ def venue_page(v, vs=None):
     # Only a venue we believe is trading is marked up as a business; a closed or
     # unclear one is a plain Place, so the machine-readable page cannot say
     # "open" where the visible page says otherwise.
-    kind = "Place" if v.get("status") in ("closed", "unclear") else ("NightClub" if "club" in type_ else "BarOrPub")
-    about = {"@type": kind, "name": name, "address": v.get("address", "")}
-    hours_spec = present.opening_hours(v)
-    if hours_spec and kind != "Place":
-        about["openingHoursSpecification"] = hours_spec
-    same = [x for x in [v.get("website"), v.get("instagram")] if x]
-    if same:
-        about["sameAs"] = same
-    if shot:
-        about["image"] = SITE + f"/img/{slug}.jpg"
+    point = _geo_points().get(slug) or {}
+    node, about = business_node(v, path, answer, shot, point)
     schema = [{"@context": "https://schema.org", "@type": "WebPage", "name": f"{name}: dress code, age & how to get in",
               "url": SITE + path, "dateModified": v.get("checked"),
               "author": {"@type": "Person", "name": "Dan Herlehy"}, "about": about},
              present.faq_schema(faqs),
-             business_node(v, path, answer, shot)]
+             node]
     schema += [s for s in (present.event_schema(ev) for ev in mine) if s]
     if closed:
         desc = f"{name} ({hood}) has closed. {v.get('status_note', '')[:110]}".strip()
@@ -768,18 +783,30 @@ def dress_hub(vs):
     checked_iso = max(v.get("checked", "2026-10-18") for v in vs)
     checked = fmt_date(checked_iso)
     chips = present.place_chips(open_vs)
+    faqs = [
+        ("What should you wear to a NYC cocktail bar?",
+         'Most cocktail bars publish no dress code. "Smart casual" is the safe default.'),
+        ("Where do sneakers and athletic wear get turned away?",
+         "Clubs and rooftops are where sneakers, athletic wear and hats get turned away."),
+        ("What age are the venues in this table?",
+         "Almost every venue here is 21+ at night. Bring a physical ID."),
+    ]
     body = present.guide_hero("NYC bar & club dress codes", "The roundup", checked_iso, chips) + f"""
 <p class="lede">What {len(open_vs)} New York bars and clubs say about dress code, age and cover, and what sources report when the venue says nothing. Checked {checked}.</p>
-{present.jump_nav([("short", "The short version"), ("table", "Venue by venue"), ("sources", "Sources")])}
+{present.jump_nav([("short", "The short version"), ("table", "Venue by venue"), ("questions", "Questions"), ("sources", "Sources")])}
 <aside class="short-answer" id="short"><p class="label">Short answer</p><ul class="clean">
 <li>Most cocktail bars publish no dress code. "Smart casual" is the safe default.</li>
 <li>Clubs and rooftops are where sneakers, athletic wear and hats get turned away.</li>
 <li>Almost every venue here is 21+ at night. Bring a physical ID.</li></ul></aside>
 <h2 id="table">Venue by venue</h2>
 <div class="scroll-x"><table class="compare"><thead><tr><th>Venue</th><th>Dress code</th><th>Age</th><th>Cover</th></tr></thead><tbody>{rows}</tbody></table></div>
+{present.faq_html(faqs)}
 <p class="small" id="sources">Each venue page lists its sources. <a href="{u('/how-we-check.html')}">How we check</a>. Seasonal route: <a href="{u('/guides/nyc-holiday-nights.html')}">NYC holiday nights 2026</a>.</p>"""
-    schema = {"@context": "https://schema.org", "@type": "Article", "headline": "NYC bar & club dress codes",
-              "dateModified": max(v.get("checked", "2026-10-18") for v in vs), "author": {"@type": "Person", "name": "Dan Herlehy"}}
+    schema = [
+        {"@context": "https://schema.org", "@type": "Article", "headline": "NYC bar & club dress codes",
+         "dateModified": max(v.get("checked", "2026-10-18") for v in vs), "author": {"@type": "Person", "name": "Dan Herlehy"}},
+        present.faq_schema(faqs),
+    ]
     write("/guides/nyc-dress-codes.html", page("NYC bar & club dress codes (checked) | NY Nightlife",
                                                 "Dress code, age and cover for NYC bars and clubs in one table, with sources and the date checked.",
                                                 "/guides/nyc-dress-codes.html", body, schema, "no-bar"))
@@ -930,28 +957,68 @@ def write_meta(live_day):
         "# NY Nightlife\n\n"
         "> Know before you go for New York bars and clubs: dress code, age, cover, hours, and what is on tonight. "
         "Facts are sourced and dated. Event listings come from NYC Open Data and, when configured, Ticketmaster Discovery. "
-        "We do not invent missing facts.\n\n"
+        "We do not invent missing facts, prices, hours, reviews, or ratings. There is no aggregate rating on this site.\n\n"
         "## Start here\n"
+        "- [Home](https://nynightlife.com/): tonight in New York, the night map, and the checked door facts\n"
         "- [Tonight](https://nynightlife.com/tonight/): what's on tonight and this week, plus which checked venues are open\n"
         "- [This weekend](https://nynightlife.com/this-weekend/): Friday 5am through Monday 5am in New York, from the same feeds\n"
-        "- [NYC speakeasies](https://nynightlife.com/guides/nyc-speakeasies.html): hidden doors and walk-in cocktail bars from checked venue pages\n"
-        "- [NYC rooftop bars](https://nynightlife.com/guides/nyc-rooftop-bars.html): hours and dress for the rooftops we have checked\n"
-        "- [New Year's Eve 2026](https://nynightlife.com/guides/nyc-new-years-eve.html): Times Square ball drop and NYE cruises from official pages, no invented prices\n"
-        "- [Holiday nights 2026](https://nynightlife.com/guides/nyc-holiday-nights.html): Dyker Heights lights, the Rockefeller tree, winter villages, and festive bars, only what a 2026 source said\n"
         "- [Venues](https://nynightlife.com/venues/): door facts for the checked bars and clubs\n"
         "- [Group nights](https://nynightlife.com/plans/): bachelorette prices, boat party, bachelor party, and the cruise guide\n"
-        "- [NYC boat party](https://nynightlife.com/plans/nyc-boat-party.html)\n"
-        "- [Bachelor party](https://nynightlife.com/plans/bachelor-party.html)\n"
-        "- [Comedy clubs](https://nynightlife.com/guides/nyc-comedy-clubs.html)\n"
-        "- [Dress codes](https://nynightlife.com/guides/nyc-dress-codes.html)\n"
-        "- [Closing time](https://nynightlife.com/guides/nyc-bar-closing-time.html)\n"
-        "- [Under 21](https://nynightlife.com/guides/under-21-nyc-bars-clubs.html)\n"
-        "- [How we check](https://nynightlife.com/how-we-check.html)\n"
-        "- [Image credits](https://nynightlife.com/image-credits.html)\n\n"
-        f"Updated {live_day}.\n",
+        "- [NYC speakeasies](https://nynightlife.com/guides/nyc-speakeasies.html): hidden doors and walk-in cocktail bars from checked venue pages\n"
+        "- [NYC rooftop bars](https://nynightlife.com/guides/nyc-rooftop-bars.html): hours and dress for the rooftops we have checked\n"
+        "- [Dress codes](https://nynightlife.com/guides/nyc-dress-codes.html): dress, age, and cover for every checked venue, in one table\n"
+        "- [Closing time](https://nynightlife.com/guides/nyc-bar-closing-time.html): the 4am on-premises rule, and who lists later hours\n"
+        "- [Under 21](https://nynightlife.com/guides/under-21-nyc-bars-clubs.html): the drinking age, and which checked rooms admit some under-21s\n"
+        "- [Comedy clubs](https://nynightlife.com/guides/nyc-comedy-clubs.html): rooms the clubs publish, plus comedy in the feed\n"
+        "- [New Year's Eve 2026](https://nynightlife.com/guides/nyc-new-years-eve.html): Times Square ball drop and NYE cruises from official pages, no invented prices\n"
+        "- [Holiday nights 2026](https://nynightlife.com/guides/nyc-holiday-nights.html): Dyker Heights lights, the Rockefeller tree, winter villages, and festive bars, only what a 2026 source said\n"
+        "- [Bachelorette night](https://nynightlife.com/plans/bachelorette-night.html): sunset cruise, party bus, or yacht, priced per person for 10 from listings we checked\n"
+        "- [NYC dinner and sunset cruises](https://nynightlife.com/plans/nyc-dinner-cruises.html): piers and timing we could verify. No dinner-cruise price\n"
+        "- [NYC boat party](https://nynightlife.com/plans/nyc-boat-party.html): the 18+ DJ cruise and the dinner boat\n"
+        "- [Bachelor party](https://nynightlife.com/plans/bachelor-party.html): a boat, a comedy room, or a checked club\n"
+        "- [How we check](https://nynightlife.com/how-we-check.html): confirmed, one source, unconfirmed, and not found\n"
+        "- [About](https://nynightlife.com/about.html): independent guide run by Dan Herlehy. No payment for coverage\n"
+        "- [Affiliate disclosure](https://nynightlife.com/affiliate-disclosure.html): Viator partner ID P00330813 and Klook AID 145278\n"
+        "- [What changed](https://nynightlife.com/changes/): dated log of door-fact edits. Thin logs stay noindex\n"
+        "- [Image credits](https://nynightlife.com/image-credits.html): photograph licenses, plus the night-map data sources\n"
+        "- [Contact](https://nynightlife.com/contact.html): hello@nynightlife.com\n"
+        "- [Privacy](https://nynightlife.com/privacy.html): cookieless counts, no ad trackers, chat stays in the browser\n"
+        "- [Full index](https://nynightlife.com/llms-full.txt): every checked venue, plus the guides and plans\n\n"
+        f"Event feed dated {live_day}. A venue's checked date is on its line in llms-full.txt, not this index date.\n",
         encoding="utf-8", newline="\n")
     lines = ["# NY Nightlife, full index\n",
-             "Each venue page repeats only the facts checked for that place.\n"]
+             "Each venue page repeats only the facts checked for that place. "
+             "Guides and plans state only what a cited source said. "
+             "We do not publish reviews or ratings.\n",
+             "\n## Guides and plans\n"]
+    for label, url in (
+        ("Home", "https://nynightlife.com/"),
+        ("Tonight", "https://nynightlife.com/tonight/"),
+        ("This weekend", "https://nynightlife.com/this-weekend/"),
+        ("Venues", "https://nynightlife.com/venues/"),
+        ("Group nights", "https://nynightlife.com/plans/"),
+        ("NYC speakeasies", "https://nynightlife.com/guides/nyc-speakeasies.html"),
+        ("NYC rooftop bars", "https://nynightlife.com/guides/nyc-rooftop-bars.html"),
+        ("Dress codes", "https://nynightlife.com/guides/nyc-dress-codes.html"),
+        ("Closing time", "https://nynightlife.com/guides/nyc-bar-closing-time.html"),
+        ("Under 21", "https://nynightlife.com/guides/under-21-nyc-bars-clubs.html"),
+        ("Comedy clubs", "https://nynightlife.com/guides/nyc-comedy-clubs.html"),
+        ("New Year's Eve 2026", "https://nynightlife.com/guides/nyc-new-years-eve.html"),
+        ("Holiday nights 2026", "https://nynightlife.com/guides/nyc-holiday-nights.html"),
+        ("Bachelorette night", "https://nynightlife.com/plans/bachelorette-night.html"),
+        ("NYC dinner and sunset cruises", "https://nynightlife.com/plans/nyc-dinner-cruises.html"),
+        ("NYC boat party", "https://nynightlife.com/plans/nyc-boat-party.html"),
+        ("Bachelor party", "https://nynightlife.com/plans/bachelor-party.html"),
+        ("How we check", "https://nynightlife.com/how-we-check.html"),
+        ("About", "https://nynightlife.com/about.html"),
+        ("Affiliate disclosure", "https://nynightlife.com/affiliate-disclosure.html"),
+        ("What changed", "https://nynightlife.com/changes/"),
+        ("Image credits", "https://nynightlife.com/image-credits.html"),
+        ("Contact", "https://nynightlife.com/contact.html"),
+        ("Privacy", "https://nynightlife.com/privacy.html"),
+    ):
+        lines.append(f"- [{label}]({url})\n")
+    lines.append("\n## Venues\n")
     for f in sorted((ROOT / "data" / "venues").glob("*.json")):
         v = json.loads(f.read_text(encoding="utf-8"))
         lines.append(f"- [{v['name']}](https://nynightlife.com/venues/{v['slug']}.html): {v.get('type', 'venue')} in {v.get('neighborhood', '')}, {v.get('borough', '')}. Checked {v.get('checked', '')}.\n")

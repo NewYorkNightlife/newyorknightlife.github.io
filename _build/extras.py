@@ -7,6 +7,7 @@ data/live/*.json (written by the scheduled job, _build/live.py).
 import html
 import json
 import pathlib
+import re
 
 import affiliates
 from email.utils import format_datetime
@@ -318,6 +319,15 @@ def guide_under21(H, vs):
     updated = max(checked, LAW_CHECKED)
     lede = (f"In New York you must be 21 to buy or drink alcohol. Whether you can walk in under 21 is up to each venue. "
             f"Of the {len(live)} venues we've checked, {len(in21)} let some under-21s in, at some times, with conditions.")
+    id_note = (f"{len(passport)} of the venues we have checked say a non-US ID must be a passport. See each venue page."
+               if passport else "")
+    faqs = [
+        ("Can you drink under 21 in New York?",
+         "No. New York law says no one may sell or give alcohol to anyone under 21, and under-21s may not possess it intending to drink."),
+        ("Can you walk into a NYC bar under 21?", lede),
+        ("What ID should you bring?",
+         "Bring a physical government photo ID. " + id_note if id_note else "Bring a physical government photo ID."),
+    ]
     body = present.guide_hero(
         "Under 21 in NYC: which bars and clubs let you in",
         f"Guide · updated {H['fmt_date'](updated)} · venue facts checked {H['fmt_date'](checked)}",
@@ -332,9 +342,13 @@ def guide_under21(H, vs):
 <h2 id="rest">Everywhere else we've checked</h2>
 <p>These say 21 or older, or haven't published an age.</p>
 <div class="scroll-x"><table class="compare"><thead><tr><th>Venue</th><th>Age</th></tr></thead><tbody>{rest_rows}</tbody></table></div>
-<p class="small">Each venue's age policy links to its sources on the venue page. Law text checked {H['fmt_date'](LAW_CHECKED)}. This isn't legal advice.</p>"""
-    schema = {"@context": "https://schema.org", "@type": "Article", "headline": "Under 21 in NYC: which bars and clubs let you in",
-              "dateModified": updated, "author": {"@type": "Person", "name": "Dan Herlehy"}}
+<p class="small">Each venue's age policy links to its sources on the venue page. Law text checked {H['fmt_date'](LAW_CHECKED)}. This isn't legal advice.</p>
+{present.faq_html(faqs)}"""
+    schema = [
+        {"@context": "https://schema.org", "@type": "Article", "headline": "Under 21 in NYC: which bars and clubs let you in",
+         "dateModified": updated, "author": {"@type": "Person", "name": "Dan Herlehy"}},
+        present.faq_schema(faqs),
+    ]
     path = "/guides/under-21-nyc-bars-clubs.html"
     H["write"](path, H["page"]("Under 21 in NYC bars and clubs | NY Nightlife",
                                f"Which NYC bars and clubs admit under-21s, with each venue's exact age policy and sources. Checked {H['fmt_date'](checked)}.",
@@ -377,6 +391,16 @@ def guide_closing(H, vs):
     events = [v for v in live if (v.get("hours") or {}).get("kind") == "event"]
     import present
     updated = max(checked, LAW_CHECKED)
+    late = re.sub(r"<[^>]+>", "", _after4(H, live))
+    late = re.sub(r"\s+", " ", html.unescape(late)).strip()
+    faqs = [
+        ("What time do NYC bars close?",
+         "4am. New York State law stops on-premises alcohol sales at 4am in all five boroughs, and drinks must be finished by 4:30am. Many places close earlier."),
+        ("Does 4am apply in every borough?",
+         "The State Liquor Authority lists 4am closing for Manhattan, Brooklyn, Queens, the Bronx and Staten Island. A venue's own license or choice can set earlier hours."),
+        ("Can a club stay open after the bar stops?",
+         "The 4am rule is about selling alcohol, not about music. Of the venues we've checked, " + late),
+    ]
     body = present.guide_hero(
         "What time do NYC bars close?",
         f"Guide · updated {H['fmt_date'](updated)} · venue hours checked {H['fmt_date'](checked)}",
@@ -397,9 +421,13 @@ def guide_closing(H, vs):
 <div class="scroll-x"><table class="compare"><thead><tr><th>Venue</th><th>Thursday hours</th></tr></thead><tbody>{late_table('thu')}</tbody></table></div>
 <p>Event-night venues (no fixed hours, check each listing): {', '.join(_vlink(H, v) for v in events)}.</p>
 <p>Out right now? <a href="{H['u']('/tonight/')}">See what's open tonight</a>.</p>
-<p class="small">Hours come from each venue's checked page; tap through for sources. Law text checked {H['fmt_date'](LAW_CHECKED)}. This isn't legal advice.</p>"""
-    schema = {"@context": "https://schema.org", "@type": "Article", "headline": "What time do NYC bars close?",
-              "dateModified": updated, "author": {"@type": "Person", "name": "Dan Herlehy"}}
+<p class="small">Hours come from each venue's checked page; tap through for sources. Law text checked {H['fmt_date'](LAW_CHECKED)}. This isn't legal advice.</p>
+{present.faq_html(faqs)}"""
+    schema = [
+        {"@context": "https://schema.org", "@type": "Article", "headline": "What time do NYC bars close?",
+         "dateModified": updated, "author": {"@type": "Person", "name": "Dan Herlehy"}},
+        present.faq_schema(faqs),
+    ]
     path = "/guides/nyc-bar-closing-time.html"
     H["write"](path, H["page"]("NYC bar closing time: the 4am rule | NY Nightlife",
                                "NYC bars must stop serving at 4am under state law. Here's the rule, and the checked hours of bars and clubs open latest.",

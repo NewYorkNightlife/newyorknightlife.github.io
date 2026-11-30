@@ -376,6 +376,85 @@ def main():
         if "is-poster" in hp.read_text(encoding="utf-8"):
             fail(f"{hp.relative_to(ROOT)} still draws a poster; add a licensed photo")
     sys.path.insert(0, str(ROOT / "_build"))
+    home_types = set()
+    for raw in re.findall(r'<script type="application/ld\+json">(.*?)</script>', home, re.S):
+        data = json.loads(raw)
+        for item in data if isinstance(data, list) else [data]:
+            if isinstance(item, dict):
+                home_types.add(item.get("@type"))
+                if item.get("@type") == "Organization":
+                    same = item.get("sameAs") or []
+                    if "https://github.com/NewYorkNightlife/newyorknightlife.github.io" not in same:
+                        fail(f"home Organization sameAs {same}")
+                    if item.get("name") != "NY Nightlife" or not item.get("email"):
+                        fail("home Organization missing name or email")
+                if item.get("@type") == "WebSite" and (item.get("publisher") or {}).get("@id") != "https://nynightlife.com/#organization":
+                    fail("home WebSite missing publisher")
+                if item.get("@type") == "ItemList" and not item.get("itemListElement"):
+                    fail("home ItemList is empty")
+    if "Organization" not in home_types:
+        fail(f"home schema types {home_types}")
+    if '"itemListElement": []' in home or '"itemListElement": []' in tonight:
+        fail("empty ItemList JSON-LD")
+    llms = (ROOT / "llms.txt").read_text(encoding="utf-8")
+    full = (ROOT / "llms-full.txt").read_text(encoding="utf-8")
+    for url in (
+        "https://nynightlife.com/about.html",
+        "https://nynightlife.com/how-we-check.html",
+        "https://nynightlife.com/plans/bachelorette-night.html",
+        "https://nynightlife.com/plans/nyc-dinner-cruises.html",
+        "https://nynightlife.com/llms-full.txt",
+    ):
+        if url not in llms:
+            fail(f"llms.txt missing {url}")
+    if "aggregateRating" in llms or "aggregateRating" in full:
+        fail("llms invented a rating")
+    if "https://nynightlife.com/guides/nyc-dress-codes.html" not in full:
+        fail("llms-full.txt missing guides")
+    for path in (
+        "/guides/nyc-dress-codes.html",
+        "/guides/nyc-bar-closing-time.html",
+        "/guides/under-21-nyc-bars-clubs.html",
+        "/plans/bachelorette-night.html",
+        "/plans/nyc-dinner-cruises.html",
+        "/plans/",
+        "/about.html",
+        "/how-we-check.html",
+    ):
+        target = ROOT / (path.strip("/") + ("/index.html" if path.endswith("/") else ""))
+        text = target.read_text(encoding="utf-8")
+        if "FAQPage" not in text or 'class="short-answer"' not in text:
+            fail(f"{path} missing FAQ or short answer")
+        blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', text, re.S)
+        for raw in blocks:
+            json.loads(raw)
+    for vp in sorted((ROOT / "venues").glob("*.html")):
+        if vp.name == "index.html":
+            continue
+        text = vp.read_text(encoding="utf-8")
+        for raw in re.findall(r'<script type="application/ld\+json">(.*?)</script>', text, re.S):
+            data = json.loads(raw)
+            for item in data if isinstance(data, list) else [data]:
+                if not isinstance(item, dict):
+                    continue
+                if item.get("@type") not in ("BarOrPub", "NightClub", "Place"):
+                    about = item.get("about") if item.get("@type") in ("WebPage", "AboutPage") else None
+                    if isinstance(about, dict) and about.get("@type") in ("BarOrPub", "NightClub", "Place"):
+                        item = about
+                    else:
+                        continue
+                addr = item.get("address")
+                if not isinstance(addr, dict) or addr.get("@type") != "PostalAddress" or addr.get("addressCountry") != "US":
+                    fail(f"{vp.name} address is not a US PostalAddress")
+                for url in item.get("sameAs") or []:
+                    if not str(url).startswith(("https://", "http://")):
+                        fail(f"{vp.name} sameAs is not a URL: {url}")
+    for rel in ("about.html", "contact.html", "privacy.html", "affiliate-disclosure.html", "how-we-check.html"):
+        text = (ROOT / rel).read_text(encoding="utf-8")
+        desc = re.search(r'<meta name="description" content="([^"]*)"', text)
+        n = len(html.unescape(desc.group(1))) if desc else 0
+        if n < 70 or n > 160:
+            fail(f"{rel} description length {n}")
     import build
     try:
         build.audit_urls(ROOT)

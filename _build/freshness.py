@@ -36,7 +36,7 @@ try:
 except Exception:
     NY = dt.timezone(dt.timedelta(hours=-5))
 
-PAGE_TYPES = {"WebPage", "Article", "CollectionPage", "WebSite"}
+PAGE_TYPES = {"WebPage", "AboutPage", "Article", "CollectionPage", "WebSite"}
 _DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
 _GIT_ISO = re.compile(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:Z|[+-]\d{2}:\d{2})")
 _CACHE: dict = {}
@@ -417,7 +417,7 @@ def patch_html(html: str, path: str, lastmod: str) -> str:
             raw = re.sub(r'"dateModified"\s*:\s*"[^"]*"', f'"dateModified": "{lastmod}"', raw, count=1)
         else:
             raw = re.sub(
-                r'("@type"\s*:\s*"(?:WebPage|Article|CollectionPage|WebSite)")',
+                r'("@type"\s*:\s*"(?:WebPage|AboutPage|Article|CollectionPage|WebSite)")',
                 rf'\1, "dateModified": "{lastmod}"', raw, count=1)
         return f'<script type="application/ld+json">{raw}</script>'
 
