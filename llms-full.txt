@@ -1,5 +1,33 @@
 # NY Nightlife, full index
-Each venue page repeats only the facts checked for that place.
+Each venue page repeats only the facts checked for that place. Guides and plans state only what a cited source said. We do not publish reviews or ratings.
+
+## Guides and plans
+- [Home](https://nynightlife.com/)
+- [Tonight](https://nynightlife.com/tonight/)
+- [This weekend](https://nynightlife.com/this-weekend/)
+- [Venues](https://nynightlife.com/venues/)
+- [Group nights](https://nynightlife.com/plans/)
+- [NYC speakeasies](https://nynightlife.com/guides/nyc-speakeasies.html)
+- [NYC rooftop bars](https://nynightlife.com/guides/nyc-rooftop-bars.html)
+- [Dress codes](https://nynightlife.com/guides/nyc-dress-codes.html)
+- [Closing time](https://nynightlife.com/guides/nyc-bar-closing-time.html)
+- [Under 21](https://nynightlife.com/guides/under-21-nyc-bars-clubs.html)
+- [Comedy clubs](https://nynightlife.com/guides/nyc-comedy-clubs.html)
+- [New Year's Eve 2026](https://nynightlife.com/guides/nyc-new-years-eve.html)
+- [Holiday nights 2026](https://nynightlife.com/guides/nyc-holiday-nights.html)
+- [Bachelorette night](https://nynightlife.com/plans/bachelorette-night.html)
+- [NYC dinner and sunset cruises](https://nynightlife.com/plans/nyc-dinner-cruises.html)
+- [NYC boat party](https://nynightlife.com/plans/nyc-boat-party.html)
+- [Bachelor party](https://nynightlife.com/plans/bachelor-party.html)
+- [How we check](https://nynightlife.com/how-we-check.html)
+- [About](https://nynightlife.com/about.html)
+- [Affiliate disclosure](https://nynightlife.com/affiliate-disclosure.html)
+- [What changed](https://nynightlife.com/changes/)
+- [Image credits](https://nynightlife.com/image-credits.html)
+- [Contact](https://nynightlife.com/contact.html)
+- [Privacy](https://nynightlife.com/privacy.html)
+
+## Venues
 - [230 Fifth Rooftop](https://nynightlife.com/venues/230-fifth-rooftop.html): rooftop bar in NoMad / Flatiron, Manhattan. Checked 2026-10-18.
 - [Attaboy](https://nynightlife.com/venues/attaboy.html): cocktail bar in Lower East Side, Manhattan. Checked 2026-10-18.
 - [Beauty & Essex](https://nynightlife.com/venues/beauty-and-essex.html): lounge in Lower East Side, Manhattan. Checked 2026-10-18.

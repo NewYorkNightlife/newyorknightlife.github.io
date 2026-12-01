@@ -270,15 +270,58 @@ def crumbs_html(crumbs):
 
 
 def item_list(name, pairs):
+    """None when there is nothing to list. An empty ItemList is invalid."""
+    rows = [(n, path) for n, path in (pairs or []) if n and path]
+    if not rows:
+        return None
     return {
         "@context": "https://schema.org",
         "@type": "ItemList",
         "name": name,
         "itemListElement": [
             {"@type": "ListItem", "position": i + 1, "name": n, "url": SITE + path}
-            for i, (n, path) in enumerate(pairs)
+            for i, (n, path) in enumerate(rows)
         ],
     }
+
+
+_POSTAL = re.compile(
+    r"^(?P<street>.*),\s*(?P<city>[^,]+),\s*(?P<region>[A-Z]{2})\s+(?P<zip>\d{5})(?:-\d{4})?\s*$"
+)
+
+
+def postal_address(raw):
+    """PostalAddress from a checked address string. A trailing parenthetical
+    (an alternate door, not the ZIP) is left off the structured fields.
+    Unparsed text stays streetAddress. Nothing is guessed into a new street."""
+    text = (raw or "").strip()
+    if not text:
+        return None
+    core = re.sub(r"\s*\([^)]*\)\s*$", "", text).strip()
+    match = _POSTAL.match(core)
+    if match:
+        return {
+            "@type": "PostalAddress",
+            "streetAddress": match.group("street").strip(),
+            "addressLocality": match.group("city").strip(),
+            "addressRegion": match.group("region"),
+            "postalCode": match.group("zip"),
+            "addressCountry": "US",
+        }
+    node = {"@type": "PostalAddress", "streetAddress": text, "addressCountry": "US"}
+    if re.search(r"\bNY\b", text):
+        node["addressRegion"] = "NY"
+    return node
+
+
+def profile_urls(v):
+    """sameAs accepts URLs only. A stored @handle is not a URL, so it stays out."""
+    out = []
+    for raw in (v.get("website"), v.get("instagram")):
+        url = (raw or "").strip()
+        if url.startswith("https://") or url.startswith("http://"):
+            out.append(url)
+    return out
 
 
 # Used only when the source event has no image of its own. It is this site's
