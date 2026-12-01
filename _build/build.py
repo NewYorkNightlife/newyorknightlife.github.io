@@ -499,7 +499,8 @@ def tonight_here(v, now):
         if rank is None:
             continue
         ranked.append((rank, start.isoformat(), title, ev))
-    ranked.sort()
+    # Tie on rank, start, and title must not compare the event dicts.
+    ranked.sort(key=lambda row: row[:3])
     items = []
     for _rank, _iso, title, ev in ranked[:3]:
         when = present._when(ev)
