@@ -6,7 +6,7 @@
 (function () {
   'use strict';
   /* ---- per-site settings (filled in by register_site.py render-js; no double-underscore blanks may remain) ---- */
-  var POSTHOG_KEY = "phc_ykPxc7tJ3GL85AmSZDS3snAp4pnziWUpLj4yGq8K6C4Z";       /* public project key, starts with phc_ */
+  var POSTHOG_KEY = "phc_m8Eo9mJYfK8HPQ6gTC4B2nFurGohKrYYAVAnKMiGzyDi";       /* public project key, starts with phc_ */
   var POSTHOG_HOST = "https://us.i.posthog.com";      /* e.g. "https://us.i.posthog.com" */
   var LIVE_HOSTS = ["nynightlife.com", "www.nynightlife.com"];                 /* only these domains are tracked (never local previews) */
   var PRIVATE = ".nyb-msgs, .nyb-panel";              /* chat/free-text areas: never recorded or click-tracked ("" = none) */
