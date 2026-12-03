@@ -1733,3 +1733,189 @@ body.venue-page .faq summary { min-height: 44px; display: flex; align-items: cen
 @media (prefers-reduced-motion: reduce) {
   .door-chip, .tonight-here, body.venue-page .short-answer, .venue-checked { box-shadow: none; }
 }
+
+/* Group Nights HQ, 2026-12-02. Full-bleed plan heroes, linked route stops,
+   and 4:5 affiliate posters. Motion stays inside 150–300ms. */
+.route a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 44px;
+  color: inherit;
+  text-decoration: none;
+}
+.route a:hover span,
+.route a:focus-visible span { color: var(--warm); }
+.route span, .route time { overflow-wrap: anywhere; }
+body.plan-night main.wrap {
+  max-width: none;
+  padding-left: 0;
+  padding-right: 0;
+}
+body.plan-night main.wrap > * {
+  width: min(1120px, calc(100% - 32px));
+  margin-left: auto;
+  margin-right: auto;
+}
+body.plan-night main.wrap > .guide-hero {
+  width: 100%;
+  max-width: none;
+  margin-left: 0;
+  margin-right: 0;
+}
+body.plan-night main.wrap > .crumbs {
+  width: min(1120px, calc(100% - 32px));
+}
+@media (max-width: 1039px) {
+  body.plan-night main.wrap > .actions {
+    width: 100%;
+    max-width: none;
+    margin-left: 0;
+    margin-right: 0;
+  }
+}
+body.plan-night .guide-hero.has-photo {
+  min-height: 520px;
+  border-radius: 0;
+  border-left: 0;
+  border-right: 0;
+  margin-top: 0;
+}
+body.plan-night .guide-hero.has-photo .guide-hero-copy {
+  width: min(1120px, 100%);
+  margin: 0 auto;
+  padding: 28px 16px 108px;
+}
+body.plan-night .guide-hero h1 { max-width: 14ch; }
+body.plan-night main.wrap > .short-answer {
+  width: min(720px, calc(100% - 32px));
+  margin-top: -78px;
+}
+.aff-row {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(220px, 78%);
+  gap: 12px;
+  margin-top: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding-bottom: 8px;
+}
+.aff-row::-webkit-scrollbar { display: none; }
+.aff-poster {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  scroll-snap-align: start;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  text-decoration: none;
+  color: var(--cream);
+  background: rgba(255, 255, 255, .055);
+  border: 1px solid rgba(255, 255, 255, .17);
+  transition: transform .22s var(--ease), border-color .22s var(--ease);
+}
+.aff-poster:hover,
+.aff-poster:focus-visible {
+  transform: translateY(-3px);
+  border-color: rgba(110, 168, 255, .75);
+}
+.aff-poster .shot {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: #05070c;
+}
+.aff-poster .shot img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.aff-poster .shot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(5, 7, 12, .94) 0%, rgba(5, 7, 12, .42) 48%, rgba(5, 7, 12, .18) 100%);
+}
+.aff-poster .panel {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: -92px 10px 10px;
+  padding: 12px 12px 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, .055);
+  border: 1px solid rgba(255, 255, 255, .17);
+}
+.aff-poster .t {
+  font-family: var(--display);
+  font-size: clamp(22px, 2.4vw, 28px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+.aff-poster .sub { font-size: 13px; line-height: 1.35; color: var(--cream-2); }
+.aff-poster .go {
+  margin-top: 4px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--warm);
+}
+.tips { display: grid; gap: 12px; margin-top: 12px; }
+.tip {
+  margin: 0;
+  padding: 14px;
+  border-radius: var(--r-lg);
+  background: rgba(255, 255, 255, .055);
+  border: 1px solid rgba(255, 255, 255, .17);
+}
+.tip p { margin: 8px 0 0; color: var(--text-2); font-size: 15px; line-height: 1.4; }
+.related { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.related h2 { flex: 1 0 100%; }
+.related a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  text-decoration: none;
+  color: var(--cream);
+  background: rgba(255, 255, 255, .055);
+  border: 1px solid rgba(255, 255, 255, .17);
+  transition: border-color .2s var(--ease), color .2s var(--ease);
+}
+.related a:hover,
+.related a:focus-visible { border-color: var(--warm); color: var(--warm); }
+@media (min-width: 800px) {
+  body.plan-night .guide-hero.has-photo { min-height: 640px; }
+  .tips { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 900px) {
+  .aff-row {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    overflow: visible;
+  }
+}
+@media (max-width: 799px) {
+  /* The fixed action bar owns the bottom of a phone. Keep the short answer
+     in the flow under the photo so the first screen can still be read. */
+  body.plan-night .guide-hero.has-photo { min-height: 248px; }
+  body.plan-night .guide-hero.has-photo .guide-hero-copy { padding: 18px 16px 14px; }
+  body.plan-night main.wrap > .short-answer {
+    margin-top: 4px;
+    padding: 12px 14px 12px 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aff-poster, .related a { transition: none; }
+  .aff-poster:hover, .aff-poster:focus-visible { transform: none; }
+}

@@ -781,3 +781,83 @@ def static_poster(name, href, facts, blurb, initial, external=False, photo=None)
         return f'<article class="vcard poster-card">{inner}</article>'
     rel = ' rel="nofollow noopener"' if external else ""
     return f'<a class="vcard poster-card" href="{e(href)}"{rel}>{inner}</a>'
+
+
+def poster_shot(slug, alt, sizes="(min-width: 900px) 340px, 78vw"):
+    """A licensed photo cropped by CSS to 4:5. Empty only when the slug has no file."""
+    if not has_photo(slug):
+        POSTER_FALLBACKS.append("shot: " + str(slug))
+        return ""
+    w, h = PHOTOS.get(slug) or [1280, 853]
+    return (
+        f'<img src="{BASE}/img/{slug}-640.webp" '
+        f'srcset="{BASE}/img/{slug}-640.webp 640w, {BASE}/img/{slug}-960.webp 960w" '
+        f'sizes="{sizes}" alt="{e(alt)}" width="{int(w)}" height="{int(h)}" '
+        f'loading="lazy" decoding="async">'
+    )
+
+
+def route_stops(stops, label):
+    """MTA-style route. Each stop is (letter, name, when, href) and href is a page on this site."""
+    items = []
+    for letter, name, when, href in stops:
+        items.append(
+            f'<li><a href="{e(href)}"><b>{e(letter)}</b>'
+            f'<span>{e(name)}</span><time>{e(when)}</time></a></li>'
+        )
+    return (
+        '<section class="route-block" id="route"><h2>The night, stop by stop</h2>'
+        '<p class="small">A route line, not a walking map. Each stop is a venue page on this site.</p>'
+        f'<ol class="route" aria-label="{e(label)}">{"".join(items)}</ol></section>'
+    )
+
+
+def plan_poster(href, title, sub, cta, photo, alt):
+    """Internal poster: 4:5 photo, scrim, glass panel, one link."""
+    shot = poster_shot(photo, alt)
+    if not shot:
+        raise SystemExit(f"plan poster missing photo {photo}")
+    return (
+        f'<a class="aff-poster" href="{e(href)}">'
+        f'<span class="shot">{shot}</span>'
+        f'<span class="panel"><span class="t">{e(title)}</span>'
+        f'<span class="sub">{e(sub)}</span><span class="go">{e(cta)}</span></span></a>'
+    )
+
+
+def sponsored_poster(href, title, sub, cta, photo, alt, partner, placement, track):
+    """Affiliate poster. The href is an existing offer URL. One card, one CTA."""
+    shot = poster_shot(photo, alt)
+    if not shot:
+        raise SystemExit(f"sponsored poster missing photo {photo}")
+    return (
+        f'<a class="aff-poster" href="{e(href)}" rel="sponsored nofollow noopener" target="_blank" '
+        f'data-partner="{e(partner)}" data-placement="{e(placement)}" data-track="{e(track)}">'
+        f'<span class="shot">{shot}</span>'
+        f'<span class="panel"><span class="chip">Sponsored</span>'
+        f'<span class="t">{e(title)}</span><span class="sub">{e(sub)}</span>'
+        f'<span class="go">{e(cta)} →</span></span></a>'
+    )
+
+
+def poster_row(cards, heading, note, disclosure_href, heading_id=None):
+    hid = f' id="{e(heading_id)}"' if heading_id else ""
+    h = f"<h2{hid}>{e(heading)}</h2>" if heading else ""
+    return (
+        f'{h}<div class="aff-row">{cards}</div>'
+        f'<p class="aff-note">{e(note)} <a href="{e(disclosure_href)}">Affiliate disclosure.</a></p>'
+    )
+
+
+def tip_row(items):
+    """Glass cards. Each item is (kicker, text) copied from data already on the site."""
+    cards = "".join(
+        f'<article class="tip"><span class="chip">{e(kicker)}</span><p>{e(text)}</p></article>'
+        for kicker, text in items
+    )
+    return f'<section class="tip-row" id="tips"><h2>Group size, cost, booking</h2><div class="tips">{cards}</div></section>'
+
+
+def related_links(pairs):
+    links = "".join(f'<a href="{e(href)}">{e(name)}</a>' for name, href in pairs)
+    return f'<nav class="related" id="related" aria-label="Related pages"><h2>Related</h2>{links}</nav>'

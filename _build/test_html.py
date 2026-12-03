@@ -16,7 +16,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 MONEY = {
     "/plans/nyc-boat-party.html": "NYC boat party and sunset cruise | NY Nightlife",
-    "/plans/bachelor-party.html": "NYC bachelor party ideas | NY Nightlife",
+    "/plans/bachelor-party.html": "NYC Bachelor Party Ideas 2026 | NY Nightlife",
     "/guides/nyc-comedy-clubs.html": "NYC comedy clubs | NY Nightlife",
 }
 FAILS = 0
@@ -92,6 +92,10 @@ def main():
     bach = (ROOT / "plans/bachelorette-night.html").read_text(encoding="utf-8")
     if "with 6 people" not in bach.lower() and "With 6 people" not in bach:
         fail("bachelorette page missing stable 'With 6 people' sentence")
+    m = re.search(r"<title>(.*?)</title>", bach)
+    bach_title = html.unescape(m.group(1)) if m else ""
+    if bach_title != "NYC Bachelorette Party Ideas 2026 | NY Nightlife" or len(bach_title) > 60:
+        fail(f"bachelorette title {bach_title!r}")
     # hubs that should point at the new pages
     for hub, needle in (
         ("plans/index.html", "/plans/nyc-boat-party.html"),
@@ -295,12 +299,41 @@ def main():
     speak = (ROOT / "guides" / "nyc-speakeasies.html").read_text(encoding="utf-8")
     bach_page = (ROOT / "plans" / "bachelor-party.html").read_text(encoding="utf-8")
     for label, text in (("speakeasies", speak), ("bachelor", bach_page)):
-        for needle in ('class="guide-hero"', 'class="jump-nav"', 'class="hood-chips"', 'class="fresh"',
+        for needle in ('class="guide-hero', 'class="jump-nav"', 'class="hood-chips"', 'class="fresh"',
                        'class="short-answer"', "59f0bf98-cda3-4aaf-9bd2-b750205147c8"):
             if needle not in text:
                 fail(f"{label} missing {needle}")
     if "poster-facts" not in speak or "poster-card" not in bach_page:
         fail("guide posters missing fact rows")
+    for rel in ("plans/bachelorette-night.html", "plans/bachelor-party.html", "plans/index.html"):
+        text = (ROOT / rel).read_text(encoding="utf-8")
+        visible = re.search(
+            r'<aside class="short-answer"[^>]*>\s*<p class="label">Short answer</p><p>(.*?)</p>',
+            text, re.S)
+        plain = html.unescape(visible.group(1)) if visible else ""
+        count = len(plain.split())
+        if not 40 <= count <= 60:
+            fail(f"{rel} short answer is {count} words")
+        if 'class="route"' not in text and rel != "plans/index.html":
+            fail(f"{rel} missing the route line")
+        posters = text.count('class="aff-poster"')
+        if rel == "plans/index.html":
+            if posters < 4:
+                fail(f"{rel} has {posters} plan posters")
+        else:
+            if not 3 <= posters <= 6:
+                fail(f"{rel} has {posters} affiliate posters")
+            if text.count('rel="sponsored nofollow noopener"') < 3:
+                fail(f"{rel} affiliate posters missing sponsored rel")
+            faqs = text.count('<details class="qa"')
+            if not 5 <= faqs <= 6:
+                fail(f"{rel} FAQ count {faqs}")
+            if "FAQPage" not in text or "BreadcrumbList" not in text or "dateModified" not in text:
+                fail(f"{rel} missing FAQ, breadcrumb, or dateModified")
+            if 'loading="eager"' not in text or 'fetchpriority="high"' not in text:
+                fail(f"{rel} hero image is not prioritized")
+            if 'loading="lazy"' not in text:
+                fail(f"{rel} missing lazy images")
     if "phone booth inside Crif Dogs" not in speak:
         fail("speakeasy door fact dropped while restyling")
     moved = (ROOT / "tonight" / "friday-night-nyc.html").read_text(encoding="utf-8")

@@ -153,6 +153,7 @@ def main():
         "plans/nyc-dinner-cruises.html": affiliates.KLOOK_HARBOR,
         "plans/nyc-boat-party.html": affiliates.KLOOK_HARBOR,
         "plans/bachelor-party.html": affiliates.KLOOK_SHOW,
+        "plans/bachelorette-night.html": affiliates.KLOOK_HARBOR,
     }
     seen = []
     for path in sorted(root.rglob("*.html")):
