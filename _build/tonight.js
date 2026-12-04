@@ -212,11 +212,14 @@ data-night-page="weekend" uses the same clock for Friday 5am through Monday
     if (slug) node.setAttribute('data-line', slug);
     return node;
   }
+  function childList(node) {
+    return Array.prototype.slice.call((node && node.children) || []);
+  }
   function qsa(node, attr) {
     var out = [];
     (function rec(n) {
       if (n && n.getAttribute && n.getAttribute(attr) != null) out.push(n);
-      ((n && n.children) || []).forEach(rec);
+      childList(n).forEach(rec);
     })(node);
     return out;
   }
@@ -460,9 +463,9 @@ data-night-page="weekend" uses the same clock for Friday 5am through Monday
     qsa(board, 'data-band').forEach(function (stop) {
       if (!hasClass(stop, 'signal-stop')) return;
       var on = false;
-      (stop.children || []).forEach(function (child) {
+      childList(stop).forEach(function (child) {
         if (!hasClass(child, 'pcards')) return;
-        (child.children || []).forEach(function (card) {
+        childList(child).forEach(function (card) {
           if (hasClass(card, 'pcard') && !hasClass(card, 'is-off')) on = true;
         });
       });
@@ -471,10 +474,6 @@ data-night-page="weekend" uses the same clock for Friday 5am through Monday
     });
     var count = qsa(board, 'data-signal-count')[0];
     if (count) count.textContent = shown ? (shown === 1 ? '1 on the line' : shown + ' on the line') : 'Nothing on this line';
-    qsa(board, 'data-signal-empty').forEach(function (node) {
-      var cls = String(node.className || '').replace(/\bis-shown\b/g, '').replace(/\s+/g, ' ').trim();
-      node.className = shown ? cls : (cls + ' is-shown').trim();
-    });
   }
   function filterBar() {
     var bar = el('div', 'signal-filters');
@@ -546,9 +545,6 @@ data-night-page="weekend" uses the same clock for Friday 5am through Monday
     count.setAttribute('data-signal-count', '');
     meta.appendChild(count);
     node.appendChild(meta);
-    var empty = el('p', 'signal-empty', 'Nothing on this line.');
-    empty.setAttribute('data-signal-empty', '');
-    node.appendChild(empty);
     var groups = { early: [], prime: [], late: [], after: [], other: [] };
     rows.forEach(function (ev) {
       var start = new Date(ev.start);

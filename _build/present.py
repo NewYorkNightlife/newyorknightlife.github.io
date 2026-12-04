@@ -663,7 +663,6 @@ def signal_board(rows, heading, note, empty, attrs="", now=None):
     parts = [open_tag, f"<h2>{e(heading)}</h2>", f'<p class="small">{e(note)}</p>',
              _filter_bar(),
              f'<p class="signal-meta"><span data-signal-count>{e(count)}</span></p>',
-             '<p class="signal-empty">Nothing on this line.</p>',
              '<ol class="signal-line" aria-label="Tonight by hour">']
     for key, label, span, mark, _lo, _hi in SIGNAL_BANDS:
         band_rows = groups[key]

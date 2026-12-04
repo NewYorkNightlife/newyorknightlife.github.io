@@ -1984,7 +1984,7 @@ body.plan-night main.wrap > .short-answer {
 .line-chip[data-line="staten-island"] { --chip: #C9B6FF; }
 .line-chip.is-free { --chip: #9DCF8A; }
 .pcard-media:not(.is-poster) img {
-  filter: grayscale(1) contrast(1.12) brightness(.88);
+  filter: grayscale(1) contrast(1.15) brightness(.96);
 }
 .pcard-media:not(.is-poster)::before,
 .pcard-media:not(.is-poster)::after {
@@ -1997,7 +1997,7 @@ body.plan-night main.wrap > .short-answer {
   z-index: 1;
   background: var(--line, #6EA8FF);
   mix-blend-mode: color;
-  opacity: .78;
+  opacity: .62;
 }
 .pcard-media:not(.is-poster)::after {
   z-index: 2;
@@ -2146,8 +2146,13 @@ body.plan-night main.wrap > .short-answer {
   overflow: hidden;
 }
 .signal-board .pcard .m { -webkit-line-clamp: 1; }
+.signal-board .pcard .price { font-size: 10px; letter-spacing: .08em; color: var(--muted); }
 .pcard.is-off,
 .signal-stop.is-empty { display: none; }
+@media (max-width: 767px) {
+  /* Nyla is a fixed launcher at the top right. End the bar before she covers a chip. */
+  .signal-filters { margin-right: 112px; }
+}
 .signal-clear {
   position: relative;
   height: 28px;
