@@ -429,11 +429,121 @@ def _when(ev):
     return start.strftime("%a %b ") + str(start.day) + f" · {hour}{minute}{ap}"
 
 
+_WEEKDAY = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+_MONTH = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+# Hour bands on the 5pm–5am line. Hours before 5am are shifted +24.
+SIGNAL_BANDS = (
+    ("early", "Early", "5–7pm", "5", 17, 19),
+    ("prime", "Prime", "7–11pm", "7", 19, 23),
+    ("late", "Late", "11–2am", "11", 23, 26),
+    ("after", "After 2", "2–5am", "2", 26, 29),
+)
+_BORO_LABEL = {
+    "manhattan": "Manhattan",
+    "brooklyn": "Brooklyn",
+    "queens": "Queens",
+    "bronx": "Bronx",
+    "staten-island": "Staten Island",
+}
+
+
+def boro_slug(name):
+    key = (name or "").strip().lower()
+    if key in ("staten island", "staten-island"):
+        return "staten-island"
+    return key if key in _BORO_LABEL else ""
+
+
+def night_hour(start):
+    hour = start.astimezone(evs.NY).hour
+    return hour + 24 if hour < 5 else hour
+
+
+def band_key(hour):
+    for key, _label, _span, _mark, lo, hi in SIGNAL_BANDS:
+        if lo <= hour < hi:
+            return key
+    return ""
+
+
+def band_state(now):
+    """The lit stop. Daytime points at Early as the next station."""
+    if now is None:
+        return "", ""
+    hour = now.astimezone(evs.NY).hour
+    if hour < 5:
+        hour += 24
+    if 5 <= hour < 17:
+        return "early", "is-soon"
+    key = band_key(hour)
+    return (key, "is-now") if key else ("", "")
+
+
+def is_free_event(ev):
+    """Parks programs and permitted street events are public. A $0 price is free too."""
+    price = ev.get("price_min")
+    if price is not None:
+        try:
+            return float(price) <= 0
+        except (TypeError, ValueError):
+            return False
+    return (ev.get("source") or "") in ("nyc_parks", "nyc_permits")
+
+
+def clock_bits(ev):
+    start = evs.parse_when(ev.get("start"))
+    if not start:
+        return None
+    start = start.astimezone(evs.NY)
+    hour = start.hour
+    h12 = hour % 12 or 12
+    return {
+        "hm": f"{h12}:{start.minute:02d}",
+        "ap": "am" if hour < 12 else "pm",
+        "day": f"{_WEEKDAY[start.weekday()]} {_MONTH[start.month - 1]} {start.day}",
+        "iso": start.isoformat(),
+        "late": hour >= 23 or hour < 5,
+        "band": band_key(night_hour(start)),
+    }
+
+
+def line_chip(label, slug="", extra=""):
+    if not label:
+        return ""
+    cls = "line-chip" + (f" {extra}" if extra else "")
+    data = f' data-line="{e(slug)}"' if slug else ""
+    return f'<span class="{cls}"{data}>{e(label)}</span>'
+
+
+def _chips(ev, slug):
+    hood = (ev.get("neighborhood") or "").strip()
+    label = hood or _BORO_LABEL.get(slug, "")
+    parts = []
+    if label:
+        parts.append(line_chip(label, slug))
+    if is_free_event(ev):
+        parts.append(line_chip("Free", "", "is-free"))
+    if not parts:
+        return ""
+    return '<span class="line-chips">' + "".join(parts) + "</span>"
+
+
+def when_block(clock):
+    if not clock:
+        return ""
+    return (
+        f'<span class="sig-when">'
+        f'<time datetime="{e(clock["iso"])}">{e(clock["hm"])}</time>'
+        f'<span class="sig-ap">{e(clock["ap"])}</span>'
+        f'<span class="sig-day">{e(clock["day"])}</span>'
+        f"</span>"
+    )
+
+
 def event_card(ev):
     cat = ev.get("category") or "parks"
     label = CAT_LABEL.get(cat, "Event")
     where = " · ".join(x for x in (ev.get("venue_name"), ev.get("borough")) if x)
-    when = _when(ev)
     title = ev.get("title") or "Event"
     alt = e(title + (" at " + ev["venue_name"] if ev.get("venue_name") else ""))
     src = ev.get("image_local") or ""
@@ -467,13 +577,22 @@ def event_card(ev):
     href = ev.get("url") or "/tonight/"
     external = href.startswith("http")
     rel = ' rel="noopener" target="_blank"' if external else ""
-    kicker = " · ".join(x for x in (label, when) if x)
+    clock = clock_bits(ev)
+    slug = boro_slug(ev.get("borough"))
+    chips = _chips(ev, slug)
+    if chips:
+        where = ev.get("venue_name") or ""
+    free = "1" if is_free_event(ev) else "0"
+    late = "1" if clock and clock["late"] else "0"
+    band = f' data-band="{e(clock["band"])}"' if clock else ""
+    data = f' data-boro="{e(slug)}" data-free="{free}" data-late="{late}"{band}'
     return (
-        f'<a class="pcard rise" data-cat="{e(cat)}" href="{e(href)}"{rel}>'
+        f'<a class="pcard rise" data-cat="{e(cat)}"{data} href="{e(href)}"{rel}>'
         f'<span class="{media_cls}">{media}</span>'
-        f'<span class="pcard-body"><span class="kicker">{e(kicker)}</span>'
+        f'<span class="pcard-body">{when_block(clock)}'
+        f'<span class="kicker">{e(label)}</span>'
         f'<span class="t">{e(ev.get("title") or "Event")}</span>'
-        f'<span class="m">{e(where)}</span>{price}{source}</span></a>'
+        f'<span class="m">{e(where)}</span>{chips}{price}{source}</span></a>'
     )
 
 
@@ -491,6 +610,75 @@ def events_html(rows, heading, note, empty, attrs=""):
             f"<p class=\"small\">{e(note)}</p><div class=\"pcards\">{cards}</div></section>")
 
 
+def _filter_bar():
+    buttons = (
+        ("all", "All", True),
+        ("manhattan", "Manhattan", False),
+        ("brooklyn", "Brooklyn", False),
+        ("queens", "Queens", False),
+        ("bronx", "Bronx", False),
+        ("staten-island", "Staten Island", False),
+        ("free", "Free", False),
+        ("late", "Late night", False),
+    )
+    parts = ['<div class="signal-filters" role="toolbar" aria-label="Filter tonight">']
+    for key, label, on in buttons:
+        cls = "sig-f is-on" if on else "sig-f"
+        pressed = "true" if on else "false"
+        parts.append(
+            f'<button type="button" class="{cls}" data-sig="{key}" aria-pressed="{pressed}">{e(label)}</button>'
+        )
+    parts.append("</div>")
+    return "".join(parts)
+
+
+def _stop(key, label, span, mark, state):
+    cls = "signal-stop" + (f" {state}" if state else "")
+    return (
+        f'<li class="{cls}" data-band="{e(key)}">'
+        f'<div class="stop-head"><b aria-hidden="true">{e(mark)}</b>'
+        f"<div><span class=\"stop-k\">{e(label)}</span>"
+        + (f"<time>{e(span)}</time>" if span else "")
+        + "</div></div>"
+    )
+
+
+def signal_board(rows, heading, note, empty, attrs="", now=None):
+    """Tonight, as stations on the 5pm–5am line. The week grid stays events_html."""
+    if not rows:
+        return events_html(rows, heading, note, empty, attrs)
+    groups = {key: [] for key, *_rest in SIGNAL_BANDS}
+    rest = []
+    for ev in rows:
+        clock = clock_bits(ev)
+        key = clock["band"] if clock else ""
+        if key in groups:
+            groups[key].append(ev)
+        else:
+            rest.append(ev)
+    state_key, state_name = band_state(now)
+    n = len(rows)
+    count = "1 on the line" if n == 1 else f"{n} on the line"
+    open_tag = _section_open(attrs).replace('class="whats-on"', 'class="whats-on signal-board"', 1)
+    parts = [open_tag, f"<h2>{e(heading)}</h2>", f'<p class="small">{e(note)}</p>',
+             _filter_bar(),
+             f'<p class="signal-meta"><span data-signal-count>{e(count)}</span></p>',
+             '<p class="signal-empty">Nothing on this line.</p>',
+             '<ol class="signal-line" aria-label="Tonight by hour">']
+    for key, label, span, mark, _lo, _hi in SIGNAL_BANDS:
+        band_rows = groups[key]
+        if not band_rows:
+            continue
+        state = state_name if key == state_key else ""
+        parts.append(_stop(key, label, span, mark, state))
+        parts.append('<div class="pcards">' + "".join(event_card(ev) for ev in band_rows) + "</div></li>")
+    if rest:
+        parts.append(_stop("other", "Also listed", "", "•", ""))
+        parts.append('<div class="pcards">' + "".join(event_card(ev) for ev in rest) + "</div></li>")
+    parts.append("</ol></section>")
+    return "".join(parts)
+
+
 def venue_poster(v, when):
     """A checked venue in the same poster frame as an event card."""
     slug = v.get("slug") or ""
@@ -503,18 +691,22 @@ def venue_poster(v, when):
     else:
         POSTER_FALLBACKS.append("venue: " + name)
         media = f'<span class="pcard-media cat-nightlife is-poster">{night_poster(name, "Nightlife", area)}</span>'
+    boro = boro_slug(v.get("borough"))
+    chip = line_chip(_BORO_LABEL.get(boro, ""), boro)
+    chips = f'<span class="line-chips">{chip}</span>' if chip else ""
     return (
-        f'<a class="pcard rise" data-cat="nightlife" href="{e(href)}">'
+        f'<a class="pcard rise" data-cat="nightlife" data-boro="{e(boro)}" href="{e(href)}">'
         f'{media}'
         f'<span class="pcard-body"><span class="kicker">Open past midnight</span>'
         f'<span class="t">{e(name)}</span>'
-        f'<span class="m">{e(where)}</span></span></a>'
+        f'<span class="m">{e(where)}</span>{chips}</span></a>'
     )
 
 
 def empty_night(next_rows, posters, note, attrs):
     """No bare zero. The night section shows what is next and who is open late."""
     parts = [_section_open(attrs), "<h2>Tonight</h2>",
+             '<div class="signal-clear" aria-hidden="true"><i></i><i></i><i></i><i></i></div>',
              "<p>Nothing in the 5pm–5am window is still ahead in the latest feed.</p>",
              f'<p class="small">{e(note)}</p>']
     if next_rows:

@@ -20,6 +20,13 @@ data-night-page="weekend" uses the same clock for Friday 5am through Monday
   var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   var LONG = { Sun: 'Sunday', Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday', Thu: 'Thursday', Fri: 'Friday', Sat: 'Saturday' };
   var LABEL = { music: 'Music', comedy: 'Comedy', club: 'Dance', nightlife: 'Nightlife', theatre: 'Theatre', parks: 'Parks', festival: 'Festival', tour: 'Tour', cruise: 'Cruise' };
+  var BORO_LABEL = { manhattan: 'Manhattan', brooklyn: 'Brooklyn', queens: 'Queens', bronx: 'Bronx', 'staten-island': 'Staten Island' };
+  var BANDS = [
+    ['early', 'Early', '5\u20137pm', '5', 17, 19],
+    ['prime', 'Prime', '7\u201311pm', '7', 19, 23],
+    ['late', 'Late', '11\u20132am', '11', 23, 26],
+    ['after', 'After 2', '2\u20135am', '2', 26, 29]
+  ];
   var IMG_HOSTS = ['ticketm.net', 'ticketmaster.com', 'nycgovparks.org'];
   var THREE_H = 3 * 60 * 60 * 1000;
   // Real photos for cards without an image of their own: the venue's photo
@@ -170,6 +177,49 @@ data-night-page="weekend" uses the same clock for Friday 5am through Monday
     var day = parseInt(p.day, 10);
     return p.weekday + ' ' + (MONTHS[+p.month - 1] || '') + ' ' + day + ' · ' + h12 + (min ? ':' + (min < 10 ? '0' : '') + min : '') + ap;
   }
+  function boroSlug(name) {
+    var key = String(name || '').trim().toLowerCase();
+    if (key === 'staten island' || key === 'staten-island') return 'staten-island';
+    return BORO_LABEL[key] ? key : '';
+  }
+  function bandKey(hour) {
+    var h = hour < 5 ? hour + 24 : hour;
+    for (var i = 0; i < BANDS.length; i++) {
+      if (h >= BANDS[i][4] && h < BANDS[i][5]) return BANDS[i][0];
+    }
+    return '';
+  }
+  function isFree(ev) {
+    if (ev.price_min != null && isFinite(+ev.price_min)) return +ev.price_min <= 0;
+    return ev.source === 'nyc_parks' || ev.source === 'nyc_permits';
+  }
+  function clockOf(date, iso) {
+    var p = nyParts(date);
+    var hour = parseInt(p.hour, 10) % 24;
+    var min = parseInt(p.minute, 10) || 0;
+    var h12 = hour % 12 || 12;
+    return {
+      hm: h12 + ':' + (min < 10 ? '0' : '') + min,
+      ap: hour < 12 ? 'am' : 'pm',
+      day: p.weekday + ' ' + (MONTHS[+p.month - 1] || '') + ' ' + parseInt(p.day, 10),
+      iso: iso || '',
+      late: hour >= 23 || hour < 5,
+      band: bandKey(hour)
+    };
+  }
+  function chipEl(label, slug, extra) {
+    var node = el('span', 'line-chip' + (extra ? ' ' + extra : ''), label);
+    if (slug) node.setAttribute('data-line', slug);
+    return node;
+  }
+  function qsa(node, attr) {
+    var out = [];
+    (function rec(n) {
+      if (n && n.getAttribute && n.getAttribute(attr) != null) out.push(n);
+      ((n && n.children) || []).forEach(rec);
+    })(node);
+    return out;
+  }
   function safeHref(url) {
     if (!url) return R('tonight/');
     if (url.charAt(0) === '/' && url.charAt(1) !== '/') return R(url);
@@ -273,12 +323,33 @@ data-night-page="weekend" uses the same clock for Friday 5am through Monday
     }
     var body = el('span', 'pcard-body');
     var start = new Date(ev.start);
-    var kicker = [LABEL[cat] || 'Event'];
-    if (!isNaN(start.getTime())) kicker.push(whenLabel(start));
-    body.appendChild(el('span', 'kicker', kicker.filter(Boolean).join(' · ')));
+    var clock = isNaN(start.getTime()) ? null : clockOf(start, ev.start);
+    var slug = boroSlug(ev.borough);
+    var hood = String(ev.neighborhood || '').trim();
+    var chipLabel = hood || BORO_LABEL[slug] || '';
+    a.setAttribute('data-boro', slug);
+    a.setAttribute('data-free', isFree(ev) ? '1' : '0');
+    a.setAttribute('data-late', clock && clock.late ? '1' : '0');
+    if (clock) a.setAttribute('data-band', clock.band);
+    if (clock) {
+      var when = el('span', 'sig-when');
+      var time = el('time', null, clock.hm);
+      if (clock.iso) time.setAttribute('datetime', clock.iso);
+      when.appendChild(time);
+      when.appendChild(el('span', 'sig-ap', clock.ap));
+      when.appendChild(el('span', 'sig-day', clock.day));
+      body.appendChild(when);
+    }
+    body.appendChild(el('span', 'kicker', catLabel));
     body.appendChild(el('span', 't', ev.title || 'Event'));
-    var where = [ev.venue_name, ev.borough].filter(Boolean).join(' · ');
+    var where = chipLabel ? (ev.venue_name || '') : [ev.venue_name, ev.borough].filter(Boolean).join(' · ');
     if (where) body.appendChild(el('span', 'm', where));
+    if (chipLabel || isFree(ev)) {
+      var chips = el('span', 'line-chips');
+      if (chipLabel) chips.appendChild(chipEl(chipLabel, slug));
+      if (isFree(ev)) chips.appendChild(chipEl('Free', '', 'is-free'));
+      body.appendChild(chips);
+    }
     if (ev.price_min != null && isFinite(+ev.price_min)) {
       var price = +ev.price_min;
       var width = Math.max(4, Math.min(100, price / 150 * 100));
@@ -345,11 +416,18 @@ data-night-page="weekend" uses the same clock for Friday 5am through Monday
     var photo = typeof v.photo === 'string' && /^img\/[a-z0-9-]+\.webp$/.test(v.photo) ? R(v.photo) : '';
     if (photo) attachImage(media, photo, '', 640, 427, v.name || 'Venue', 'Nightlife', area);
     else usePoster(media, v.name || 'Venue', 'Nightlife', area);
+    var slug = boroSlug(v.borough);
+    a.setAttribute('data-boro', slug);
     var body = el('span', 'pcard-body');
     body.appendChild(el('span', 'kicker', 'Open past midnight'));
     body.appendChild(el('span', 't', v.name || 'Venue'));
     var where = [v.hood || v.neighborhood, spanText(row.span)].filter(Boolean).join(' · ');
     if (where) body.appendChild(el('span', 'm', where));
+    if (BORO_LABEL[slug]) {
+      var chips = el('span', 'line-chips');
+      chips.appendChild(chipEl(BORO_LABEL[slug], slug));
+      body.appendChild(chips);
+    }
     a.appendChild(media);
     a.appendChild(body);
     return a;
@@ -358,6 +436,160 @@ data-night-page="weekend" uses the same clock for Friday 5am through Monday
     var d = el('div', 'pcards');
     nodes.forEach(function (n) { d.appendChild(n); });
     return d;
+  }
+  function setPressed(btn, on) {
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    var cls = String(btn.className || '').replace(/\bis-on\b/g, '').replace(/\s+/g, ' ').trim();
+    btn.className = on ? (cls + ' is-on').trim() : cls;
+  }
+  function applySignal(board) {
+    var boro = board.getAttribute('data-boro') || '';
+    var free = board.getAttribute('data-free') === '1';
+    var late = board.getAttribute('data-late') === '1';
+    var shown = 0;
+    qsa(board, 'data-boro').forEach(function (card) {
+      if (!hasClass(card, 'pcard')) return;
+      var ok = true;
+      if (boro && card.getAttribute('data-boro') !== boro) ok = false;
+      if (free && card.getAttribute('data-free') !== '1') ok = false;
+      if (late && card.getAttribute('data-late') !== '1') ok = false;
+      var cls = String(card.className || '').replace(/\bis-off\b/g, '').replace(/\s+/g, ' ').trim();
+      card.className = ok ? cls : (cls + ' is-off').trim();
+      if (ok) shown += 1;
+    });
+    qsa(board, 'data-band').forEach(function (stop) {
+      if (!hasClass(stop, 'signal-stop')) return;
+      var on = false;
+      (stop.children || []).forEach(function (child) {
+        if (!hasClass(child, 'pcards')) return;
+        (child.children || []).forEach(function (card) {
+          if (hasClass(card, 'pcard') && !hasClass(card, 'is-off')) on = true;
+        });
+      });
+      var cls = String(stop.className || '').replace(/\bis-empty\b/g, '').replace(/\s+/g, ' ').trim();
+      stop.className = on ? cls : (cls + ' is-empty').trim();
+    });
+    var count = qsa(board, 'data-signal-count')[0];
+    if (count) count.textContent = shown ? (shown === 1 ? '1 on the line' : shown + ' on the line') : 'Nothing on this line';
+    qsa(board, 'data-signal-empty').forEach(function (node) {
+      var cls = String(node.className || '').replace(/\bis-shown\b/g, '').replace(/\s+/g, ' ').trim();
+      node.className = shown ? cls : (cls + ' is-shown').trim();
+    });
+  }
+  function filterBar() {
+    var bar = el('div', 'signal-filters');
+    bar.setAttribute('role', 'toolbar');
+    bar.setAttribute('aria-label', 'Filter tonight');
+    [
+      ['all', 'All', true],
+      ['manhattan', 'Manhattan'],
+      ['brooklyn', 'Brooklyn'],
+      ['queens', 'Queens'],
+      ['bronx', 'Bronx'],
+      ['staten-island', 'Staten Island'],
+      ['free', 'Free'],
+      ['late', 'Late night']
+    ].forEach(function (row) {
+      var button = el('button', 'sig-f' + (row[2] ? ' is-on' : ''), row[1]);
+      button.setAttribute('type', 'button');
+      button.setAttribute('data-sig', row[0]);
+      button.setAttribute('aria-pressed', row[2] ? 'true' : 'false');
+      bar.appendChild(button);
+    });
+    return bar;
+  }
+  function wireSignal(board) {
+    board.setAttribute('data-boro', '');
+    board.setAttribute('data-free', '0');
+    board.setAttribute('data-late', '0');
+    qsa(board, 'data-sig').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var key = btn.getAttribute('data-sig');
+        if (key === 'all') {
+          board.setAttribute('data-boro', '');
+          board.setAttribute('data-free', '0');
+          board.setAttribute('data-late', '0');
+        } else if (key === 'free') {
+          board.setAttribute('data-free', board.getAttribute('data-free') === '1' ? '0' : '1');
+        } else if (key === 'late') {
+          board.setAttribute('data-late', board.getAttribute('data-late') === '1' ? '0' : '1');
+        } else {
+          board.setAttribute('data-boro', board.getAttribute('data-boro') === key ? '' : key);
+        }
+        var boro = board.getAttribute('data-boro') || '';
+        var freeOn = board.getAttribute('data-free') === '1';
+        var lateOn = board.getAttribute('data-late') === '1';
+        qsa(board, 'data-sig').forEach(function (b) {
+          var k = b.getAttribute('data-sig');
+          var on = k === 'all' ? (!boro && !freeOn && !lateOn) : (k === 'free' ? freeOn : (k === 'late' ? lateOn : k === boro));
+          setPressed(b, on);
+        });
+        applySignal(board);
+      });
+    });
+  }
+  function bandState(now) {
+    var hour = parseInt(nyParts(now).hour, 10) % 24;
+    if (hour < 5) hour += 24;
+    if (hour >= 5 && hour < 17) return { key: 'early', cls: 'is-soon' };
+    var key = bandKey(hour);
+    return { key: key, cls: key ? 'is-now' : '' };
+  }
+  function fillSignal(node, heading, note, rows) {
+    clear(node);
+    if (!hasClass(node, 'signal-board')) node.className = ((node.className || '') + ' signal-board').trim();
+    node.appendChild(el('h2', null, heading));
+    node.appendChild(el('p', 'small', note));
+    node.appendChild(filterBar());
+    var meta = el('p', 'signal-meta');
+    var count = el('span', null, rows.length === 1 ? '1 on the line' : (rows.length + ' on the line'));
+    count.setAttribute('data-signal-count', '');
+    meta.appendChild(count);
+    node.appendChild(meta);
+    var empty = el('p', 'signal-empty', 'Nothing on this line.');
+    empty.setAttribute('data-signal-empty', '');
+    node.appendChild(empty);
+    var groups = { early: [], prime: [], late: [], after: [], other: [] };
+    rows.forEach(function (ev) {
+      var start = new Date(ev.start);
+      var key = isNaN(start.getTime()) ? '' : bandKey(parseInt(nyParts(start).hour, 10) % 24);
+      (groups[key] || groups.other).push(ev);
+    });
+    var ol = el('ol', 'signal-line');
+    ol.setAttribute('aria-label', 'Tonight by hour');
+    var state = bandState(new Date());
+    BANDS.forEach(function (band) {
+      if (!groups[band[0]].length) return;
+      var li = el('li', 'signal-stop' + (state.key === band[0] && state.cls ? ' ' + state.cls : ''));
+      li.setAttribute('data-band', band[0]);
+      var head = el('div', 'stop-head');
+      var mark = el('b', null, band[3]);
+      mark.setAttribute('aria-hidden', 'true');
+      head.appendChild(mark);
+      var copy = el('div');
+      copy.appendChild(el('span', 'stop-k', band[1]));
+      copy.appendChild(el('time', null, band[2]));
+      head.appendChild(copy);
+      li.appendChild(head);
+      li.appendChild(grid(groups[band[0]].map(eventCard)));
+      ol.appendChild(li);
+    });
+    if (groups.other.length) {
+      var extra = el('li', 'signal-stop');
+      extra.setAttribute('data-band', 'other');
+      var head = el('div', 'stop-head');
+      var mark = el('b', null, '\u2022');
+      mark.setAttribute('aria-hidden', 'true');
+      head.appendChild(mark);
+      var copy = el('div');
+      copy.appendChild(el('span', 'stop-k', 'Also listed'));
+      head.appendChild(copy);
+      extra.appendChild(head);
+      extra.appendChild(grid(groups.other.map(eventCard)));
+      ol.appendChild(extra);
+    }
+    node.appendChild(ol);
+    wireSignal(node);
   }
   function fillEvents(node, heading, note, rows, emptyText) {
     clear(node);
@@ -373,6 +605,10 @@ data-night-page="weekend" uses the same clock for Friday 5am through Monday
   function fillEmpty(node, nextRows, venues, note) {
     clear(node);
     node.appendChild(el('h2', null, 'Tonight'));
+    var rail = el('div', 'signal-clear');
+    rail.setAttribute('aria-hidden', 'true');
+    for (var i = 0; i < 4; i++) rail.appendChild(el('i'));
+    node.appendChild(rail);
     node.appendChild(el('p', null, 'Nothing in the 5pm–5am window is still ahead in the latest feed.'));
     node.appendChild(el('p', 'small', note));
     if (nextRows.length) {
@@ -542,7 +778,7 @@ data-night-page="weekend" uses the same clock for Friday 5am through Monday
         fillEmpty(section, part.week.slice(0, 6), late, note);
       }
     } else if (part.tonight.length) {
-      fillEvents(section, 'Tonight', note, part.tonight.slice(0, 24), 'Nothing in the 5pm–5am window is still ahead in the latest feed.');
+      fillSignal(section, 'Tonight', note, part.tonight.slice(0, 80));
       if (weekSection) fillEvents(weekSection, 'This week', weekNote, part.week.slice(0, 24), 'No later listings in this feed.');
     } else {
       fillEmpty(section, part.week.slice(0, 6), late, note);
