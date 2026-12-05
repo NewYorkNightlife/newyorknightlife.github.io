@@ -1,12 +1,12 @@
 {
- "end": "2026-12-05T06:00:00-05:00",
- "fetched": "2026-12-04T21:59:29+00:00",
- "issued": "2026-12-04T18:22:17+00:00",
+ "end": "2026-12-06T06:00:00-05:00",
+ "fetched": "2026-12-05T21:53:10+00:00",
+ "issued": "2026-12-05T18:27:46+00:00",
  "period": "Tonight",
- "rain_pct": 100,
- "short": "Light Rain",
+ "rain_pct": 1,
+ "short": "Mostly Cloudy",
  "source": "National Weather Service (weather.gov)",
- "start": "2026-12-04T18:00:00-05:00",
- "temp_f": 54,
- "wind": "5 to 9 mph S"
+ "start": "2026-12-05T18:00:00-05:00",
+ "temp_f": 45,
+ "wind": "9 mph N"
 }
