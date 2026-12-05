@@ -224,6 +224,18 @@ function checkBuiltMedia() {
   const tonightTitles = texts(one.section, 't');
   const weekTitles = texts(one.week, 't');
   check('1am tonight card is the 10pm show', tonightTitles.indexOf('Ten Oclock Show') === 0 && tonightTitles.indexOf('Seven Ended') < 0);
+  const primeStop = byClass(one.section, 'signal-stop').find((s) => s.getAttribute('data-band') === 'prime');
+  const tenCard = byClass(one.section, 'pcard').find((c) => texts(c, 't').includes('Ten Oclock Show'));
+  check('10pm show sits on the prime stop', primeStop && texts(primeStop, 't').includes('Ten Oclock Show'));
+  check('10pm show clock reads 10:00', tenCard && allText(tenCard).indexOf('10:00') >= 0 && allText(tenCard).indexOf('pm') >= 0);
+  check('tonight has a tappable filter bar', byClass(one.section, 'signal-filters').length === 1 && byClass(one.section, 'sig-f').length >= 8);
+  const manBtn = byClass(one.section, 'sig-f').find((b) => b.getAttribute('data-sig') === 'manhattan');
+  (manBtn.listeners.click || []).forEach((fn) => fn());
+  check('borough filter hides an untagged show', classes(tenCard).includes('is-off'));
+  check('a filter with no matches does not say zero', allText(one.section).indexOf('Nothing on this line') >= 0 && allText(one.section).indexOf('0 events') < 0);
+  const allBtn = byClass(one.section, 'sig-f').find((b) => b.getAttribute('data-sig') === 'all');
+  (allBtn.listeners.click || []).forEach((fn) => fn());
+  check('all brings the show back', !classes(tenCard).includes('is-off'));
   check('1am hides the ended 7pm show entirely', allText(one.section).indexOf('Seven Ended') < 0 && allText(one.week).indexOf('Seven Ended') < 0);
   check('1am keeps the next evening out of tonight', tonightTitles.indexOf('Next Evening') < 0 && weekTitles.indexOf('Next Evening') >= 0);
   check('1am summary names Tuesday and not a bare zero',
@@ -232,6 +244,7 @@ function checkBuiltMedia() {
   const later = await run('2026-11-20T18:00:00-05:00', 'home');
   check('later-day home date is Friday', later.line.textContent.startsWith('Fri 2026-11-20 · 1 tonight'));
   check('later-day card is Friday night', texts(later.section, 't').indexOf('Friday Late') >= 0);
+  check('home strip stays a card grid', byClass(later.section, 'signal-line').length === 0);
   check('later-day does not keep the baked Tuesday line', later.line.textContent.indexOf('2026-11-17') < 0);
   check('later-day updated stamp is still the refresh', later.stamp.textContent === 'Updated 2026-11-17 11:18pm ET');
 
@@ -250,6 +263,7 @@ function checkBuiltMedia() {
     midweek.line.textContent === 'Fri\u2013Sun Nov 20\u201322 \u00b7 2 events');
   check('wednesday weekend shows friday and saturday',
     texts(midweek.section, 't').indexOf('Friday Late') >= 0 && texts(midweek.section, 't').indexOf('Saturday Show') >= 0);
+  check('weekend stays grouped by day', byClass(midweek.section, 'signal-line').length === 0);
   check('wednesday weekend leaves out tuesday', allText(midweek.section).indexOf('Ten Oclock Show') < 0);
   check('wednesday weekend summary names the days and not a bare zero',
     midweek.copy.textContent.indexOf('Friday Nov 20 through Sunday Nov 22') >= 0 && !bareZero(midweek.copy.textContent));

@@ -125,8 +125,8 @@ def tonight_page(H, vs):
     line = present.hero_line(now, len(tonight), len(tonight) + len(week), len(late_rows))
     attrs = present.night_attrs("tonight")
     if tonight:
-        tonight_html = present.events_html(tonight, "Tonight", note,
-                                           "Nothing in the 5pm–5am window is still ahead in the latest feed.", attrs)
+        tonight_html = present.signal_board(tonight, "Tonight", note,
+                                            "Nothing in the 5pm–5am window is still ahead in the latest feed.", attrs, now)
         later = week
         later_heading = "This week"
     else:
