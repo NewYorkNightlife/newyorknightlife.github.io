@@ -1,6 +1,6 @@
 {
  "schema": 3,
- "generated": "2026-12-04T12:41:48-05:00",
+ "generated": "2026-12-06T12:47:26-05:00",
  "feed_fetched_at": "2026-11-10T21:40:29-05:00",
  "venues": [
   {
@@ -1321,6 +1321,15 @@
    "url": "plans/bachelor-party.html",
    "group": null,
    "blurb": "NYC bachelor party ideas we could verify: an 18+ DJ cruise from Pier 83, comedy clubs, and nightclubs with checked door facts. No package price.",
+   "options": [],
+   "combo": null
+  },
+  {
+   "slug": "birthday-night",
+   "title": "NYC Birthday Party Ideas 2026",
+   "url": "plans/birthday-night.html",
+   "group": null,
+   "blurb": "Birthday night out in NYC for adults: a dinner cruise, a comedy show, a speakeasy crawl, or a rooftop and a club. No package price.",
    "options": [],
    "combo": null
   },
