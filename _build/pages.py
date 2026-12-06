@@ -143,6 +143,7 @@ def playbook(page, write, u, actions, fmt_date, pb, H, vs):
     related = present.related_links((
         ("Dinner cruises", u("/plans/nyc-dinner-cruises.html")),
         ("Boat party", u("/plans/nyc-boat-party.html")),
+        ("Birthday night", u("/plans/birthday-night.html")),
         ("Bachelor party", u("/plans/bachelor-party.html")),
         ("Comedy clubs", u("/guides/nyc-comedy-clubs.html")),
         ("Dress codes", u("/guides/nyc-dress-codes.html")),
@@ -250,10 +251,11 @@ def home(page, write, u, vs, H):
 {events_block}
 {night}
 <h2>Beyond the bar</h2>
-<p class="lede">Cruises, a boat party, a bachelor night, comedy rooms, and the door facts. Each page only states what we could verify.</p>
+<p class="lede">Cruises, a boat party, a birthday night, a bachelor night, comedy rooms, and the door facts. Each page only states what we could verify.</p>
 <a class="card-link" href="{u('/plans/nyc-dinner-cruises.html')}"><span>Dinner and sunset cruises<span class="sub">Piers and timing we could verify</span></span><span class="go">Read →</span></a>
 <a class="card-link" href="{u('/plans/nyc-boat-party.html')}"><span>NYC boat party<span class="sub">DJ cruise, sunset sail, and the dinner boat</span></span><span class="go">Read →</span></a>
 <a class="card-link" href="{u('/plans/bachelor-party.html')}"><span>Bachelor party ideas<span class="sub">A boat, a comedy room, or a checked club</span></span><span class="go">Read →</span></a>
+<a class="card-link" href="{u('/plans/birthday-night.html')}"><span>Birthday night<span class="sub">Dinner, comedy, a speakeasy, or a rooftop</span></span><span class="go">See ideas →</span></a>
 <a class="card-link" href="{u('/guides/nyc-comedy-clubs.html')}"><span>NYC comedy clubs<span class="sub">Rooms we could verify, plus comedy in the feed</span></span><span class="go">Read →</span></a>
 <a class="card-link" href="{u('/guides/nyc-dress-codes.html')}"><span>Dress codes<span class="sub">What {n} venues say, or that they say nothing</span></span><span class="go">Read →</span></a>
 <a class="card-link" href="{u('/guides/nyc-bar-closing-time.html')}"><span>The 4am rule<span class="sub">When service stops, and who lists later hours</span></span><span class="go">Read →</span></a>
@@ -263,7 +265,8 @@ def home(page, write, u, vs, H):
 <a class="card-link" href="{u('/guides/nyc-holiday-nights.html')}"><span>Holiday nights 2026<span class="sub">Lights, winter villages, and bars after dark</span></span><span class="go">Read →</span></a>
 <a class="card-link" href="{u('/guides/nyc-new-years-eve.html')}"><span>New Year's Eve 2026<span class="sub">Ball drop and cruises, only what the official pages say</span></span><span class="go">Read →</span></a>
 <h2>Group nights</h2>
-<a class="card-link" href="{u('/plans/')}"><span>Group nights<span class="sub">Bachelorette prices and the cruise guide</span></span><span class="go">Open →</span></a>
+<a class="card-link" href="{u('/plans/')}"><span>Group nights<span class="sub">Birthday ideas, bachelorette prices, and the cruise guide</span></span><span class="go">Open →</span></a>
+<a class="card-link" href="{u('/plans/birthday-night.html')}"><span>Birthday night<span class="sub">Dinner cruise, comedy, speakeasy, or rooftop</span></span><span class="go">See ideas →</span></a>
 <a class="card-link" href="{u('/plans/bachelorette-night.html')}"><span>Bachelorette Night for 10<span class="sub">Cruise, party bus or yacht, priced per person</span></span><span class="go">See prices →</span></a>
 {H['home_box']()}
 <script defer src="{H['tonight_js']}"></script>
@@ -528,15 +531,15 @@ def plans_hub(page, write, u, H):
         ("Where do the cruises leave from?",
          "The dinner and sunset cruise guide covers piers and timing. It was checked Nov 11, 2026, and it does not publish a dinner-cruise price."),
         ("What else is on this page?",
-         "A boat party page and a bachelor party page, both checked Nov 16, 2026, plus comedy clubs the rooms themselves publish."),
-        ("Is there a bachelor party price on this site?",
-         "No. The bachelor page does not publish a package price. The only per-person split is Bachelorette Night for a group of 10."),
+         "A birthday night page, a boat party page, and a bachelor party page. The boat and bachelor pages were checked Nov 16, 2026. Comedy clubs are the rooms the clubs publish."),
+        ("Is there a birthday or bachelor package price?",
+         "No. The birthday page and the bachelor page do not publish a package price. The only per-person split is Bachelorette Night for a group of 10."),
         ("Which checked room turns a bachelor or bachelorette party away?",
          "The Back Room's page says bachelor and bachelorette parties are not allowed. The other rooms linked from the party pages do not print that ban."),
     ]
     short = _require_words(
         "plans hub",
-        "Group Nights HQ is checked pages for a bachelorette night, a bachelor night, a boat party, and harbor cruises. "
+        "Group Nights HQ is checked pages for a birthday night, a bachelorette night, a bachelor night, a boat party, and harbor cruises. "
         "The bachelorette split is for 10 people, from listings checked Oct 18, 2026. The boat and bachelor pages were "
         "checked Nov 16, 2026. None of these pages invents a package price.")
     credit = f'<a href="{e(HOME_PHOTO["page"])}" rel="noopener">{e(HOME_PHOTO["credit"])}</a> · {e(HOME_PHOTO["license"])}'
@@ -548,6 +551,9 @@ def plans_hub(page, write, u, H):
         present.plan_poster("/plans/bachelor-party.html", "Bachelor party",
                             "A boat, a comedy room, or a checked club. Checked Nov 16, 2026.",
                             "See ideas", "marquee-new-york", "Marquee nightclub in New York"),
+        present.plan_poster("/plans/birthday-night.html", "Birthday night",
+                            "A dinner cruise, a show, a speakeasy, or a rooftop. No package price.",
+                            "See ideas", "comedy-cellar", "Comedy Cellar"),
         present.plan_poster("/plans/nyc-boat-party.html", "Boat party",
                             "DJ cruise, sunset sail, and the dinner boat. Checked Nov 16, 2026.",
                             "Read", "circle-line-pier-83", PIER83_ALT),
@@ -566,16 +572,16 @@ def plans_hub(page, write, u, H):
         ["Bachelorette", "Bachelor", "Harbor", "Comedy"], media) + f"""
 <p class="credit">Photo: {credit}</p>
 {present.answer_box(short)}
-{present.jump_nav([("plans", "Plans"), ("weekend", "This weekend"), ("bach", "Bachelorette"), ("cruises", "Cruises"), ("boat", "Boat party"), ("bachelor", "Bachelor party"), ("comedy", "Comedy"), ("book-ahead", "Book ahead"), ("questions", "Questions")])}
+{present.jump_nav([("plans", "Plans"), ("weekend", "This weekend"), ("bach", "Bachelorette"), ("birthday", "Birthday"), ("cruises", "Cruises"), ("boat", "Boat party"), ("bachelor", "Bachelor party"), ("comedy", "Comedy"), ("book-ahead", "Book ahead"), ("questions", "Questions")])}
 <h2 id="plans">Pick a plan</h2>
 <div class="aff-row" id="weekend">{posters}</div>
-<p class="small">The same doors: <a id="bach" href="/plans/bachelorette-night.html">bachelorette prices</a>, <a id="cruises" href="/plans/nyc-dinner-cruises.html">dinner cruises</a>, <a id="boat" href="/plans/nyc-boat-party.html">boat party</a>, <a id="bachelor" href="/plans/bachelor-party.html">bachelor party</a>, <a id="comedy" href="/guides/nyc-comedy-clubs.html">comedy clubs</a>, and <a href="/this-weekend/">this weekend</a>.</p>
+<p class="small">The same doors: <a id="bach" href="/plans/bachelorette-night.html">bachelorette prices</a>, <a id="birthday" href="/plans/birthday-night.html">birthday night</a>, <a id="cruises" href="/plans/nyc-dinner-cruises.html">dinner cruises</a>, <a id="boat" href="/plans/nyc-boat-party.html">boat party</a>, <a id="bachelor" href="/plans/bachelor-party.html">bachelor party</a>, <a id="comedy" href="/guides/nyc-comedy-clubs.html">comedy clubs</a>, and <a href="/this-weekend/">this weekend</a>.</p>
 """ + affiliates.klook_block(
         affiliates.KLOOK_AHEAD, "klook:plans", u, "Book ahead",
         "Klook listings for a New York visit, separate from the guides above. " + affiliates.NOTE,
         heading_id="book-ahead") + present.faq_html(faqs)
     write("/plans/index.html", page("NYC Group Nights HQ | NY Nightlife",
-                                    "Group nights in NYC: bachelorette prices for 10, bachelor party ideas, a boat party, and dinner and sunset cruises. Each page only states what we could verify.",
+                                    "Group nights in NYC: birthday ideas, bachelorette prices for 10, a bachelor night, a boat party, and dinner cruises. Only checked facts.",
                                     "/plans/", body, [
                                         {"@context": "https://schema.org", "@type": "WebPage",
                                          "name": "NYC Group Nights HQ", "url": SITE + "/plans/",
@@ -702,7 +708,7 @@ def boat_party(page, write, u, actions, H, vs):
 <p>Statue at Sunset is about 90 minutes from Pier 16 at the South Street Seaport, with music and drinks and no narration. Its departure is the one Circle Line moves to stay near sunset. The schedule lists it as limited in winter, about 4:00–5:30pm off-peak, about 6:00–7:00pm in the shoulder, and about 7:30pm at peak.</p>
 <p>The same comparison says Harbor Lights and Statue at Sunset can work for families who are fine with an evening departure. Sip 'N Groove is 18 and older. None of those three write a dress code.</p>
 <p>A Holiday Harbor Lights cruise is listed on the Harbor Lights page for November 27, 2026 through January 3, 2027. That is a separate sailing from the regular Harbor Lights cruise.</p>
-<p>Public sunset tickets we priced on October 18, 2026, and the piers we had already written up, are on <a href="{u('/plans/nyc-dinner-cruises.html')}">NYC dinner and sunset cruises</a> and <a href="{u('/plans/bachelorette-night.html')}">Bachelorette Night for 10</a>. A bachelor group using the same boats is on <a href="{u('/plans/bachelor-party.html')}">bachelor party ideas</a>.</p>
+<p>Public sunset tickets we priced on October 18, 2026, and the piers we had already written up, are on <a href="{u('/plans/nyc-dinner-cruises.html')}">NYC dinner and sunset cruises</a> and <a href="{u('/plans/bachelorette-night.html')}">Bachelorette Night for 10</a>. A bachelor group using the same boats is on <a href="{u('/plans/bachelor-party.html')}">bachelor party ideas</a>. A birthday group using the same boats is on <a href="{u('/plans/birthday-night.html')}">birthday night ideas</a>.</p>
 <h2 id="dinner">Dinner cruise</h2>
 <p>City Cruises' Signature Dinner Cruise page says the sailing is 2.5 hours from Pier 61, Chelsea Piers, West 23rd Street and 12th Avenue, New York, NY. Boarding is 30 minutes before the start. The page lists a dinner buffet, a live DJ, alcoholic drinks for sale, a casual dress code, a table for the party, and an open-air rooftop lounge. Children are welcome and infants under three cruise free. The page shows a starting price that changes with the date, so this guide does not print a number.</p>
 <h2 id="land">If the night continues on land</h2>
@@ -792,6 +798,7 @@ def bachelor_party(page, write, u, actions, H, vs):
         ("Boat party", u("/plans/nyc-boat-party.html")),
         ("Dinner cruises", u("/plans/nyc-dinner-cruises.html")),
         ("Bachelorette prices", u("/plans/bachelorette-night.html")),
+        ("Birthday night", u("/plans/birthday-night.html")),
         ("Comedy clubs", u("/guides/nyc-comedy-clubs.html")),
         ("Dress codes", u("/guides/nyc-dress-codes.html")),
         ("Closing time", u("/guides/nyc-bar-closing-time.html")),
@@ -832,6 +839,181 @@ def bachelor_party(page, write, u, actions, H, vs):
                 body + actions(btns, disclose), faqs,
                 "NYC bachelor party ideas",
                 body_class="tall-bar plan-night")
+    return path, MONEY_CHECKED
+
+
+def birthday_night(page, write, u, actions, H, vs):
+    """Birthday night ideas from operator pages and venue facts already on this site.
+
+    No birthday package price. The only per-person split stays on the bachelorette page.
+    """
+    import events as evmod
+    import present
+    path = "/plans/birthday-night.html"
+    photos = {
+        "dinner-cruise": ("pier-16-seaport", PIER16_ALT),
+        "comedy": ("comedy-cellar", "Comedy Cellar"),
+        "bar-crawls": ("employees-only", "Employees Only"),
+        "rooftop-speakeasy": ("magic-hour-rooftop", "The Moxy Times Square, home of Magic Hour"),
+    }
+    book = _offer_posters(
+        ("dinner-cruise", "comedy", "bar-crawls", "rooftop-speakeasy"),
+        "nynightlife-birthday-night", "birthday-night", photos)
+    book += _offer_posters(
+        affiliates.KLOOK_HARBOR, "nynightlife-birthday-night", "klook:birthday-night",
+        {"harbor-lights": ("circle-line-pier-83", PIER83_ALT)}, partner="klook")
+    faqs = [
+        ("What are NYC birthday party ideas for adults that you actually checked?",
+         "A harbor boat, a comedy room, a speakeasy crawl, or a rooftop and then a checked club. Circle Line's comparison says Sip 'N Groove fits birthdays. It is an 18+ DJ cruise from Pier 83. City Cruises runs a 2.5-hour dinner with a DJ from Pier 61. This page does not sell a package or a price."),
+        ("Is a dinner cruise a birthday dinner?",
+         "A dinner cruise is a boat ticket, not a restaurant reservation. City Cruises' Signature Dinner Cruise is 2.5 hours from Pier 61, with a dinner buffet, a live DJ, and a casual dress code. Beauty & Essex is a Lower East Side lounge that takes OpenTable parties up to 14 and is closed Mondays. We are not printing a dinner-cruise price."),
+        ("Where do the per-person prices live?",
+         "The only per-person split on this site is Bachelorette Night for a group of 10, checked October 18, 2026. With 6 people the bus and yacht on that page cost more per head. This birthday page does not repeat those listing prices."),
+        ("Can a birthday group book a speakeasy?",
+         "It depends on the room. Please Don't Tell says to book on Resy, and those reservations fill fast. Attaboy takes OpenTable parties of 6 and under. Death & Co takes parties up to 8 and has no standing room. Employees Only takes dinner reservations from 6pm to 11pm, and the bar is walk-in. The Back Room's page says bachelor and bachelorette parties are not allowed. It does not mention birthday parties."),
+        ("What should the group wear, and how late can the night go?",
+         "Dress is on each venue page and in the dress-code guide. Magic Hour says fun, casual, no athletic wear. Ophelia says smart casual. Marquee does not publish a dress code and lists Wednesday, Friday, and Saturday, 11pm to 4am. On-premises alcohol service in New York still stops at 4am. The closing-time guide cites that rule."),
+        ("Can someone under 21 come to a birthday night?",
+         "Most of these rooms are 21+ at night, and alcohol service is 21+. Westlight is all ages until 6pm and 21+ after. The Dead Rabbit allows under-21s in the Taproom before 9pm only with a parent or guardian, seated at a table. 230 Fifth allows under-21s with their own parent except Friday and Saturday after 7pm. Sip 'N Groove boards at 18+, and alcohol on board is still 21+."),
+    ]
+    if len(faqs) < 5 or len(faqs) > 6:
+        raise SystemExit(f"birthday FAQ count {len(faqs)}")
+    roof_slugs = ("beauty-and-essex", "230-fifth-rooftop", "magic-hour-rooftop", "marquee-new-york")
+    comedy_slugs = ("death-and-co", "attaboy", "please-dont-tell")
+    speak_slugs = ("please-dont-tell", "attaboy", "employees-only", "death-and-co")
+    quiet_slugs = ("employees-only", "ophelia-lounge", "westlight", "the-dead-rabbit")
+    roof_cards = _venue_cards(H, vs, roof_slugs)
+    comedy_cards = _venue_cards(H, vs, comedy_slugs)
+    speak_cards = _venue_cards(H, vs, speak_slugs)
+    quiet_cards = _venue_cards(H, vs, quiet_slugs)
+    snap = evmod.load_snapshot()
+    now = evmod.local_now()
+    tonight_rows, later_rows = present.split_events(snap.get("events") or [], now)
+    feed_rows = (tonight_rows + later_rows)[:6]
+    fetched = (snap.get("fetched_at") or "")[:10] or "unknown"
+    feed_note = ("Rows are listings in the latest feed that have not already ended. "
+                 "Ticketmaster links, when a row has one, are that event's page, with no affiliate tag. "
+                 f"Feed checked {fetched}.")
+    ph = HARBOR_PHOTO
+    credit = f'<a href="{e(ph["page"])}" rel="noopener">{e(ph["credit"])}</a> · {e(ph["license"])}'
+    media = H["picture"]("bachelorette-night", HARBOR_ALT, "100vw", eager=True)
+    short = _require_words(
+        "birthday",
+        "NYC birthday party ideas here are a harbor boat, a comedy room, a speakeasy crawl, or a rooftop and a club. "
+        "Sip 'N Groove is Circle Line's 18+ DJ cruise from Pier 83, and the operator says it fits birthdays. "
+        f"No package price. Checked {MONEY_CHECKED}.")
+    roof_stops = (
+        ("D", "Dinner", "Beauty & Essex", u("/venues/beauty-and-essex.html")),
+        ("R", "Rooftop", "230 Fifth", u("/venues/230-fifth-rooftop.html")),
+        ("B", "Bar", "Magic Hour", u("/venues/magic-hour-rooftop.html")),
+        ("L", "Late", "Marquee", u("/venues/marquee-new-york.html")),
+    )
+    comedy_stops = (
+        ("D", "After", "Death & Co", u("/venues/death-and-co.html")),
+        ("A", "Bar", "Attaboy", u("/venues/attaboy.html")),
+        ("P", "Booth", "PDT", u("/venues/please-dont-tell.html")),
+    )
+    speak_stops = (
+        ("P", "Booth", "PDT", u("/venues/please-dont-tell.html")),
+        ("A", "Door", "Attaboy", u("/venues/attaboy.html")),
+        ("E", "Dinner", "Employees Only", u("/venues/employees-only.html")),
+        ("D", "Drinks", "Death & Co", u("/venues/death-and-co.html")),
+    )
+    quiet_stops = (
+        ("D", "Dinner", "Employees Only", u("/venues/employees-only.html")),
+        ("O", "Lounge", "Ophelia", u("/venues/ophelia-lounge.html")),
+        ("W", "View", "Westlight", u("/venues/westlight.html")),
+        ("T", "Taproom", "Dead Rabbit", u("/venues/the-dead-rabbit.html")),
+    )
+    tips = present.tip_row((
+        ("Group",
+         "Beauty & Essex takes OpenTable parties up to 14, and 15 or more email the venue. Attaboy's reservations are parties of 6 and under. Death & Co takes parties up to 8. 230 Fifth takes reservations only for parties of 10 or more."),
+        ("Cost",
+         "This page has no birthday package price. Bachelorette Night for 10 is the only per-person split, from listings checked October 18, 2026. With 6 people the bus and yacht on that page cost more per head, and a per-ticket cruise does not. Beauty & Essex lists an optional $86 a person set menu, and the whole table has to join."),
+        ("Booking",
+         "Book the boat on the boat party page, and comedy on the clubs' own sites. Marquee is Wednesday, Friday, and Saturday, 11pm to 4am. Guides cited on its page say the door can turn a ticket holder away. The Back Room does not allow bachelor or bachelorette parties."),
+    ))
+    related = present.related_links((
+        ("Dinner cruises", u("/plans/nyc-dinner-cruises.html")),
+        ("Boat party", u("/plans/nyc-boat-party.html")),
+        ("Comedy clubs", u("/guides/nyc-comedy-clubs.html")),
+        ("Speakeasies", u("/guides/nyc-speakeasies.html")),
+        ("Rooftop bars", u("/guides/nyc-rooftop-bars.html")),
+        ("Dress codes", u("/guides/nyc-dress-codes.html")),
+        ("Closing time", u("/guides/nyc-bar-closing-time.html")),
+        ("Under 21", u("/guides/under-21-nyc-bars-clubs.html")),
+        ("Tonight", u("/tonight/")),
+        ("This weekend", u("/this-weekend/")),
+        ("Bachelorette prices", u("/plans/bachelorette-night.html")),
+        ("Bachelor party", u("/plans/bachelor-party.html")),
+    ))
+    body = present.guide_hero("NYC birthday party ideas", "Guide · group night", MONEY_CHECKED,
+                              ["Pier 83", "Pier 61", "East Village", "Lower East Side"], media) + f"""
+<p class="credit">Photo: {credit}</p>
+{present.answer_box(short)}
+{present.route_stops(roof_stops, "Birthday night from dinner to a club")}
+{present.jump_nav([("route", "Route"), ("roof", "Rooftop"), ("boat", "Dinner cruise"), ("comedy", "Comedy"), ("speak", "Speakeasy"), ("quiet", "Low-key"), ("feed", "Ahead"), ("tips", "Tips"), ("book", "Book"), ("questions", "Questions")])}
+<h2 id="roof">Rooftop, then a club</h2>
+<p class="lede">Dinner, a rooftop that books parties of 10 or more, another rooftop bar, then a club. These rooms are not next door to each other, and this is not a ranking. The cards repeat the door facts already on each venue page.</p>
+<div class="vlist two posters">{roof_cards}</div>
+<p>Beauty &amp; Essex is closed Mondays, takes OpenTable parties up to 14, and asks for 24 hours' notice to cancel. 15 or more email the venue. It lists an optional $86 a person set menu, and the whole table has to join. 230 Fifth takes reservations only for parties of 10 or more, and lists a cover of $15 on Friday and $20 on Saturday from 8pm. It is 21+ Friday and Saturday after 7pm. At other times, under-21s are allowed with their own parent. Magic Hour is 21+ at night, with walk-ins at the bar, no cover listed, and a $30 no-show fee on a reserved card. Dress there is fun and casual, with no athletic wear. Marquee lists Wednesday, Friday, and Saturday, 11pm to 4am. It is 21+. Guides cited on its page say the door can turn a ticket holder away. <a href="{u('/venues/house-of-yes.html')}">House of Yes</a> is another checked club: 21+, and it says to dress to express. <a href="{u('/guides/nyc-rooftop-bars.html')}">Rooftop bars</a> and <a href="{u('/guides/nyc-dress-codes.html')}">dress codes</a> have the rest.</p>
+<h2 id="boat">Dinner cruise and boat night</h2>
+<p>Sip 'N Groove is Circle Line's 18+ DJ cruise from Pier 83, with a live DJ and a full bar. Circle Line's comparison of its evening cruises says that sailing fits birthdays, bachelorette weekends, and groups of friends. It does not list a clock time or a dress code. Alcohol service is still 21+ in New York. Boarding age is the 18+ rule printed for this sailing.</p>
+<p>City Cruises' Signature Dinner Cruise is 2.5 hours from Pier 61, Chelsea Piers. The operator's page lists a dinner buffet, a live DJ, a casual dress code, and a table for the party. The page shows a starting price that changes with the date, so this guide does not print a number. Read <a href="{u('/plans/nyc-boat-party.html')}">NYC boat party</a> and <a href="{u('/plans/nyc-dinner-cruises.html')}">dinner and sunset cruises</a>.</p>
+<h2 id="comedy">Comedy show night</h2>
+<p>A show is a simpler group plan than a club door. Addresses, Comedy Cellar's published prices, and any comedy row in the events feed are on <a href="{u('/guides/nyc-comedy-clubs.html')}">NYC comedy clubs</a>. The rooms below are checked bars near those clubs. They are not comedy venues.</p>
+{present.route_stops(comedy_stops, "Bars after a comedy show", "comedy-line", "After the show, stop by stop")}
+<div class="vlist two posters">{comedy_cards}</div>
+<h2 id="speak">Speakeasy crawl</h2>
+<p>Three checked rooms publish a door that is not a normal street entrance. Please Don't Tell is the phone booth inside Crif Dogs, and it says to book on Resy. Attaboy is the unmarked AB 134 buzzer, and reservations are parties of 6 and under. Employees Only and Death &amp; Co are walk-in cocktail bars. Death &amp; Co takes parties up to 8 and has no standing room. <a href="{u('/venues/the-back-room.html')}">The Back Room</a>'s page says bachelor and bachelorette parties are not allowed. It does not mention birthday parties, so it is not a stop on this route. The full door list is <a href="{u('/guides/nyc-speakeasies.html')}">NYC speakeasies</a>.</p>
+{present.route_stops(speak_stops, "Speakeasy crawl", "speak-line", "Speakeasy crawl, stop by stop")}
+<div class="vlist two posters">{speak_cards}</div>
+<h2 id="quiet">Low-key, beyond the club</h2>
+<p>A smaller night skips the club door. Employees Only takes dinner reservations from 6pm to 11pm, then the bar is walk-in until 4am. Ophelia says smart casual and closes earlier than a club: Sunday to Wednesday 5pm to 11pm, Thursday 5pm to midnight, Friday and Saturday 5pm to 2am. Westlight is all ages until 6pm and 21+ after, and its Friday hours end at 1am. The Dead Rabbit allows under-21s in the Taproom before 9pm only with a parent or guardian, seated at a table. The Parlor is 21+. These rooms are not a walking route. <a href="{u('/guides/under-21-nyc-bars-clubs.html')}">Under 21</a> and <a href="{u('/guides/nyc-bar-closing-time.html')}">the 4am rule</a> are the limits that still apply. <a href="{u('/this-weekend/')}">This weekend</a> is the feed for Friday through Sunday.</p>
+{present.route_stops(quiet_stops, "Low-key birthday night", "quiet-line", "Low-key, stop by stop")}
+<div class="vlist two posters">{quiet_cards}</div>
+<div id="feed">
+{present.events_html(feed_rows, "What's still ahead", feed_note, "No upcoming listing is in the latest feed. That means the feed did not include one, not that the night is empty.")}
+</div>
+<p><a href="{u('/tonight/')}">Tonight</a> is the rest of the feed.</p>
+{tips}
+{present.poster_row(book, "Book a piece of the night", "Viator searches for a dinner cruise, comedy tickets, a bar crawl, and a rooftop or speakeasy tour, plus Circle Line Harbor Lights on Klook. Separate from the checked pages above. The pier photo is Pier 16, not the dinner boat. The rooftop photo is the Moxy Times Square building, not the roof. The comedy photo is the Comedy Cellar building. " + affiliates.NOTE, u("/affiliate-disclosure.html"), "book")}
+{present.faq_html(faqs)}
+{related}
+<h2 id="sources">Sources</h2>
+<p class="small">Boat facts checked {MONEY_CHECKED}. Comedy rooms were written down the same day. Venue door facts stay on the venue pages, which name their own sources. Checked {MONEY_CHECKED}.</p>
+<ol class="sources">
+<li>Circle Line evening cruises: <a href="https://www.circleline.com/about/nyc-cruise-guide/NYC-Sunset-and-Night-Cruises-Compared" rel="nofollow noopener">Sunset and night cruises compared</a></li>
+<li>City Cruises Signature Dinner Cruise: <a href="https://citycruises.com/tickets/new-york-city/new-york-signature-dinner-cruise" rel="nofollow noopener">Signature Dinner Cruise</a></li>
+<li>Comedy Cellar: <a href="https://www.comedycellar.com/" rel="nofollow noopener">showtimes and prices</a></li>
+<li>Gotham Comedy Club: <a href="https://gothamcomedyclub.com/" rel="nofollow noopener">Gotham Comedy Club</a></li>
+<li>The Stand: <a href="https://www.thestandnyc.com/" rel="nofollow noopener">The Stand</a></li>
+<li>New York Comedy Club: <a href="https://www.newyorkcomedyclub.com/" rel="nofollow noopener">New York Comedy Club</a></li>
+</ol>"""
+    btns = (f'<a class="btn primary" href="{u("/plans/nyc-boat-party.html")}">Boat party</a>'
+            f'<a class="btn quiet" href="{u("/guides/nyc-comedy-clubs.html")}">Comedy clubs</a>')
+    disclose = f"Affiliate links are labeled. We did not invent a birthday package price. Facts checked {MONEY_CHECKED}."
+    schema = [
+        {"@context": "https://schema.org", "@type": "Article",
+         "headline": "NYC birthday party ideas",
+         "dateModified": MONEY_CHECKED, "author": {"@type": "Person", "name": "Dan Herlehy"},
+         "image": ph["url"]},
+        present.faq_schema(faqs),
+        present.item_list("NYC birthday night plans", [
+            ("Dinner cruise and boat night", path + "#boat"),
+            ("Comedy show night", path + "#comedy"),
+            ("Speakeasy crawl", path + "#speak"),
+            ("Rooftop and club", path + "#roof"),
+            ("Low-key night", path + "#quiet"),
+        ]),
+    ]
+    title = "NYC Birthday Party Ideas 2026 | NY Nightlife"
+    if len(title) > 60:
+        raise SystemExit(f"title over 60 characters ({len(title)}): {title}")
+    desc = ("Birthday night out in NYC for adults: a dinner cruise, a comedy show, a speakeasy crawl, "
+            "or a rooftop and a club. No package price.")
+    write(path, page(title, desc, path, body + actions(btns, disclose), schema, "tall-bar plan-night",
+                     image="/img/og/birthday-night.jpg", img_alt="NYC birthday party ideas"))
     return path, MONEY_CHECKED
 
 
@@ -904,7 +1086,7 @@ def comedy_clubs(page, write, u, actions, H, vs):
 <p>These are checked bars and the rules that actually apply after you leave the club. They are not comedy venues. Death &amp; Co, Attaboy, and Please Don't Tell:</p>
 <div class="vlist two posters">{nearby}</div>
 <p><a href="{u('/guides/nyc-dress-codes.html')}">Dress codes</a>, <a href="{u('/guides/nyc-bar-closing-time.html')}">the 4am rule</a>, and <a href="{u('/guides/under-21-nyc-bars-clubs.html')}">under 21</a></p>
-<p><a href="{u('/tonight/')}">Tonight</a> for the rest of the feed, and <a href="{u('/plans/bachelor-party.html')}">bachelor party ideas</a> if the show is the group's plan</p>
+<p><a href="{u('/tonight/')}">Tonight</a> for the rest of the feed, and <a href="{u('/plans/bachelor-party.html')}">bachelor party ideas</a> or <a href="{u('/plans/birthday-night.html')}">a birthday night</a> if the show is the group's plan</p>
 {book}
 {present.faq_html(faqs)}
 <h2 id="sources">Sources</h2>
@@ -1340,6 +1522,7 @@ def build(page, write, u, actions, fmt_date, vs, H):
     cruise = cruise_guide(page, write, u, actions, fmt_date, H)
     boat = boat_party(page, write, u, actions, H, vs)
     bachelor = bachelor_party(page, write, u, actions, H, vs)
+    birthday = birthday_night(page, write, u, actions, H, vs)
     comedy = comedy_clubs(page, write, u, actions, H, vs)
     speak = speakeasies(page, write, u, actions, H, vs)
     roofs = rooftop_bars(page, write, u, actions, H, vs)
@@ -1349,5 +1532,5 @@ def build(page, write, u, actions, fmt_date, vs, H):
     image_credits(page, write)
     home(page, write, u, vs, H)
     trust_pages(page, write, u)
-    return [cruise, boat, bachelor, comedy, speak, roofs, nye, holiday,
+    return [cruise, boat, bachelor, birthday, comedy, speak, roofs, nye, holiday,
             ("/plans/", MONEY_CHECKED), ("/image-credits.html", "2026-11-11")]

@@ -226,6 +226,11 @@ def main():
          ROOT / "img" / "bachelorette-night.jpg").save(
              OUT / "nyc-dinner-cruises.jpg", "JPEG", quality=82, optimize=True, progressive=True)
     n += 1
+    card("birthday-night", "Birthday night in NYC", "Guide · group night",
+         "Cruise, show, speakeasy, or rooftop.", "Nov 16, 2026", None,
+         ROOT / "img" / "bachelorette-night.jpg").save(
+             OUT / "birthday-night.jpg", "JPEG", quality=82, optimize=True, progressive=True)
+    n += 1
     card("nyc-holiday-nights", "NYC holiday nights 2026", "Guide",
          "Lights, winter villages, bars after dark.", "Nov 25, 2026", None,
          ROOT / "img" / "bryant-winter-village.jpg").save(

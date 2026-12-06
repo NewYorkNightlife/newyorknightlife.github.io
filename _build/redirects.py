@@ -62,7 +62,7 @@ REDIRECTS = {
     "neighborhoods/williamsburg-nightlife.html": "/venues/",
     "rankings/index.html": "/venues/",
     "rankings/best-bars-in-nyc.html": "/venues/",
-    "rankings/best-birthday-nightlife-nyc.html": "/venues/",
+    "rankings/best-birthday-nightlife-nyc.html": "/plans/birthday-night.html",
     "rankings/best-clubs-in-nyc.html": "/venues/",
     "rankings/best-edm-nights-nyc.html": "/venues/",
     "rankings/best-friday-night-spots-nyc.html": "/venues/",
