@@ -103,26 +103,56 @@
     };
   }
 
-  function isAffiliate(href) {
-    for (var i = 0; i < AFFILIATE.length; i++) if (href.indexOf(AFFILIATE[i]) !== -1) return true;
-    return false;
+  /* Partner is the link host, not a substring of the href, so a query string that
+     mentions viator.com on some other site stays an outbound click.
+     Longest match wins: affiliate.klook.com is not reported as klook.com.
+     www. is stripped. Config AFFILIATE stays in the list so a host added there
+     is tracked too. Fever's site host is feverup.com; fever.com is the same partner. */
+  var AFFILIATE_HOSTS = ["affiliate.klook.com", "viator.com", "klook.com", "getyourguide.com", "ticketmaster.com", "feverup.com", "fever.com"];
+
+  function affiliatePartner(el, href) {
+    var host = "";
+    try {
+      if (el && el.hostname) host = String(el.hostname);
+      else if (href) host = new URL(href, window.location.href).hostname;
+    } catch (_) { host = ""; }
+    host = host.toLowerCase();
+    if (host.slice(0, 4) === "www.") host = host.slice(4);
+    var bases = AFFILIATE_HOSTS.slice();
+    for (var n = 0; n < AFFILIATE.length; n++) {
+      var configured = String(AFFILIATE[n] || "").toLowerCase().replace(/^www\./, "");
+      if (configured && configured.indexOf(".") !== -1 && bases.indexOf(configured) === -1) bases.push(configured);
+    }
+    var best = "";
+    for (var i = 0; i < bases.length; i++) {
+      var base = bases[i];
+      if (host === base || (base && host.slice(-(base.length + 1)) === "." + base)) {
+        if (base.length > best.length) best = base;
+      }
+    }
+    return best;
   }
 
+  /* document capture, not a per-link bind: cards injected later (Tonight's
+     ticket rows, the night map) still report. beforeLeaving uses sendBeacon. */
   document.addEventListener('click', function (event) {
     var el = event.target.closest ? event.target.closest('a,button') : null;
     if (!el) return;
     var inPrivate = false;
     try { inPrivate = !!(PRIVATE && el.closest(PRIVATE)); } catch (_) {}
     var href = el.getAttribute('href') || '';
-    var label = inPrivate ? '(private area)' : (el.dataset.track || el.textContent || '').trim().slice(0, 60);
+    var label = inPrivate ? '(private area)' : (el.dataset.track || el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
     if (/^tel:/i.test(href)) return window.siteTrack('phone_click', {event_label: label}, {beforeLeaving: true});
     if (/^sms:/i.test(href)) return window.siteTrack('sms_click', {event_label: label}, {beforeLeaving: true});
     if (/^mailto:/i.test(href)) return window.siteTrack('email_click', {event_label: label}, {beforeLeaving: true});
-    if (href && isAffiliate(href)) {
-      var affiliate = {event_label: label, link_host: el.hostname || ''};
-      /* partner + placement come from data-partner / data-placement on the link (Viator and Klook cards). */
-      if (el.dataset.partner) affiliate.partner = String(el.dataset.partner).slice(0, 40);
-      if (el.dataset.placement) affiliate.placement = String(el.dataset.placement).slice(0, 80);
+    var partner = href ? affiliatePartner(el, href) : "";
+    if (partner) {
+      var affiliate = {};
+      affiliate.partner = partner;
+      affiliate.href = String((el.href || href)).slice(0, 500);
+      affiliate.link_text = inPrivate ? "(private area)" : (el.textContent || "").replace(/\s+/g, " ").trim().slice(0, 120);
+      affiliate.$pathname = window.location.pathname || "";
+      if (el.dataset && el.dataset.placement) affiliate.placement = String(el.dataset.placement).slice(0, 80);
       return window.siteTrack('affiliate_click', affiliate, {beforeLeaving: true});
     }
     if (el.hostname && LIVE_HOSTS.indexOf(el.hostname) === -1 && el.hostname !== window.location.hostname && /^https?:/i.test(href)) {

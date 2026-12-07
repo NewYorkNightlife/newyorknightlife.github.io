@@ -479,6 +479,35 @@ def main():
         blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', text, re.S)
         for raw in blocks:
             json.loads(raw)
+    under = (ROOT / "guides" / "under-21-nyc-bars-clubs.html").read_text(encoding="utf-8")
+    visible_faq = [
+        (html.unescape(q), html.unescape(a))
+        for q, a in re.findall(r'<details class="qa"[^>]*>\s*<summary>(.*?)</summary><p>(.*?)</p>', under, re.S)
+    ]
+    schema_faq = []
+    article_dates = []
+    for raw in re.findall(r'<script type="application/ld\+json">(.*?)</script>', under, re.S):
+        data = json.loads(raw)
+        if data.get("@type") == "FAQPage":
+            schema_faq = [
+                (item.get("name"), (item.get("acceptedAnswer") or {}).get("text"))
+                for item in data.get("mainEntity") or []
+            ]
+        if data.get("@type") == "Article":
+            article_dates.append(data.get("dateModified"))
+    if visible_faq != schema_faq:
+        fail(f"under-21 FAQPage does not match the visible questions: {visible_faq!r} vs {schema_faq!r}")
+    if not any(q.startswith("Can you go to bars or clubs in NYC under 21?") for q, _a in visible_faq):
+        fail("under-21 page is missing the answer-first question")
+    short = re.search(r'<aside class="short-answer"[^>]*>\s*<p class="label">Short answer</p><p>(.*?)</p>', under, re.S)
+    short_text = html.unescape(short.group(1)) if short else ""
+    matched = [a for q, a in visible_faq if q.startswith("Can you go to bars or clubs in NYC under 21?")]
+    if not matched or matched[0] != short_text:
+        fail("under-21 short answer does not match the FAQ answer")
+    if article_dates != ["2026-12-07"]:
+        fail(f"under-21 dateModified {article_dates}")
+    if 'datetime="2026-12-07"' not in under:
+        fail("under-21 visible Updated date is not 2026-12-07")
     for vp in sorted((ROOT / "venues").glob("*.html")):
         if vp.name == "index.html":
             continue

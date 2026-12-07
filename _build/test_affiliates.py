@@ -6,6 +6,7 @@ build just wrote.
 import html
 import pathlib
 import re
+import subprocess
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
@@ -155,6 +156,10 @@ def main():
         "plans/bachelor-party.html": affiliates.KLOOK_SHOW,
         "plans/bachelorette-night.html": affiliates.KLOOK_HARBOR,
         "plans/birthday-night.html": affiliates.KLOOK_HARBOR,
+        "guides/under-21-nyc-bars-clubs.html": ("top-of-the-rock", "harbor-lights", "lion-king", "citypass"),
+        "venues/the-box.html": affiliates.KLOOK_HARBOR,
+        "venues/mr-purple.html": affiliates.KLOOK_HARBOR,
+        "venues/nebula.html": affiliates.KLOOK_HARBOR,
     }
     seen = []
     for path in sorted(root.rglob("*.html")):
@@ -192,6 +197,54 @@ def main():
     js = root.joinpath("analytics.js").read_text(encoding="utf-8")
     if 'AFFILIATE = ["viator.com", "affiliate.klook.com"]' not in js or "affiliate.placement" not in js or "affiliate.partner" not in js:
         errors += _fail("analytics.js does not record viator and klook partner and placement")
+    for needle in (
+        "affiliate.href", "affiliate.link_text", "affiliate.$pathname",
+        "transport: 'sendBeacon'", "getyourguide.com", "ticketmaster.com", "feverup.com", "klook.com",
+        "document.addEventListener('click'",
+    ):
+        if needle not in js:
+            errors += _fail(f"analytics.js missing {needle}")
+    if "href.indexOf(AFFILIATE" in js:
+        errors += _fail("analytics.js still matches affiliate links by substring")
+    probe = subprocess.run(["node", str(root / "_build" / "test_analytics.js")], capture_output=True, text=True)
+    if probe.returncode != 0:
+        errors += _fail("analytics click probe\n" + (probe.stdout + probe.stderr)[-1500:])
+    dress = (root / "guides" / "nyc-dress-codes.html").read_text(encoding="utf-8")
+    dress_book = dress.split('id="book"', 1)[-1].split('id="questions"', 1)[0]
+    if dress.count('class="aff-poster"') != 3 or "pid=P00330813" not in dress_book or "affiliate.klook.com" in dress:
+        errors += _fail("dress-code page should be three Viator posters and no Klook")
+    if "Book a night out" not in dress or "Affiliate disclosure." not in dress_book or 'rel="sponsored nofollow noopener"' not in dress_book:
+        errors += _fail("dress-code poster row missing heading, disclosure, or rel")
+    if re.search(r"\$\d", dress_book):
+        errors += _fail("dress-code posters invented a price")
+    under = (root / "guides" / "under-21-nyc-bars-clubs.html").read_text(encoding="utf-8")
+    under_book = under.split('id="book"', 1)[-1].split('id="questions"', 1)[0]
+    if under_book.count('class="aff-poster"') != 4 or "Not a bar" not in under:
+        errors += _fail("under-21 page should be four Klook posters")
+    for adid in ("1599974", "1599975", "1599976", "1599977"):
+        if f"aff_adid={adid}" not in under_book:
+            errors += _fail(f"under-21 page missing Klook ad {adid}")
+    if "1599978" in under_book or "1599979" in under_book or re.search(r"\$\d", under_book):
+        errors += _fail("under-21 posters added Go City, the destination link, or a price")
+    for slug in ("the-box", "mr-purple", "nebula"):
+        page = (root / "venues" / f"{slug}.html").read_text(encoding="utf-8")
+        if "Make a night of it" not in page or page.count('class="aff-poster"') != 3:
+            errors += _fail(f"{slug} missing the night strip")
+        if "aff_adid=1599975" not in page or "pid=P00330813" not in page:
+            errors += _fail(f"{slug} strip lost Harbor Lights or the Viator tag")
+        if 'rel="sponsored nofollow noopener"' not in page or "Affiliate disclosure." not in page:
+            errors += _fail(f"{slug} strip missing rel or disclosure")
+    missing_js = []
+    for path in sorted(root.rglob("*.html")):
+        if "_build" in path.parts or ".git" in path.parts:
+            continue
+        text = path.read_text(encoding="utf-8")
+        if 'http-equiv="refresh"' in text:
+            continue
+        if 'src="/analytics.js"' not in text:
+            missing_js.append(path.relative_to(root).as_posix())
+    if missing_js:
+        errors += _fail("pages missing analytics.js: " + ", ".join(missing_js[:12]))
     if errors:
         print(f"{errors} failed")
         return 1

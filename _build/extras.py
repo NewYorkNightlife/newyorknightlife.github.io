@@ -316,23 +316,44 @@ def guide_under21(H, vs):
                         for v in sorted(rest, key=lambda x: x["name"].lower()))
     import present
     passport = [v for v in live if "passport" in ((v.get("age") or {}).get("value") or "").lower()]
-    updated = max(checked, LAW_CHECKED)
-    lede = (f"In New York you must be 21 to buy or drink alcohol. Whether you can walk in under 21 is up to each venue. "
-            f"Of the {len(live)} venues we've checked, {len(in21)} let some under-21s in, at some times, with conditions.")
+    # Page date is this edit. Venue fact-check dates stay in the eyebrow and the footnote.
+    updated = "2026-12-07"
+    answer = (
+        f"Some NYC bars and clubs let you in under 21, and some do not. "
+        f"You still have to be 21 to buy or drink alcohol: New York law says no one may sell or give it to anyone under 21. "
+        f"Of the {len(live)} venues we've checked, {len(in21)} let some under-21s in, at some times, with conditions.")
     id_note = (f"{len(passport)} of the venues we have checked say a non-US ID must be a passport. See each venue page."
                if passport else "")
     faqs = [
+        ("Can you go to bars or clubs in NYC under 21?", answer),
         ("Can you drink under 21 in New York?",
          "No. New York law says no one may sell or give alcohol to anyone under 21, and under-21s may not possess it intending to drink."),
-        ("Can you walk into a NYC bar under 21?", lede),
         ("What ID should you bring?",
          "Bring a physical government photo ID. " + id_note if id_note else "Bring a physical government photo ID."),
     ]
+    import pages
+    photos = {
+        "top-of-the-rock": ("rockefeller-tree", "The Rockefeller Center Christmas tree at night on December 2, 2023. Not the observation deck."),
+        "harbor-lights": ("circle-line-pier-83", "The Circle Line terminal at Pier 83."),
+        "lion-king": ("home", "An East Village sidewalk at night"),
+        "citypass": ("bachelorette-night", "Lower Manhattan skyline at sunset from New York Harbor"),
+    }
+    book = pages._offer_posters(
+        ("top-of-the-rock", "harbor-lights", "lion-king", "citypass"),
+        "nynightlife-under-21", "klook:under-21", photos, partner="klook")
+    book_html = present.poster_row(
+        book, "Not a bar",
+        "Klook listings for Top of the Rock, Harbor Lights, The Lion King, and New York CityPASS. "
+        "This page does not copy a price or an age rule from those listings. "
+        "The tree photo is the Rockefeller Center Christmas tree, not the observation deck. "
+        "The pier photo is Pier 83. The sidewalk photo is not the show. The skyline photo is not the pass. "
+        + affiliates.NOTE,
+        H["u"]("/affiliate-disclosure.html"), "book")
     body = present.guide_hero(
         "Under 21 in NYC: which bars and clubs let you in",
         f"Guide · updated {H['fmt_date'](updated)} · venue facts checked {H['fmt_date'](checked)}",
-        updated, present.place_chips(in21) or ["21+", "ID"]) + present.answer_box(lede) + present.jump_nav([
-            ("law", "The law"), ("admit", "Who gets in"), ("rest", "Everywhere else")]) + f"""
+        updated, present.place_chips(in21) or ["21+", "ID"]) + present.answer_box(answer) + present.jump_nav([
+            ("law", "The law"), ("admit", "Who gets in"), ("rest", "Everywhere else"), ("book", "Not a bar")]) + f"""
 <div class="card" id="law"><ul class="clean">
 <li>The law: no one may sell or give alcohol to anyone under 21 (<a href="{LAW_65}" rel="noopener">NY ABC Law §65</a>), and under-21s may not possess it intending to drink (<a href="{LAW_65C}" rel="noopener">§65-c</a>).</li>
 <li>Entry age is each venue's own policy, and it often changes by night or event. Read the conditions, then check the event listing.</li>
@@ -343,6 +364,7 @@ def guide_under21(H, vs):
 <p>These say 21 or older, or haven't published an age.</p>
 <div class="scroll-x"><table class="compare"><thead><tr><th>Venue</th><th>Age</th></tr></thead><tbody>{rest_rows}</tbody></table></div>
 <p class="small">Each venue's age policy links to its sources on the venue page. Law text checked {H['fmt_date'](LAW_CHECKED)}. This isn't legal advice.</p>
+{book_html}
 {present.faq_html(faqs)}"""
     schema = [
         {"@context": "https://schema.org", "@type": "Article", "headline": "Under 21 in NYC: which bars and clubs let you in",
