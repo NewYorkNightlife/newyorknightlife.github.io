@@ -633,6 +633,26 @@ def business_node(v, path, answer, shot, geo=None):
     return node, about
 
 
+def night_strip(slug, url_for):
+    """Poster row on the three venue pages that had only a single text card."""
+    import pages
+    photos = {
+        "comedy": ("comedy-cellar", "Comedy Cellar"),
+        "bar-crawls": ("employees-only", "Employees Only"),
+    }
+    cruise = {"harbor-lights": ("circle-line-pier-83", "The Circle Line terminal at Pier 83.")}
+    cards = pages._offer_posters(
+        ("comedy", "bar-crawls"), f"nynightlife-{slug}-night", f"make:{slug}", photos)
+    cards += pages._offer_posters(
+        ("harbor-lights",), f"nynightlife-{slug}-night", f"klook:make:{slug}", cruise, partner="klook")
+    return present.poster_row(
+        cards, "Make a night of it",
+        "A comedy search, a bar-crawl search, and Circle Line Harbor Lights. Separate from this venue. "
+        "The comedy photo is the Comedy Cellar building. The bar photo is Employees Only. The pier photo is Pier 83. "
+        "This page does not copy a price from these listings. " + affiliates.NOTE,
+        url_for("/affiliate-disclosure.html"), "make-a-night")
+
+
 def venue_page(v, vs=None):
     slug = v["slug"]
     path = f"/venues/{slug}.html"
@@ -680,6 +700,8 @@ def venue_page(v, vs=None):
         #     body += f'<a class="card-link" href="#" data-affiliate="stay22" rel="sponsored nofollow noopener">' \
         #             f'<span>Stay upstairs or nearby<span class="sub">Hotels within a short walk (affiliate link)</span></span><span class="go">See rates →</span></a>'
         body += affiliates.venue_block(v, u)
+        if slug in ("the-box", "mr-purple", "nebula"):
+            body += night_strip(slug, u)
         skip = [s for s in (v.get("skip_if") or []) if s]
         if skip:
             body += "<h2>Skip it if</h2><ul class=\"clean skip\">" + "".join(f"<li>{e(s)}</li>" for s in skip) + "</ul>"
@@ -784,6 +806,20 @@ def dress_hub(vs):
     checked_iso = max(v.get("checked", "2026-10-18") for v in vs)
     checked = fmt_date(checked_iso)
     chips = present.place_chips(open_vs)
+    import pages
+    dress_photos = {
+        "night-tours": ("home", "An East Village sidewalk at night"),
+        "bar-crawls": ("employees-only", "Employees Only"),
+        "rooftop-speakeasy": ("magic-hour-rooftop", "The Moxy Times Square, home of Magic Hour"),
+    }
+    dress_book = pages._offer_posters(
+        ("night-tours", "bar-crawls", "rooftop-speakeasy"),
+        "nynightlife-nyc-dress-codes", "nyc-dress-codes", dress_photos)
+    dress_row = present.poster_row(
+        dress_book, "Book a night out",
+        "Viator searches for night tours, a bar crawl, and a rooftop or speakeasy tour, separate from the dress-code table. "
+        "This page does not copy a price from them. " + affiliates.NOTE,
+        u("/affiliate-disclosure.html"), "book")
     faqs = [
         ("What should you wear to a NYC cocktail bar?",
          'Most cocktail bars publish no dress code. "Smart casual" is the safe default.'),
@@ -794,13 +830,14 @@ def dress_hub(vs):
     ]
     body = present.guide_hero("NYC bar & club dress codes", "The roundup", checked_iso, chips) + f"""
 <p class="lede">What {len(open_vs)} New York bars and clubs say about dress code, age and cover, and what sources report when the venue says nothing. Checked {checked}.</p>
-{present.jump_nav([("short", "The short version"), ("table", "Venue by venue"), ("questions", "Questions"), ("sources", "Sources")])}
+{present.jump_nav([("short", "The short version"), ("table", "Venue by venue"), ("book", "Book"), ("questions", "Questions"), ("sources", "Sources")])}
 <aside class="short-answer" id="short"><p class="label">Short answer</p><ul class="clean">
 <li>Most cocktail bars publish no dress code. "Smart casual" is the safe default.</li>
 <li>Clubs and rooftops are where sneakers, athletic wear and hats get turned away.</li>
 <li>Almost every venue here is 21+ at night. Bring a physical ID.</li></ul></aside>
 <h2 id="table">Venue by venue</h2>
 <div class="scroll-x"><table class="compare"><thead><tr><th>Venue</th><th>Dress code</th><th>Age</th><th>Cover</th></tr></thead><tbody>{rows}</tbody></table></div>
+{dress_row}
 {present.faq_html(faqs)}
 <p class="small" id="sources">Each venue page lists its sources. <a href="{u('/how-we-check.html')}">How we check</a>. Seasonal route: <a href="{u('/guides/nyc-holiday-nights.html')}">NYC holiday nights 2026</a>.</p>"""
     schema = [
