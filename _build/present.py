@@ -988,8 +988,12 @@ def poster_shot(slug, alt, sizes="(min-width: 900px) 340px, 78vw"):
     )
 
 
-def route_stops(stops, label):
-    """MTA-style route. Each stop is (letter, name, when, href) and href is a page on this site."""
+def route_stops(stops, label, section_id="route", heading="The night, stop by stop"):
+    """MTA-style route. Each stop is (letter, name, when, href) and href is a page on this site.
+
+    The defaults match the single route on the bachelorette and bachelor pages.
+    A page with several plans passes its own section_id and heading.
+    """
     items = []
     for letter, name, when, href in stops:
         items.append(
@@ -997,7 +1001,7 @@ def route_stops(stops, label):
             f'<span>{e(name)}</span><time>{e(when)}</time></a></li>'
         )
     return (
-        '<section class="route-block" id="route"><h2>The night, stop by stop</h2>'
+        f'<section class="route-block" id="{e(section_id)}"><h2>{e(heading)}</h2>'
         '<p class="small">A route line, not a walking map. Each stop is a venue page on this site.</p>'
         f'<ol class="route" aria-label="{e(label)}">{"".join(items)}</ol></section>'
     )

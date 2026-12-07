@@ -137,7 +137,7 @@ def header():
 
 def footer():
     return f"""<footer class="site-foot"><div class="wrap">
-<nav aria-label="Footer"><a href="{u('/this-weekend/')}">This weekend</a><a href="{u('/guides/nyc-speakeasies.html')}">Speakeasies</a><a href="{u('/guides/nyc-rooftop-bars.html')}">Rooftop bars</a><a href="{u('/guides/nyc-new-years-eve.html')}">New Year's Eve</a><a href="{u('/plans/nyc-dinner-cruises.html')}">Dinner cruises</a><a href="{u('/plans/nyc-boat-party.html')}">Boat party</a><a href="{u('/plans/bachelor-party.html')}">Bachelor party</a><a href="{u('/guides/nyc-comedy-clubs.html')}">Comedy clubs</a><a href="{u('/guides/nyc-bar-closing-time.html')}">Closing time</a><a href="{u('/guides/under-21-nyc-bars-clubs.html')}">Under 21</a><a href="{u('/changes/')}">What changed</a><a href="{u('/about.html')}">About</a><a href="{u('/how-we-check.html')}">How we check</a><a href="{u('/affiliate-disclosure.html')}">Affiliate disclosure</a><a href="{u('/privacy.html')}">Privacy</a><a href="{u('/contact.html')}">Contact</a></nav>
+<nav aria-label="Footer"><a href="{u('/this-weekend/')}">This weekend</a><a href="{u('/guides/nyc-speakeasies.html')}">Speakeasies</a><a href="{u('/guides/nyc-rooftop-bars.html')}">Rooftop bars</a><a href="{u('/guides/nyc-new-years-eve.html')}">New Year's Eve</a><a href="{u('/plans/nyc-dinner-cruises.html')}">Dinner cruises</a><a href="{u('/plans/nyc-boat-party.html')}">Boat party</a><a href="{u('/plans/bachelor-party.html')}">Bachelor party</a><a href="{u('/plans/birthday-night.html')}">Birthday night</a><a href="{u('/guides/nyc-comedy-clubs.html')}">Comedy clubs</a><a href="{u('/guides/nyc-bar-closing-time.html')}">Closing time</a><a href="{u('/guides/under-21-nyc-bars-clubs.html')}">Under 21</a><a href="{u('/changes/')}">What changed</a><a href="{u('/about.html')}">About</a><a href="{u('/how-we-check.html')}">How we check</a><a href="{u('/affiliate-disclosure.html')}">Affiliate disclosure</a><a href="{u('/privacy.html')}">Privacy</a><a href="{u('/contact.html')}">Contact</a></nav>
 <p>NY Nightlife is an independent guide. Facts are checked against the sources listed on each page; always confirm with the venue before you go. 21+ venues are for adults of legal drinking age. We may earn a commission when you book through links on this site, at no extra cost to you. Concert, comedy, theatre, and nightlife listings from Ticketmaster, when shown, are refreshed daily and the ticket link is that event's page.</p>
 <nav aria-label="More"><a href="{u('/image-credits.html')}">Image credits</a><a href="{u('/llms.txt')}">llms.txt</a></nav>
 </div></footer>
@@ -964,7 +964,7 @@ def write_meta(live_day):
         "- [Tonight](https://nynightlife.com/tonight/): what's on tonight and this week, plus which checked venues are open\n"
         "- [This weekend](https://nynightlife.com/this-weekend/): Friday 5am through Monday 5am in New York, from the same feeds\n"
         "- [Venues](https://nynightlife.com/venues/): door facts for the checked bars and clubs\n"
-        "- [Group nights](https://nynightlife.com/plans/): Group Nights HQ, with poster cards for a bachelorette night, a bachelor night, a boat party, and harbor cruises\n"
+        "- [Group nights](https://nynightlife.com/plans/): Group Nights HQ, with poster cards for a birthday night, a bachelorette night, a bachelor night, a boat party, and harbor cruises\n"
         "- [NYC speakeasies](https://nynightlife.com/guides/nyc-speakeasies.html): hidden doors and walk-in cocktail bars from checked venue pages\n"
         "- [NYC rooftop bars](https://nynightlife.com/guides/nyc-rooftop-bars.html): hours and dress for the rooftops we have checked\n"
         "- [Dress codes](https://nynightlife.com/guides/nyc-dress-codes.html): dress, age, and cover for every checked venue, in one table\n"
@@ -977,6 +977,7 @@ def write_meta(live_day):
         "- [NYC dinner and sunset cruises](https://nynightlife.com/plans/nyc-dinner-cruises.html): piers and timing we could verify. No dinner-cruise price\n"
         "- [NYC boat party](https://nynightlife.com/plans/nyc-boat-party.html): the 18+ DJ cruise and the dinner boat\n"
         "- [Bachelor party](https://nynightlife.com/plans/bachelor-party.html): NYC bachelor party ideas. A boat, a comedy room, or a checked club. No package price\n"
+        "- [Birthday night](https://nynightlife.com/plans/birthday-night.html): NYC birthday party ideas for adults. A dinner cruise, a comedy room, a speakeasy crawl, or a rooftop and a club. No package price\n"
         "- [How we check](https://nynightlife.com/how-we-check.html): confirmed, one source, unconfirmed, and not found\n"
         "- [About](https://nynightlife.com/about.html): independent guide run by Dan Herlehy. No payment for coverage\n"
         "- [Affiliate disclosure](https://nynightlife.com/affiliate-disclosure.html): Viator partner ID P00330813 and Klook AID 145278\n"
@@ -1010,6 +1011,7 @@ def write_meta(live_day):
         ("NYC dinner and sunset cruises", "https://nynightlife.com/plans/nyc-dinner-cruises.html"),
         ("NYC boat party", "https://nynightlife.com/plans/nyc-boat-party.html"),
         ("Bachelor party", "https://nynightlife.com/plans/bachelor-party.html"),
+        ("Birthday night", "https://nynightlife.com/plans/birthday-night.html"),
         ("How we check", "https://nynightlife.com/how-we-check.html"),
         ("About", "https://nynightlife.com/about.html"),
         ("Affiliate disclosure", "https://nynightlife.com/affiliate-disclosure.html"),

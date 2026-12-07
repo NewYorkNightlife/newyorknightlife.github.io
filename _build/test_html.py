@@ -17,6 +17,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 MONEY = {
     "/plans/nyc-boat-party.html": "NYC boat party and sunset cruise | NY Nightlife",
     "/plans/bachelor-party.html": "NYC Bachelor Party Ideas 2026 | NY Nightlife",
+    "/plans/birthday-night.html": "NYC Birthday Party Ideas 2026 | NY Nightlife",
     "/guides/nyc-comedy-clubs.html": "NYC comedy clubs | NY Nightlife",
 }
 FAILS = 0
@@ -100,6 +101,8 @@ def main():
     for hub, needle in (
         ("plans/index.html", "/plans/nyc-boat-party.html"),
         ("plans/index.html", "/plans/bachelor-party.html"),
+        ("plans/index.html", "/plans/birthday-night.html"),
+        ("index.html", "/plans/birthday-night.html"),
         ("plans/index.html", "/guides/nyc-comedy-clubs.html"),
         ("plans/index.html", "/this-weekend/"),
         ("index.html", "/plans/nyc-boat-party.html"),
@@ -305,7 +308,7 @@ def main():
                 fail(f"{label} missing {needle}")
     if "poster-facts" not in speak or "poster-card" not in bach_page:
         fail("guide posters missing fact rows")
-    for rel in ("plans/bachelorette-night.html", "plans/bachelor-party.html", "plans/index.html"):
+    for rel in ("plans/bachelorette-night.html", "plans/bachelor-party.html", "plans/birthday-night.html", "plans/index.html"):
         text = (ROOT / rel).read_text(encoding="utf-8")
         visible = re.search(
             r'<aside class="short-answer"[^>]*>\s*<p class="label">Short answer</p><p>(.*?)</p>',
@@ -332,8 +335,22 @@ def main():
                 fail(f"{rel} missing FAQ, breadcrumb, or dateModified")
             if 'loading="eager"' not in text or 'fetchpriority="high"' not in text:
                 fail(f"{rel} hero image is not prioritized")
-            if 'loading="lazy"' not in text:
-                fail(f"{rel} missing lazy images")
+        if 'loading="lazy"' not in text:
+            fail(f"{rel} missing lazy images")
+    bday = (ROOT / "plans" / "birthday-night.html").read_text(encoding="utf-8")
+    for needle in (
+        "ItemList", "FAQPage", "BreadcrumbList",
+        "/guides/nyc-speakeasies.html", "/guides/nyc-rooftop-bars.html",
+        "/guides/nyc-comedy-clubs.html", "/guides/nyc-bar-closing-time.html",
+        "/guides/under-21-nyc-bars-clubs.html", "/guides/nyc-dress-codes.html",
+        "/plans/nyc-dinner-cruises.html", "/plans/nyc-boat-party.html",
+        "/tonight/", "/this-weekend/",
+        "pid=P00330813", "mcid=42383", "affiliate.klook.com",
+        'data-partner="viator"', 'data-partner="klook"',
+        "nynightlife-birthday-night", "klook:birthday-night",
+    ):
+        if needle not in bday:
+            fail(f"birthday page missing {needle}")
     if "phone booth inside Crif Dogs" not in speak:
         fail("speakeasy door fact dropped while restyling")
     moved = (ROOT / "tonight" / "friday-night-nyc.html").read_text(encoding="utf-8")
@@ -435,6 +452,7 @@ def main():
         "https://nynightlife.com/about.html",
         "https://nynightlife.com/how-we-check.html",
         "https://nynightlife.com/plans/bachelorette-night.html",
+        "https://nynightlife.com/plans/birthday-night.html",
         "https://nynightlife.com/plans/nyc-dinner-cruises.html",
         "https://nynightlife.com/llms-full.txt",
     ):
