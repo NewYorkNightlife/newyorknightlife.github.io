@@ -5,6 +5,7 @@
 ## Start here
 - [Home](https://nynightlife.com/): tonight in New York, the night map, and the checked door facts
 - [Tonight](https://nynightlife.com/tonight/): what's on tonight and this week, plus which checked venues are open
+- [Beyond the bar](https://nynightlife.com/beyond-the-bar/): comedy, live music, harbor cruises, December lights, and observation decks for a New York night that is not a bar. No invented prices, hours, or ratings
 - [This weekend](https://nynightlife.com/this-weekend/): Friday 5am through Monday 5am in New York, from the same feeds
 - [Venues](https://nynightlife.com/venues/): door facts for the checked bars and clubs
 - [Group nights](https://nynightlife.com/plans/): Group Nights HQ, with poster cards for a birthday night, a bachelorette night, a bachelor night, a boat party, and harbor cruises

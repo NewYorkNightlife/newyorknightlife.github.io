@@ -4,6 +4,7 @@ Each venue page repeats only the facts checked for that place. Guides and plans 
 ## Guides and plans
 - [Home](https://nynightlife.com/)
 - [Tonight](https://nynightlife.com/tonight/)
+- [Beyond the bar](https://nynightlife.com/beyond-the-bar/)
 - [This weekend](https://nynightlife.com/this-weekend/)
 - [Venues](https://nynightlife.com/venues/)
 - [Group nights](https://nynightlife.com/plans/)

@@ -1728,12 +1728,8 @@ def beyond_the_bar(page, write, u, actions, H):
         raise SystemExit(f"title over 60 characters ({len(title)}): {title}")
     desc = ("Comedy, live music, harbor cruises, and December lights for a New York night that is not a bar. "
             "Guides we checked, plus the events feed. No invented prices or hours.")
-    btns = (f'<a class="btn primary" href="{u("/guides/nyc-comedy-clubs.html")}">Comedy clubs</a>'
-            f'<a class="btn quiet" href="{u("/plans/nyc-dinner-cruises.html")}">Cruises</a>'
-            f'<a class="btn quiet" href="{u("/guides/nyc-holiday-nights.html")}">December nights</a>')
     write("/beyond-the-bar/index.html", page(
-        title, desc, path,
-        body + actions(btns, "Affiliate links are labeled. We did not invent a price, an hour, or a rating."),
+        title, desc, path, body,
         schema, "no-bar beyond-page",
         image="/img/og/beyond-the-bar.jpg",
         img_alt="Beyond the bar: a New York night that is not a bar",

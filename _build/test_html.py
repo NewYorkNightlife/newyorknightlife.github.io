@@ -551,10 +551,10 @@ def main():
     matched = [a for q, a in visible_faq if q.startswith("Can you go to bars or clubs in NYC under 21?")]
     if not matched or matched[0] != short_text:
         fail("under-21 short answer does not match the FAQ answer")
-    if article_dates != ["2026-12-07"]:
+    if article_dates != ["2026-12-08"]:
         fail(f"under-21 dateModified {article_dates}")
-    if 'datetime="2026-12-07"' not in under:
-        fail("under-21 visible Updated date is not 2026-12-07")
+    if 'datetime="2026-12-08"' not in under:
+        fail("under-21 visible Updated date is not 2026-12-08")
     for vp in sorted((ROOT / "venues").glob("*.html")):
         if vp.name == "index.html":
             continue
