@@ -1090,17 +1090,22 @@ def main():
     pbs = [json.loads(f.read_text(encoding="utf-8")) for f in sorted((ROOT / "data" / "playbooks").glob("*.json"))]
     copy_static()
     snap = events.load_snapshot()
-    events.write_public_feed(snap, OUT / "data" / "events.json")
+    # Freeze the clock. The sitemap walk below can cross the second an event
+    # ends. A later public_feed() would drop that row, and Nyla would no
+    # longer match data/events.json (211 vs 212 on the 2026-12-08 daily build).
+    feed_now = events.local_now()
+    feed = events.write_public_feed(snap, OUT / "data" / "events.json", feed_now)
     live_day = (snap.get("fetched_at") or SITE_EDITED)[:10]
     extra = [(p, live_day if p in ("/tonight/", "/", "/this-weekend/") else d) for p, d in extra]
     write_meta(live_day)
     sitemap(vs, pbs, extra)
     # Rebuild Nyla after the public feed and guide pages exist, so her file
     # carries the same fetched_at and the same canonical guides as the site.
+    # events_feed is the object just written, not a second filter of the snapshot.
     nyla.build(
-        write, fmt_date, vs, pbs, events.iso(events.local_now()),
+        write, fmt_date, vs, pbs, events.iso(feed_now),
         guides=nyla.collect_guides(OUT),
-        events_feed=events.public_feed(snap),
+        events_feed=feed,
         extra_plans=nyla.collect_html_plans(OUT, pbs),
     )
     import redirects
