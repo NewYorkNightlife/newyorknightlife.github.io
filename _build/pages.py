@@ -243,7 +243,7 @@ def home(page, write, u, vs, H):
         events_block = present.empty_night(week[:6], posters, note, attrs)
     body = f"""<section class="hero route-hero">{hero}<div class="hero-copy"><p class="eyebrow"><span class="line-mark" aria-hidden="true">N</span>New York City</p><h1>Tonight in New York</h1>
 <p class="hero-live" data-night-line>{e(live)}</p>
-<div class="inline-actions"><a class="btn primary" href="{u('/tonight/')}">What's on tonight</a><a class="btn ghost" href="{u('/this-weekend/')}">This weekend</a><a class="btn ghost" href="{u('/plans/')}">Plan a group night</a></div>
+<div class="inline-actions"><a class="btn primary" href="{u('/tonight/')}">What's on tonight</a><a class="btn ghost" href="{u('/beyond-the-bar/')}">Beyond the bar</a><a class="btn ghost" href="{u('/this-weekend/')}">This weekend</a><a class="btn ghost" href="{u('/plans/')}">Plan a group night</a></div>
 {present.route_html(heading=False)}
 </div></section>
 <p class="credit">Photo: {credit}</p>
@@ -251,7 +251,8 @@ def home(page, write, u, vs, H):
 {events_block}
 {night}
 <h2>Beyond the bar</h2>
-<p class="lede">Cruises, a boat party, a birthday night, a bachelor night, comedy rooms, and the door facts. Each page only states what we could verify.</p>
+<p class="lede">The front door for a New York night that is not a bar: comedy, live music, cruises, December lights, and the door facts. Each page only states what we could verify.</p>
+<a class="card-link" href="{u('/beyond-the-bar/')}"><span>Beyond the bar<span class="sub">Comedy, music, cruises, lights, and the gaps we have not checked</span></span><span class="go">Open →</span></a>
 <a class="card-link" href="{u('/plans/nyc-dinner-cruises.html')}"><span>Dinner and sunset cruises<span class="sub">Piers and timing we could verify</span></span><span class="go">Read →</span></a>
 <a class="card-link" href="{u('/plans/nyc-boat-party.html')}"><span>NYC boat party<span class="sub">DJ cruise, sunset sail, and the dinner boat</span></span><span class="go">Read →</span></a>
 <a class="card-link" href="{u('/plans/bachelor-party.html')}"><span>Bachelor party ideas<span class="sub">A boat, a comedy room, or a checked club</span></span><span class="go">Read →</span></a>
@@ -412,6 +413,7 @@ def trust_pages(page, write, u):
 </div></header>
 <nav class="jump-nav miss-links" aria-label="Keep going">
 <a href="{u('/tonight/')}">Tonight</a>
+<a href="{u('/beyond-the-bar/')}">Beyond the bar</a>
 <a href="{u('/this-weekend/')}">This weekend</a>
 <a href="{u('/guides/nyc-speakeasies.html')}">Speakeasies</a>
 <a href="{u('/guides/nyc-rooftop-bars.html')}">Rooftop bars</a>
@@ -1516,6 +1518,229 @@ def holiday_nights(page, write, u, actions, H, vs):
     return path, HOLIDAY_CHECKED
 
 
+def beyond_events(rows, now):
+    """Night picks that are not a bar listing.
+
+    Comedy, music, theatre, tours, and cruises stay. So does a title that names
+    jazz, a museum, karaoke, bowling, an arcade, or skating. Daytime rows,
+    Viator products, and bar or club rows stay out. `now` is timezone-aware.
+    """
+    import events
+    kept = []
+    for ev in rows or []:
+        if ev.get("listing") or ev.get("source") == "viator" or not ev.get("start"):
+            continue
+        start = events.parse_when(ev.get("start"))
+        if not start or events.has_ended(ev, now, start):
+            continue
+        start = start.astimezone(events.NY)
+        if not (start.hour >= 17 or start.hour < 5):
+            continue
+        cat = (ev.get("category") or "").lower()
+        blob = f"{ev.get('title') or ''} {ev.get('venue_name') or ''}".lower()
+        named = re.search(r"\b(comedy|jazz|cruise|museum|karaoke|bowling|arcade|skating)\b", blob)
+        if cat not in ("comedy", "music", "theatre", "tour", "cruise") and not named:
+            continue
+        kept.append(ev)
+    kept.sort(key=lambda r: (r.get("start") or "", r.get("id") or ""))
+    return kept[:12]
+
+
+def beyond_the_bar(page, write, u, actions, H):
+    """Hub for a New York night that is not a bar.
+
+    Facts are only the ones already on the comedy, cruise, holiday, and venue
+    pages. A category with no checked page says so. The feed slice is whatever
+    beyond_events keeps from the snapshot.
+    """
+    import events
+    import present
+    path = "/beyond-the-bar/"
+    places = json.loads((ROOT / "data" / "place_photos.json").read_text(encoding="utf-8"))["places"]
+    rink = places["bryant-winter-village"]
+    credit = f'<a href="{e(rink["page"])}" rel="noopener">{e(rink["credit"])}</a> · {e(rink["license"])}'
+    snap = events.load_snapshot()
+    now = events.local_now()
+    rows = beyond_events(snap.get("events") or [], now)
+    fetched = (snap.get("fetched_at") or "")[:10] or "unknown"
+    note = ("Night listings whose category is comedy, music, theatre, a tour, or a cruise, "
+            "or whose title names jazz, a museum, karaoke, bowling, an arcade, or skating. "
+            "Daytime rows stay off this board. Bar and club rows stay on Tonight. "
+            "Ticketmaster links, when a listing has one, are the event URL. "
+            f"Feed checked {fetched}.")
+    picks = present.events_html(
+        rows, "Still ahead in the feed", note,
+        "No comedy, music, theatre, tour, or cruise listing in the latest feed is still ahead after 5pm. "
+        "That means the feed did not include one, not that the city is dark.",
+    ).replace('class="whats-on"', 'class="whats-on" id="picks"', 1)
+    answer = _require_words(
+        "beyond the bar",
+        "A night in New York that is not a bar can be a comedy room, live music, a harbor cruise, "
+        "the December lights, or an observation deck. This page links guides already on this site "
+        "and feed events that are still ahead. It does not rank a room or invent a price, an hour, or a rating.")
+    faqs = [
+        ("What can you do at night in NYC that isn't a bar?",
+         "Comedy rooms, live music, a harbor cruise, December lights, and an observation deck are the non-bar nights this site can point to. Comedy Cellar, Gotham Comedy Club, The Stand, and New York Comedy Club publish their own rooms. Circle Line evening cruises leave from Pier 83 and Pier 16. The holiday guide covers Dyker Heights, the Rockefeller tree, and Bryant Park. This page does not rank them and does not invent a price."),
+        ("Is there NYC nightlife without drinking?",
+         "A comedy ticket, a sightseeing cruise, Bryant Park's rink, and the Dyker Heights lights do not require you to drink. Harbor Lights has a full bar on board, and alcohol service in New York is 21 and over. The under-21 guide lists which checked rooms let some people under 21 in. This page does not certify any place as dry."),
+        ("Which NYC comedy clubs are on this site?",
+         "Comedy Cellar at 117 MacDougal Street, plus Village Underground and Fat Black Pussycat at 130 West 3rd Street. Gotham Comedy Club at 208 West 23rd Street. The Stand at 116 East 16th Street and The Stand West at 407 West 15th Street. New York Comedy Club at 241 East 24th Street, 85 East 4th Street, and 236 West 78th Street. The comedy guide does not rank them. Prices and the two-item minimum are on that guide, from the clubs' own sites on November 16, 2026."),
+        ("What is there to do late in NYC in December?",
+         "Time Out's November 20, 2026 guide says Dyker Heights is best from mid-December through New Year's Eve, between dusk and 9pm, and the walk is free. Bryant Park's rink and The Lodge stay open until midnight from November 19 through January 3. The Rockefeller tree page says the tree stays up through mid-January 2027. The lighting ceremony was December 2, 2026, from 7:00 to 10:00 p.m., with no public ticket."),
+        ("Are museums or observation decks open at night?",
+         "This site has not checked a late-museum schedule. Rockefeller Center's tree page, opened for the holiday guide, lists Holiday Top of the Rock timed admission from $49. That is an observation-deck ticket, not a ticket for the street. That page says to check back for visiting hours beyond the December 2 ceremony. The Klook card is a booking link. This page does not copy an hour from it."),
+        ("Where are karaoke, arcades, and bowling at night in NYC?",
+         "This site has not checked a karaoke room, an arcade, or a bowling alley, so none is recommended here. If the events feed includes one that has not already ended, it appears in the picks on this page. A missing listing means the feed did not include it."),
+    ]
+    stops = (
+        ("C", "Comedy", "Rooms", u("/guides/nyc-comedy-clubs.html")),
+        ("J", "Jazz", "Live", u("/venues/public-records.html")),
+        ("I", "Immersive", "Theme", u("/venues/house-of-yes.html")),
+        ("H", "Harbor", "Pier 83", u("/plans/nyc-dinner-cruises.html")),
+        ("D", "Deck", "Ticket", u("/guides/nyc-holiday-nights.html") + "#tree"),
+        ("G", "Games", "Unchecked", "#games"),
+        ("W", "Winter", "December", u("/guides/nyc-holiday-nights.html")),
+    )
+    route = "".join(
+        f'<li><a href="{href}"><b>{letter}</b><span>{e(label)}</span><time>{e(when)}</time></a></li>'
+        for letter, label, when, href in stops
+    )
+    board = "".join((
+        present.plan_poster(
+            u("/guides/nyc-comedy-clubs.html"), "Comedy clubs",
+            "Four rooms the clubs publish. The guide does not rank them.",
+            "Read", "comedy-cellar", "The Comedy Cellar building"),
+        present.plan_poster(
+            u("/venues/public-records.html"), "Jazz and live music",
+            "Public Records, Gowanus: a Sound Room and a listening bar.",
+            "Open", "public-records", "The Westerlies at Public Records, June 2025"),
+        present.plan_poster(
+            u("/venues/house-of-yes.html"), "Immersive",
+            "House of Yes, Bushwick. Themed parties. Dress to express.",
+            "Open", "house-of-yes", "A performance at House of Yes in Bushwick"),
+        present.plan_poster(
+            u("/plans/nyc-dinner-cruises.html"), "Harbor cruises",
+            "Pier 83 and Pier 16. Timing is on the cruise guide.",
+            "Read", "circle-line-pier-83", PIER83_ALT),
+        present.plan_poster(
+            u("/guides/nyc-holiday-nights.html") + "#tree", "Observation deck",
+            "No late-museum hours here. The tree page lists a Top of the Rock ticket.",
+            "Read", "rockefeller-tree",
+            "The Rockefeller Center Christmas tree at night on December 2, 2023. Not the observation deck."),
+        present.plan_poster(
+            u("/guides/nyc-holiday-nights.html"), "December nights",
+            "Dyker lights, the tree, and Bryant Park until midnight.",
+            "Read", "bryant-winter-village",
+            "The rink at Bank of America Winter Village in Bryant Park, with the New York Public Library behind it."),
+    ))
+    viator_photos = {
+        "comedy": ("comedy-cellar", "The Comedy Cellar building"),
+        "night-tours": ("home", "An East Village sidewalk at night"),
+        "sunset-cruise": ("circle-line-pier-83", PIER83_ALT),
+        "dyker-lights": ("dyker-heights", "Christmas decorations on a Dyker Heights street, December 2025."),
+    }
+    klook_photos = {
+        "top-of-the-rock": ("rockefeller-tree", "The Rockefeller Center Christmas tree at night on December 2, 2023. Not the observation deck."),
+        "harbor-lights": ("circle-line-pier-83", PIER83_ALT),
+        "lion-king": ("home", "An East Village sidewalk at night"),
+        "citypass": ("bachelorette-night", HARBOR_ALT),
+    }
+    book = present.poster_row(
+        _offer_posters(("comedy", "night-tours", "sunset-cruise", "dyker-lights"),
+                       "nynightlife-beyond-the-bar", "beyond-the-bar", viator_photos),
+        "Book a night that is not a bar",
+        "Viator searches for comedy tickets, night tours, and a sunset cruise, plus the Dyker Heights lights tour. "
+        "Separate from the guides above. The comedy photo is the Comedy Cellar building. The sidewalk photo is not a tour. "
+        "The pier photo is Pier 83. The Dyker photo is a decorated street in December 2025, not the bus. " + affiliates.NOTE,
+        u("/affiliate-disclosure.html"), "book")
+    ahead = present.poster_row(
+        _offer_posters(("top-of-the-rock", "harbor-lights", "lion-king", "citypass"),
+                       "nynightlife-beyond-the-bar", "klook:beyond-the-bar", klook_photos, partner="klook"),
+        "Book ahead",
+        "Klook listings for Top of the Rock, Harbor Lights, The Lion King, and New York CityPASS. "
+        "This page does not copy a price or an hour from them. The tree photo is the 2023 Rockefeller Center Christmas tree, not the observation deck. "
+        "The pier photo is Pier 83. The sidewalk photo is not the show. The skyline photo is not the pass. " + affiliates.NOTE,
+        u("/affiliate-disclosure.html"), "book-ahead")
+    media = H["picture"](
+        "bryant-winter-village",
+        "The rink at Bank of America Winter Village in Bryant Park, with the New York Public Library behind it.",
+        "(min-width: 1040px) 1016px, calc(100vw - 36px)", eager=True)
+    chips = "".join(f"<li>{e(c)}</li>" for c in ("Comedy", "Jazz", "Harbor", "December"))
+    hero = f"""<header class="guide-hero has-photo">
+<div class="route-glow" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="guide-hero-media">{media}</div>
+<div class="guide-hero-copy">
+<p class="eyebrow">New York City · not a bar</p>
+<h1>Beyond the bar</h1>
+<ul class="hood-chips">{chips}</ul>
+</div></header>"""
+    answer_html = (
+        f'<aside class="short-answer" id="short"><p class="label">Short answer</p><p>{e(answer)}</p>'
+        f'<p class="fresh">Updated <time datetime="2026-12-08">2026-12-08</time></p></aside>'
+    )
+    body = f"""{hero}
+<p class="credit">Photo: {credit}. The rink at Bank of America Winter Village. Not a bar, and not a December 2026 hour.</p>
+{answer_html}
+{present.jump_nav([("board", "The board"), ("games", "Games"), ("picks", "In the feed"), ("book", "Book"), ("book-ahead", "Book ahead"), ("questions", "Questions")])}
+<section class="route-block" id="board"><h2>Seven ways off the bar</h2>
+<p class="small">A route, not a ranking and not a show time. Harbor Lights leaves Pier 83 at 7pm for most of the year, and at 6pm from January through March. That fact is on the cruise guide. The other stops are kinds of night.</p>
+<ol class="route" aria-label="Nights that are not a bar">{route}</ol>
+<div class="aff-row">{board}</div>
+<article class="tip" id="games"><span class="chip">Karaoke, arcades, bowling</span><p>This site has not checked a karaoke room, an arcade, or a bowling alley, so none is recommended here. If the events feed lists one that has not ended, it shows in the picks below.</p></article>
+<p class="small">Same doors: <a href="{u('/plans/nyc-boat-party.html')}">boat party</a>, <a href="{u('/guides/under-21-nyc-bars-clubs.html')}">under 21</a>, <a href="{u('/tonight/')}">tonight</a>, and <a href="{u('/this-weekend/')}">this weekend</a>.</p>
+</section>
+{picks}
+{book}
+{ahead}
+{present.faq_html(faqs)}
+{present.related_links([
+    ("Comedy clubs", u("/guides/nyc-comedy-clubs.html")),
+    ("Dinner cruises", u("/plans/nyc-dinner-cruises.html")),
+    ("Boat party", u("/plans/nyc-boat-party.html")),
+    ("Holiday nights", u("/guides/nyc-holiday-nights.html")),
+    ("Under 21", u("/guides/under-21-nyc-bars-clubs.html")),
+    ("Tonight", u("/tonight/")),
+    ("This weekend", u("/this-weekend/")),
+    ("Public Records", u("/venues/public-records.html")),
+    ("House of Yes", u("/venues/house-of-yes.html")),
+])}"""
+    schema = [
+        {"@context": "https://schema.org", "@type": "WebPage",
+         "name": "Beyond the bar", "url": SITE + path,
+         "description": "Comedy, live music, harbor cruises, and December lights for a New York night that is not a bar. Guides we checked, plus the events feed. No invented prices or hours.",
+         "dateModified": "2026-12-08"},
+        present.faq_schema(faqs),
+        present.item_list("NYC nights that are not a bar", [
+            ("Comedy clubs", "/guides/nyc-comedy-clubs.html"),
+            ("Jazz and live music", "/venues/public-records.html"),
+            ("Immersive nights", "/venues/house-of-yes.html"),
+            ("Harbor and skyline cruises", "/plans/nyc-dinner-cruises.html"),
+            ("Boat party", "/plans/nyc-boat-party.html"),
+            ("December lights and skating", "/guides/nyc-holiday-nights.html"),
+            ("Under 21", "/guides/under-21-nyc-bars-clubs.html"),
+            ("Tonight", "/tonight/"),
+            ("This weekend", "/this-weekend/"),
+        ] + [(ev.get("title") or "Event", "/beyond-the-bar/#picks") for ev in rows]),
+    ]
+    schema += [s for s in (present.event_schema(ev) for ev in rows) if s]
+    title = "Beyond the bar: NYC nights that aren't bars | NY Nightlife"
+    if len(title) > 60:
+        raise SystemExit(f"title over 60 characters ({len(title)}): {title}")
+    desc = ("Comedy, live music, harbor cruises, and December lights for a New York night that is not a bar. "
+            "Guides we checked, plus the events feed. No invented prices or hours.")
+    btns = (f'<a class="btn primary" href="{u("/guides/nyc-comedy-clubs.html")}">Comedy clubs</a>'
+            f'<a class="btn quiet" href="{u("/plans/nyc-dinner-cruises.html")}">Cruises</a>'
+            f'<a class="btn quiet" href="{u("/guides/nyc-holiday-nights.html")}">December nights</a>')
+    write("/beyond-the-bar/index.html", page(
+        title, desc, path,
+        body + actions(btns, "Affiliate links are labeled. We did not invent a price, an hour, or a rating."),
+        schema, "no-bar beyond-page",
+        image="/img/og/beyond-the-bar.jpg",
+        img_alt="Beyond the bar: a New York night that is not a bar",
+        crumb_label="Beyond the bar"))
+    return path, "2026-12-08"
+
+
 def build(page, write, u, actions, fmt_date, vs, H):
     for f in sorted((ROOT / "data" / "playbooks").glob("*.json")):
         playbook(page, write, u, actions, fmt_date, json.loads(f.read_text(encoding="utf-8")), H, vs)
@@ -1532,5 +1757,6 @@ def build(page, write, u, actions, fmt_date, vs, H):
     image_credits(page, write)
     home(page, write, u, vs, H)
     trust_pages(page, write, u)
-    return [cruise, boat, bachelor, birthday, comedy, speak, roofs, nye, holiday,
+    beyond = beyond_the_bar(page, write, u, actions, H)
+    return [cruise, boat, bachelor, birthday, comedy, speak, roofs, nye, holiday, beyond,
             ("/plans/", MONEY_CHECKED), ("/image-credits.html", "2026-11-11")]

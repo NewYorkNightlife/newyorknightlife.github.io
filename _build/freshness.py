@@ -277,6 +277,13 @@ def inputs_for(path: str) -> list:
         specs.append(call_span("_build/pages.py", trust[path]))
         return specs
 
+    if path == "/beyond-the-bar/":
+        fn("_build/pages.py", "beyond_the_bar")
+        fn("_build/present.py", "events_html")
+        fn("_build/present.py", "plan_poster")
+        files(_files_named_in("_build/pages.py", "beyond_the_bar"))
+        return specs
+
     if path == "/changes/":
         fn("_build/extras.py", "changes_pages")
         files(["_build/data/changes.json", "_build/data/facts-snapshot.json"])
