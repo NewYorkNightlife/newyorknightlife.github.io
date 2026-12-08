@@ -185,6 +185,11 @@ def collect_html_plans(out, playbooks):
 
 
 def compact_events(events_feed):
+    """One row per published event that has a start.
+
+    A blank title stays in the list. events.json still has that row, and
+    dropping it here makes venues.json one event short of the public feed.
+    """
     rows = []
     for ev in (events_feed or {}).get("events") or []:
         if not ev.get("start"):
@@ -194,7 +199,7 @@ def compact_events(events_feed):
             value = ev.get(key)
             if value not in (None, ""):
                 row[key] = value
-        if row.get("title") and row.get("start"):
+        if row.get("start"):
             rows.append(row)
     return rows
 

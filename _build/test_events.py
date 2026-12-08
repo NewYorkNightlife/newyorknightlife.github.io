@@ -3,6 +3,7 @@
 Run: python _build/test_events.py
 """
 import datetime as dt
+import json
 import os
 import pathlib
 import re
@@ -395,6 +396,45 @@ def test_match_and_words():
           and rs["offers"]["availability"] == "https://schema.org/InStock")
 
 
+def test_public_feed_is_one_clock():
+    """The 2026-12-08 daily build wrote 212 events, then Nyla kept 211.
+
+    public_feed() drops a row at the instant it ends. Two calls with two
+    clocks disagree. write_public_feed returns the feed it wrote, and Nyla's
+    compact list keeps a row even when the title is blank.
+    """
+    import tempfile
+    end = "2026-12-08T13:00:00-05:00"
+    snap = {"fetched_at": "2026-12-08T12:59:37-05:00", "events": [
+        {"id": "park:1", "title": "Lunch", "start": "2026-12-08T12:00:00-05:00",
+         "end": end, "source": "nyc_parks"},
+        {"id": "tm:2", "title": "Tonight", "start": "2026-12-08T20:00:00-05:00",
+         "source": "ticketmaster"},
+    ]}
+    before = dt.datetime(2026, 12, 8, 12, 59, 59, tzinfo=events.NY)
+    after = dt.datetime(2026, 12, 8, 13, 0, 1, tzinfo=events.NY)
+    early = [ev["id"] for ev in events.public_feed(snap, before)["events"]]
+    late = [ev["id"] for ev in events.public_feed(snap, after)["events"]]
+    check("a later clock drops the row that just ended", early == ["park:1", "tm:2"] and late == ["tm:2"])
+    with tempfile.TemporaryDirectory() as folder:
+        path = pathlib.Path(folder) / "events.json"
+        written = events.write_public_feed(snap, path, before)
+        on_disk = json.loads(path.read_text(encoding="utf-8"))
+        check("written feed is the returned feed",
+              [ev["id"] for ev in written["events"]] == early
+              and [ev["id"] for ev in on_disk["events"]] == early)
+        import nyla
+        check("Nyla keeps every written row",
+              [ev.get("id") for ev in nyla.compact_events(written)] == early)
+        blank = {"fetched_at": snap["fetched_at"], "events": [
+            {"id": "blank", "title": "", "start": "2026-12-08T20:00:00-05:00", "source": "nyc_parks"},
+        ]}
+        published = events.public_feed(blank, before)
+        check("a blank title is still in the public feed and in Nyla",
+              len(published["events"]) == 1
+              and [ev.get("id") for ev in nyla.compact_events(published)] == ["blank"])
+
+
 def music_public():
     return events._tm_one(_tm("Band", "Music", "Rock"), "2026-11-11T21:00:00-05:00")
 
@@ -406,6 +446,7 @@ if __name__ == "__main__":
     test_late_build_and_after_midnight()
     test_dedupe_and_fallback()
     test_snapshot_write_is_idempotent()
+    test_public_feed_is_one_clock()
     test_ticketmaster()
     test_match_and_words()
     print(f"{'OK' if not fails else str(fails) + ' FAILED'}: event fetcher tests")

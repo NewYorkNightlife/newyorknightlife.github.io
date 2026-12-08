@@ -968,12 +968,21 @@ def public_feed(snap, now=None):
 
 
 def write_public_feed(snap, path, now=None):
+    """Write the week snapshot and return that exact feed.
+
+    `now` defaults once, here. A second public_feed() call a few seconds later
+    can drop a row whose end just passed, so the caller must publish and hand
+    Nyla this object rather than filtering the snapshot again.
+    """
+    now = now or local_now()
+    feed = public_feed(snap, now)
     path = pathlib.Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    payload = json.dumps(public_feed(snap, now), ensure_ascii=False, indent=1) + "\n"
+    payload = json.dumps(feed, ensure_ascii=False, indent=1) + "\n"
     tmp = path.with_name(path.name + ".tmp")
     tmp.write_text(payload, encoding="utf-8")
     os.replace(tmp, path)
+    return feed
 
 
 def load_venues():
