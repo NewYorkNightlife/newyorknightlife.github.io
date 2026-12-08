@@ -157,6 +157,7 @@ def main():
         "plans/bachelorette-night.html": affiliates.KLOOK_HARBOR,
         "plans/birthday-night.html": affiliates.KLOOK_HARBOR,
         "guides/under-21-nyc-bars-clubs.html": ("top-of-the-rock", "harbor-lights", "lion-king", "citypass"),
+        "beyond-the-bar/index.html": ("top-of-the-rock", "harbor-lights", "lion-king", "citypass"),
         "venues/the-box.html": affiliates.KLOOK_HARBOR,
         "venues/mr-purple.html": affiliates.KLOOK_HARBOR,
         "venues/nebula.html": affiliates.KLOOK_HARBOR,

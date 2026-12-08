@@ -220,6 +220,20 @@ def main():
     titles = [ev["title"] for ev in picked]
     if titles != ["Late set", "Comedy night"]:
         fail(f"comedy feed filter returned {titles}")
+    beyond_now = dt.datetime(2026, 12, 8, 18, 0, tzinfo=events.NY)
+    beyond_sample = [
+        {"category": "comedy", "title": "Late set", "start": "2026-12-08T21:00:00-05:00"},
+        {"category": "music", "title": "Jazz quartet", "start": "2026-12-08T20:00:00-05:00"},
+        {"category": "nightlife", "title": "Club night", "start": "2026-12-08T23:00:00-05:00"},
+        {"category": "parks", "title": "Day concert", "start": "2026-12-08T14:00:00-05:00"},
+        {"category": "festival", "title": "Karaoke in the park", "start": "2026-12-08T19:00:00-05:00"},
+        {"listing": True, "category": "comedy", "title": "Product", "start": "2026-12-08T20:00:00-05:00"},
+        {"source": "viator", "category": "tour", "title": "Night tour", "start": "2026-12-08T19:00:00-05:00"},
+        {"category": "comedy", "title": "Already over", "start": "2026-11-01T20:00:00-05:00", "end": "2026-11-01T22:00:00-05:00"},
+    ]
+    beyond_titles = [ev["title"] for ev in pages.beyond_events(beyond_sample, beyond_now)]
+    if beyond_titles != ["Karaoke in the park", "Jazz quartet", "Late set"]:
+        fail(f"beyond feed filter returned {beyond_titles}")
     home = (ROOT / "index.html").read_text(encoding="utf-8")
     tonight = (ROOT / "tonight" / "index.html").read_text(encoding="utf-8")
     if "59f0bf98-cda3-4aaf-9bd2-b750205147c8" not in home or "59f0bf98-cda3-4aaf-9bd2-b750205147c8" not in tonight:
@@ -228,7 +242,7 @@ def main():
         fail("home missing the tonight client")
     whats = home.find('class="whats-on"')
     night = home.find('id="night-map"')
-    beyond = home.find("Beyond the bar")
+    beyond = home.find("<h2>Beyond the bar</h2>")
     if whats < 0 or night < 0 or beyond < 0 or not (whats < night < beyond):
         fail("night map is not directly after Tonight")
     if "is-poster" in home[night:beyond]:
@@ -351,6 +365,38 @@ def main():
     ):
         if needle not in bday:
             fail(f"birthday page missing {needle}")
+    hub_path = ROOT / "beyond-the-bar" / "index.html"
+    if not hub_path.is_file():
+        fail("missing beyond-the-bar/index.html")
+        hub = ""
+    else:
+        hub = hub_path.read_text(encoding="utf-8")
+    for needle in (
+        "WebPage", "ItemList", "FAQPage", "BreadcrumbList",
+        "/guides/nyc-comedy-clubs.html", "/plans/nyc-boat-party.html",
+        "/plans/nyc-dinner-cruises.html", "/guides/nyc-holiday-nights.html",
+        "/guides/under-21-nyc-bars-clubs.html", "/tonight/", "/this-weekend/",
+        "/venues/public-records.html", "/venues/house-of-yes.html",
+        "pid=P00330813", "mcid=42383", "campaign=nynightlife-beyond-the-bar",
+        "affiliate.klook.com", 'data-partner="viator"', 'data-partner="klook"',
+        'data-placement="beyond-the-bar"', 'data-placement="klook:beyond-the-bar"',
+        'rel="sponsored nofollow noopener"', "Affiliate disclosure.",
+        'src="/analytics.js"', 'loading="lazy"', 'loading="eager"',
+        'class="route"', 'class="short-answer"', 'class="fresh"',
+        "Updated <time datetime=",
+    ):
+        if needle not in hub:
+            fail(f"beyond the bar missing {needle}")
+    if hub.count('rel="sponsored nofollow noopener"') < 8:
+        fail("beyond the bar is missing Viator or Klook posters")
+    if "is-poster" in hub:
+        fail("beyond the bar drew a poster")
+    if "4.9" in hub or "$86" in hub:
+        fail("beyond the bar copied a Viator rating or yacht price")
+    if 'href="/beyond-the-bar/"' not in home:
+        fail("home missing the beyond-the-bar link")
+    if "https://nynightlife.com/beyond-the-bar/" not in sitemap:
+        fail("sitemap missing beyond the bar")
     if "phone booth inside Crif Dogs" not in speak:
         fail("speakeasy door fact dropped while restyling")
     moved = (ROOT / "tonight" / "friday-night-nyc.html").read_text(encoding="utf-8")
@@ -455,6 +501,7 @@ def main():
         "https://nynightlife.com/plans/birthday-night.html",
         "https://nynightlife.com/plans/nyc-dinner-cruises.html",
         "https://nynightlife.com/llms-full.txt",
+        "https://nynightlife.com/beyond-the-bar/",
     ):
         if url not in llms:
             fail(f"llms.txt missing {url}")
@@ -504,10 +551,10 @@ def main():
     matched = [a for q, a in visible_faq if q.startswith("Can you go to bars or clubs in NYC under 21?")]
     if not matched or matched[0] != short_text:
         fail("under-21 short answer does not match the FAQ answer")
-    if article_dates != ["2026-12-07"]:
+    if article_dates != ["2026-12-08"]:
         fail(f"under-21 dateModified {article_dates}")
-    if 'datetime="2026-12-07"' not in under:
-        fail("under-21 visible Updated date is not 2026-12-07")
+    if 'datetime="2026-12-08"' not in under:
+        fail("under-21 visible Updated date is not 2026-12-08")
     for vp in sorted((ROOT / "venues").glob("*.html")):
         if vp.name == "index.html":
             continue

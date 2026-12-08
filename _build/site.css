@@ -2209,6 +2209,41 @@ body.plan-night main.wrap > .short-answer {
   .pcard-media:not(.is-poster) img { filter: grayscale(1) contrast(1.05); }
   .signal-board .pcard-media img { transition: none; transform: none; }
 }
+/* Beyond the bar. A short hero so the answer is on the first screen, then the route. */
+body.beyond-page .guide-hero.has-photo { min-height: 220px; }
+body.beyond-page .short-answer .fresh {
+  margin: 12px 0 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--warm);
+}
+body.beyond-page .short-answer .fresh time {
+  color: var(--cream);
+  font-weight: 650;
+  letter-spacing: .04em;
+  text-transform: none;
+}
+body.beyond-page .guide-hero,
+body.beyond-page .short-answer,
+body.beyond-page #board,
+body.beyond-page #picks,
+body.beyond-page #book,
+body.beyond-page #book-ahead,
+body.beyond-page #games,
+body.beyond-page #questions {
+  scroll-margin-top: 76px;
+}
+body.beyond-page .tip { margin-top: 14px; }
+@media (min-width: 860px) and (max-width: 1199px) {
+  .head-nav { gap: 2px; }
+  .head-nav a.txt { padding: 10px 8px; font-size: 14px; }
+}
+@media (min-width: 1040px) {
+  body.beyond-page .guide-hero.has-photo { min-height: 300px; }
+}
+
 @media (forced-colors: active) {
   .pcard-media:not(.is-poster)::before,
   .pcard-media:not(.is-poster)::after { display: none; }
