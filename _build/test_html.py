@@ -395,6 +395,15 @@ def main():
         fail("beyond the bar copied a Viator rating or yacht price")
     if 'href="/beyond-the-bar/"' not in home:
         fail("home missing the beyond-the-bar link")
+    if 'class="signal-rail is-beyond"' not in home or 'class="signal-rail is-group"' not in home:
+        fail("home signal rails missing")
+    if home.count('class="sig-tile') < 15:
+        fail(f"home signal tiles {home.count('class=\"sig-tile')}")
+    posters = home[beyond:home.find('id="tonight-box"')]
+    if posters.count('loading="lazy"') < 15 or posters.count('width="') < 15:
+        fail("signal tiles missing lazy images with dimensions")
+    if re.search(r'<img[^>]+src="https?://', posters):
+        fail("signal tiles hotlinked an image")
     if "https://nynightlife.com/beyond-the-bar/" not in sitemap:
         fail("sitemap missing beyond the bar")
     if "phone booth inside Crif Dogs" not in speak:

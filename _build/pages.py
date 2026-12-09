@@ -250,25 +250,8 @@ def home(page, write, u, vs, H):
 {present.answer_box(short, "home", n)}
 {events_block}
 {night}
-<h2>Beyond the bar</h2>
-<p class="lede">The front door for a New York night that is not a bar: comedy, live music, cruises, December lights, and the door facts. Each page only states what we could verify.</p>
-<a class="card-link" href="{u('/beyond-the-bar/')}"><span>Beyond the bar<span class="sub">Comedy, music, cruises, lights, and the gaps we have not checked</span></span><span class="go">Open →</span></a>
-<a class="card-link" href="{u('/plans/nyc-dinner-cruises.html')}"><span>Dinner and sunset cruises<span class="sub">Piers and timing we could verify</span></span><span class="go">Read →</span></a>
-<a class="card-link" href="{u('/plans/nyc-boat-party.html')}"><span>NYC boat party<span class="sub">DJ cruise, sunset sail, and the dinner boat</span></span><span class="go">Read →</span></a>
-<a class="card-link" href="{u('/plans/bachelor-party.html')}"><span>Bachelor party ideas<span class="sub">A boat, a comedy room, or a checked club</span></span><span class="go">Read →</span></a>
-<a class="card-link" href="{u('/plans/birthday-night.html')}"><span>Birthday night<span class="sub">Dinner, comedy, a speakeasy, or a rooftop</span></span><span class="go">See ideas →</span></a>
-<a class="card-link" href="{u('/guides/nyc-comedy-clubs.html')}"><span>NYC comedy clubs<span class="sub">Rooms we could verify, plus comedy in the feed</span></span><span class="go">Read →</span></a>
-<a class="card-link" href="{u('/guides/nyc-dress-codes.html')}"><span>Dress codes<span class="sub">What {n} venues say, or that they say nothing</span></span><span class="go">Read →</span></a>
-<a class="card-link" href="{u('/guides/nyc-bar-closing-time.html')}"><span>The 4am rule<span class="sub">When service stops, and who lists later hours</span></span><span class="go">Read →</span></a>
-<a class="card-link" href="{u('/this-weekend/')}"><span>This weekend<span class="sub">Friday through Sunday, from the same feeds</span></span><span class="go">See the weekend →</span></a>
-<a class="card-link" href="{u('/guides/nyc-speakeasies.html')}"><span>NYC speakeasies<span class="sub">Hidden doors we could check, and the walk-in rooms beside them</span></span><span class="go">Read →</span></a>
-<a class="card-link" href="{u('/guides/nyc-rooftop-bars.html')}"><span>NYC rooftop bars<span class="sub">Hours and dress from the rooftops we have checked</span></span><span class="go">Read →</span></a>
-<a class="card-link" href="{u('/guides/nyc-holiday-nights.html')}"><span>Holiday nights 2026<span class="sub">Lights, winter villages, and bars after dark</span></span><span class="go">Read →</span></a>
-<a class="card-link" href="{u('/guides/nyc-new-years-eve.html')}"><span>New Year's Eve 2026<span class="sub">Ball drop and cruises, only what the official pages say</span></span><span class="go">Read →</span></a>
-<h2>Group nights</h2>
-<a class="card-link" href="{u('/plans/')}"><span>Group nights<span class="sub">Birthday ideas, bachelorette prices, and the cruise guide</span></span><span class="go">Open →</span></a>
-<a class="card-link" href="{u('/plans/birthday-night.html')}"><span>Birthday night<span class="sub">Dinner cruise, comedy, speakeasy, or rooftop</span></span><span class="go">See ideas →</span></a>
-<a class="card-link" href="{u('/plans/bachelorette-night.html')}"><span>Bachelorette Night for 10<span class="sub">Cruise, party bus or yacht, priced per person</span></span><span class="go">See prices →</span></a>
+{present.signal_section_beyond(u, n)}
+{present.signal_section_group(u)}
 {H['home_box']()}
 <script defer src="{H['tonight_js']}"></script>
 <h2>Most asked about</h2>
