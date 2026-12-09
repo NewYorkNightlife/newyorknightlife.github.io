@@ -1020,6 +1020,126 @@ def plan_poster(href, title, sub, cta, photo, alt):
     )
 
 
+def signal_rail(tiles, rail):
+    """Homepage signal posters. Each tile links to a page already on this site.
+
+    tile keys: href, chip, title, hook, cta, photo, alt, line, slot.
+    Optional: lead (bool), pos (object-position). `line` is a Night Signal hex.
+    `photo` must be a licensed master already in PHOTOS. The whole tile is the link.
+    """
+    cards = []
+    for i, t in enumerate(tiles, 1):
+        shot = poster_shot(t["photo"], t["alt"], "(min-width: 900px) 460px, 78vw")
+        if not shot:
+            raise SystemExit(f"signal tile missing photo {t['photo']}")
+        lead = " is-lead" if t.get("lead") else ""
+        pos = t.get("pos") or "50% 38%"
+        cards.append(
+            f'<a class="sig-tile{lead} {e(t["slot"])}" href="{e(t["href"])}" '
+            f'style="--line:{t["line"]};--pos:{pos}">'
+            f'<span class="sig-shot">{shot}</span>'
+            f'<span class="sig-chip">{e(t["chip"])}</span>'
+            f'<span class="sig-idx" aria-hidden="true">{i:02d}</span>'
+            f'<span class="sig-copy"><span class="sig-t">{e(t["title"])}</span>'
+            f'<span class="sig-hook">{e(t["hook"])}</span>'
+            f'<span class="sig-go">{e(t["cta"])}</span></span>'
+            f'<span class="route-sweep" aria-hidden="true"><i></i></span></a>'
+        )
+    return f'<div class="signal-rail is-{e(rail)}">\n' + "\n".join(cards) + "\n</div>"
+
+
+def signal_section_beyond(u, venues_n):
+    """Homepage 'Beyond the bar'. Same destinations as the old link list, as posters.
+
+    Photos and alts are ones already used on /beyond-the-bar/ or the guide pages.
+    """
+    tiles = [
+        {"lead": True, "slot": "t-hub", "href": u("/beyond-the-bar/"), "chip": "Not a bar",
+         "title": "Beyond the bar", "hook": "And the gaps we have not checked", "cta": "Open →",
+         "photo": "bryant-winter-village", "line": signal_line("nightlife"), "pos": "50% 42%",
+         "alt": "The rink at Bank of America Winter Village in Bryant Park, with the New York Public Library behind it."},
+        {"slot": "t-comedy", "href": u("/guides/nyc-comedy-clubs.html"), "chip": "Comedy",
+         "title": "NYC comedy clubs", "hook": "Rooms we could verify, plus the feed", "cta": "Read →",
+         "photo": "comedy-cellar", "line": signal_line("comedy"), "pos": "50% 28%",
+         "alt": "The Comedy Cellar building"},
+        {"slot": "t-speak", "href": u("/guides/nyc-speakeasies.html"), "chip": "Hidden door",
+         "title": "NYC speakeasies", "hook": "Hidden doors, and the walk-in bars", "cta": "Read →",
+         "photo": "the-back-room", "line": signal_line("theatre"), "pos": "50% 22%",
+         "alt": "The Back Room"},
+        {"slot": "t-roofs", "href": u("/guides/nyc-rooftop-bars.html"), "chip": "Rooftop",
+         "title": "NYC rooftop bars", "hook": "Hours and dress we have checked", "cta": "Read →",
+         "photo": "230-fifth-rooftop", "line": signal_line("rooftop"), "pos": "50% 40%",
+         "alt": "230 Fifth Rooftop"},
+        {"slot": "t-cruise", "href": u("/plans/nyc-dinner-cruises.html"), "chip": "Harbor",
+         "title": "Dinner and sunset cruises", "hook": "Piers and timing we could verify", "cta": "Read →",
+         "photo": "pier-16-seaport", "line": signal_line("cruise"), "pos": "50% 45%",
+         "alt": "Pier 16 at the South Street Seaport."},
+        {"slot": "t-holiday", "href": u("/guides/nyc-holiday-nights.html"), "chip": "December",
+         "title": "Holiday nights 2026", "hook": "Winter villages, bars after dark", "cta": "Read →",
+         "photo": "rockefeller-tree", "line": signal_line("festival"), "pos": "50% 30%",
+         "alt": "The Rockefeller Center Christmas tree at night on December 2, 2023. Not the observation deck."},
+        {"slot": "t-nye", "href": u("/guides/nyc-new-years-eve.html"), "chip": "Dec 31",
+         "title": "New Year's Eve 2026", "hook": "Only what the official pages say", "cta": "Read →",
+         "photo": "saks-light-show", "line": signal_line("music"), "pos": "50% 40%",
+         "alt": "Saks Fifth Avenue holiday light show. The photo is the 2020 show, not this year's."},
+        {"slot": "t-weekend", "href": u("/this-weekend/"), "chip": "Fri–Sun",
+         "title": "This weekend", "hook": "Friday through Sunday, same feeds", "cta": "See the weekend →",
+         "photo": "public-records", "line": signal_line("music"), "pos": "50% 42%",
+         "alt": "The Westerlies at Public Records, June 2025"},
+        {"slot": "t-dress", "href": u("/guides/nyc-dress-codes.html"), "chip": "Door",
+         "title": "Dress codes", "hook": f"What {venues_n} venues say, or nothing", "cta": "Read →",
+         "photo": "death-and-co", "line": signal_line("bar"), "pos": "50% 55%",
+         "alt": "Death & Co"},
+        {"slot": "t-close", "href": u("/guides/nyc-bar-closing-time.html"), "chip": "4am",
+         "title": "The 4am rule", "hook": "When service stops, who lists later", "cta": "Read →",
+         "photo": "employees-only", "line": signal_line("nightlife"), "pos": "50% 40%",
+         "alt": "Employees Only"},
+    ]
+    lede = ("The front door for a New York night that is not a bar: comedy, live music, cruises, "
+            "December lights, and the door facts. Each page only states what we could verify.")
+    return (
+        '<section class="signal-posters">'
+        '<p class="eyebrow"><span class="line-mark" aria-hidden="true">B</span>Not a bar</p>'
+        '<h2>Beyond the bar</h2>'
+        f'<p class="lede">{e(lede)}</p>'
+        f'{signal_rail(tiles, "beyond")}'
+        '</section>'
+    )
+
+
+def signal_section_group(u):
+    """Homepage 'Group nights'. Hub plus the birthday, bachelorette, bachelor, and boat pages."""
+    tiles = [
+        {"lead": True, "slot": "t-hub", "href": u("/plans/"), "chip": "Plans",
+         "title": "Group nights", "hook": "Birthday, bachelorette, and cruises", "cta": "Open →",
+         "photo": "house-of-yes", "line": signal_line("nightlife"), "pos": "50% 40%",
+         "alt": "A performance at House of Yes in Bushwick"},
+        {"slot": "t-birthday", "href": u("/plans/birthday-night.html"), "chip": "Birthday",
+         "title": "Birthday night", "hook": "Dinner, comedy, speakeasy, or rooftop", "cta": "See ideas →",
+         "photo": "magic-hour-rooftop", "line": signal_line("theatre"), "pos": "50% 30%",
+         "alt": "The Moxy Times Square, home of Magic Hour"},
+        {"slot": "t-bach", "href": u("/plans/bachelorette-night.html"), "chip": "For 10",
+         "title": "Bachelorette Night for 10", "hook": "Cruise, party bus, or yacht", "cta": "See prices →",
+         "photo": "bachelorette-night", "line": signal_line("cruise"), "pos": "50% 45%",
+         "alt": "Lower Manhattan skyline at sunset from New York Harbor"},
+        {"slot": "t-bachelor", "href": u("/plans/bachelor-party.html"), "chip": "Bachelor",
+         "title": "Bachelor party ideas", "hook": "A boat, comedy, or a checked club", "cta": "See ideas →",
+         "photo": "marquee-new-york", "line": signal_line("bar"), "pos": "50% 42%",
+         "alt": "Marquee nightclub in New York"},
+        {"slot": "t-boat", "href": u("/plans/nyc-boat-party.html"), "chip": "Boat",
+         "title": "NYC boat party", "hook": "DJ cruise, sunset sail, dinner boat", "cta": "Read →",
+         "photo": "circle-line-pier-83", "line": signal_line("music"), "pos": "50% 35%",
+         "alt": "The Circle Line terminal at Pier 83."},
+    ]
+    return (
+        '<section class="signal-posters">'
+        '<p class="eyebrow"><span class="line-mark" aria-hidden="true">G</span>For a group</p>'
+        '<h2>Group nights</h2>'
+        f'{signal_rail(tiles, "group")}'
+        '</section>'
+    )
+
+
 def sponsored_poster(href, title, sub, cta, photo, alt, partner, placement, track):
     """Affiliate poster. The href is an existing offer URL. One card, one CTA."""
     shot = poster_shot(photo, alt)

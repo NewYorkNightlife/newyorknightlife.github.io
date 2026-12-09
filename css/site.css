@@ -2253,3 +2253,244 @@ body.beyond-page .tip { margin-top: 14px; }
   .signal-line::before,
   .signal-clear::before { background: CanvasText; box-shadow: none; }
 }
+
+/* ------------------------------------------------- Homepage signal posters, 2026-12-09
+   Image tiles for Beyond the bar and Group nights. Phone: a snap rail with a
+   peek of the next poster. Desktop: an asymmetric bento. The route line sweeps
+   on hover. No new font, no new script. */
+.signal-posters { margin-top: 36px; }
+.signal-posters .eyebrow { margin: 0; }
+.signal-posters h2 { margin-top: 8px; }
+.signal-posters h2::after {
+  content: "";
+  display: block;
+  width: 72px;
+  height: 2px;
+  margin-top: 10px;
+  background: linear-gradient(90deg, #6EA8FF, #FFB86B);
+  box-shadow: 0 0 10px rgba(110, 168, 255, .45);
+}
+.signal-posters .lede { margin-top: 8px; }
+.signal-rail {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 78%;
+  gap: 12px;
+  margin-top: 14px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 2px;
+  scrollbar-width: none;
+  padding-bottom: 8px;
+}
+.signal-rail::-webkit-scrollbar { display: none; }
+.sig-tile {
+  position: relative;
+  display: block;
+  height: 360px;
+  min-width: 0;
+  scroll-snap-align: start;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  isolation: isolate;
+  text-decoration: none;
+  color: var(--cream);
+  background: #07090f;
+  border: 1px solid rgba(255, 255, 255, .16);
+  box-shadow: inset 3px 0 0 var(--line, #6EA8FF);
+}
+.sig-tile:focus-visible {
+  outline: 2px solid var(--line, #6EA8FF);
+  outline-offset: -4px;
+}
+.sig-shot { position: absolute; inset: 0; }
+.sig-shot img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--pos, 50% 38%);
+  filter: contrast(1.04) saturate(1.08);
+}
+.sig-shot::before,
+.sig-shot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.sig-shot::before {
+  z-index: 1;
+  background: linear-gradient(165deg, color-mix(in srgb, var(--line, #6EA8FF) 70%, transparent), transparent 46%);
+  mix-blend-mode: soft-light;
+  opacity: .85;
+}
+.sig-shot::after {
+  z-index: 2;
+  background:
+    linear-gradient(to top, rgba(5, 7, 12, .94) 0%, rgba(5, 7, 12, .72) 24%, rgba(5, 7, 12, .18) 48%, transparent 64%),
+    linear-gradient(to bottom, rgba(5, 7, 12, .45), transparent 28%);
+}
+.sig-chip, .sig-idx, .sig-copy, .route-sweep { position: absolute; z-index: 4; }
+.sig-chip {
+  top: 12px;
+  left: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: calc(100% - 58px);
+  padding: 4px 8px 4px 6px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--line, #6EA8FF) 70%, transparent);
+  background: rgba(5, 7, 12, .62);
+  color: var(--cream);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+.sig-chip::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--line, #6EA8FF);
+  box-shadow: 0 0 8px var(--line, #6EA8FF);
+}
+.sig-idx {
+  top: 14px;
+  right: 12px;
+  color: rgba(242, 245, 250, .82);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .16em;
+}
+.sig-copy {
+  left: 14px;
+  right: 14px;
+  bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.sig-t {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 26px;
+  line-height: 1.02;
+  letter-spacing: -.02em;
+  color: var(--cream);
+  text-wrap: balance;
+}
+.sig-hook {
+  color: var(--cream-2);
+  font-size: 13px;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sig-go {
+  margin-top: 5px;
+  color: var(--warm);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.route-sweep {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--line, #6EA8FF) 45%, transparent);
+  pointer-events: none;
+}
+.route-sweep i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 38%;
+  background: linear-gradient(90deg, transparent, #fff, var(--line, #6EA8FF));
+  transform: translateX(-130%);
+}
+@media (min-width: 900px) {
+  .signal-rail {
+    grid-auto-flow: row;
+    grid-auto-columns: auto;
+    overflow: visible;
+    scroll-snap-type: none;
+    padding-bottom: 0;
+  }
+  .sig-tile { height: auto; scroll-snap-align: none; }
+  .signal-rail.is-beyond {
+    grid-template-columns: 1.45fr 1fr 1fr;
+    grid-template-rows: 268px 236px 210px 196px;
+    grid-template-areas:
+      "hub comedy speak"
+      "hub roofs cruise"
+      "holiday holiday nye"
+      "weekend dress close";
+  }
+  .signal-rail.is-group {
+    grid-template-columns: 1.35fr 1fr 1fr;
+    grid-template-rows: 268px 236px;
+    grid-template-areas:
+      "hub birthday bach"
+      "hub bachelor boat";
+  }
+  .is-beyond .t-hub { grid-area: hub; }
+  .is-beyond .t-comedy { grid-area: comedy; }
+  .is-beyond .t-speak { grid-area: speak; }
+  .is-beyond .t-roofs { grid-area: roofs; }
+  .is-beyond .t-cruise { grid-area: cruise; }
+  .is-beyond .t-holiday { grid-area: holiday; }
+  .is-beyond .t-nye { grid-area: nye; }
+  .is-beyond .t-weekend { grid-area: weekend; }
+  .is-beyond .t-dress { grid-area: dress; }
+  .is-beyond .t-close { grid-area: close; }
+  .is-group .t-hub { grid-area: hub; }
+  .is-group .t-birthday { grid-area: birthday; }
+  .is-group .t-bach { grid-area: bach; }
+  .is-group .t-bachelor { grid-area: bachelor; }
+  .is-group .t-boat { grid-area: boat; }
+  .sig-tile:not(.is-lead) .sig-t { font-size: 23px; }
+  .sig-tile.is-lead .sig-t { font-size: clamp(36px, 3vw, 52px); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sig-shot img { transition: transform .45s var(--ease); }
+  .sig-tile:hover .sig-shot img,
+  .sig-tile:focus-visible .sig-shot img { transform: scale(1.05); }
+  .sig-tile:hover .route-sweep i,
+  .sig-tile:focus-visible .route-sweep i { animation: route-sweep .9s var(--ease); }
+}
+@keyframes route-sweep {
+  from { transform: translateX(-130%); }
+  to { transform: translateX(280%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sig-shot img { transition: none; transform: none; }
+  .signal-posters h2::after,
+  .sig-chip::before { box-shadow: none; }
+  .sig-tile:hover .route-sweep i,
+  .sig-tile:focus-visible .route-sweep i {
+    animation: none;
+    transform: none;
+    width: 100%;
+  }
+}
+@media (forced-colors: active) {
+  .sig-shot::before,
+  .sig-shot::after,
+  .route-sweep,
+  .signal-posters h2::after { display: none; }
+  .sig-shot img { filter: none; }
+  .sig-tile { border: 1px solid CanvasText; background: Canvas; }
+  .sig-copy { background: Canvas; }
+  .sig-t, .sig-hook, .sig-go, .sig-chip, .sig-idx { color: CanvasText; }
+}
