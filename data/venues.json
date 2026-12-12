@@ -1,6 +1,6 @@
 {
  "schema": 3,
- "generated": "2026-12-08T12:54:13-05:00",
+ "generated": "2026-12-12T12:45:39-05:00",
  "feed_fetched_at": "2026-11-10T21:40:29-05:00",
  "venues": [
   {
@@ -1353,6 +1353,17 @@
   }
  ],
  "guides": [
+  {
+   "slug": "free-things-to-do-nyc-at-night",
+   "title": "Free things to do in NYC at night",
+   "url": "guides/free-things-to-do-nyc-at-night.html",
+   "blurb": "Free NYC nights we could verify: the Staten Island Ferry runs all night, Dyker Heights is a free walk, and Bryant Park lists free skate admission.",
+   "aliases": [
+    "free things to do",
+    "free nightlife",
+    "free at night"
+   ]
+  },
   {
    "slug": "nyc-bar-closing-time",
    "title": "NYC bar closing time: the 4am rule",

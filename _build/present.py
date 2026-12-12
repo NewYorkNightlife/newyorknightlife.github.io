@@ -1103,6 +1103,7 @@ def signal_section_beyond(u, venues_n):
         '<h2>Beyond the bar</h2>'
         f'<p class="lede">{e(lede)}</p>'
         f'{signal_rail(tiles, "beyond")}'
+        f'<p class="small">Free after dark: <a href="{u("/guides/free-things-to-do-nyc-at-night.html")}">free things to do in NYC at night</a>.</p>'
         '</section>'
     )
 
