@@ -17,6 +17,7 @@
 - [Comedy clubs](https://nynightlife.com/guides/nyc-comedy-clubs.html): rooms the clubs publish, plus comedy in the feed
 - [New Year's Eve 2026](https://nynightlife.com/guides/nyc-new-years-eve.html): Times Square ball drop and NYE cruises from official pages, no invented prices
 - [Holiday nights 2026](https://nynightlife.com/guides/nyc-holiday-nights.html): Dyker Heights lights, the Rockefeller tree, winter villages, and festive bars, only what a 2026 source said
+- [Free at night](https://nynightlife.com/guides/free-things-to-do-nyc-at-night.html): the Staten Island Ferry, Dyker Heights, Bryant Park skate admission, and free evening events from the feed. No invented museum hours
 - [Bachelorette night](https://nynightlife.com/plans/bachelorette-night.html): NYC bachelorette party ideas for 10. Cruise, party bus, or yacht, priced per person from listings checked October 18, 2026. The route links venue pages
 - [NYC dinner and sunset cruises](https://nynightlife.com/plans/nyc-dinner-cruises.html): piers and timing we could verify. No dinner-cruise price
 - [NYC boat party](https://nynightlife.com/plans/nyc-boat-party.html): the 18+ DJ cruise and the dinner boat

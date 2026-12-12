@@ -150,6 +150,7 @@ def main():
         "this-weekend/index.html": affiliates.KLOOK_AHEAD,
         "plans/index.html": affiliates.KLOOK_AHEAD,
         "guides/nyc-holiday-nights.html": affiliates.KLOOK_AHEAD,
+        "guides/free-things-to-do-nyc-at-night.html": ("top-of-the-rock", "harbor-lights"),
         "guides/nyc-new-years-eve.html": affiliates.KLOOK_AHEAD,
         "plans/nyc-dinner-cruises.html": affiliates.KLOOK_HARBOR,
         "plans/nyc-boat-party.html": affiliates.KLOOK_HARBOR,

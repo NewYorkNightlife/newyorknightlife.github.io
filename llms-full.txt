@@ -16,6 +16,7 @@ Each venue page repeats only the facts checked for that place. Guides and plans 
 - [Comedy clubs](https://nynightlife.com/guides/nyc-comedy-clubs.html)
 - [New Year's Eve 2026](https://nynightlife.com/guides/nyc-new-years-eve.html)
 - [Holiday nights 2026](https://nynightlife.com/guides/nyc-holiday-nights.html)
+- [Free at night](https://nynightlife.com/guides/free-things-to-do-nyc-at-night.html)
 - [Bachelorette night](https://nynightlife.com/plans/bachelorette-night.html)
 - [NYC dinner and sunset cruises](https://nynightlife.com/plans/nyc-dinner-cruises.html)
 - [NYC boat party](https://nynightlife.com/plans/nyc-boat-party.html)
