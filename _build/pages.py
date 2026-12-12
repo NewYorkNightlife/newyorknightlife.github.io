@@ -402,6 +402,7 @@ def trust_pages(page, write, u):
 <a href="{u('/guides/nyc-rooftop-bars.html')}">Rooftop bars</a>
 <a href="{u('/guides/nyc-new-years-eve.html')}">New Year's Eve</a>
 <a href="{u('/guides/nyc-holiday-nights.html')}">Holiday nights</a>
+<a href="{u('/guides/free-things-to-do-nyc-at-night.html')}">Free at night</a>
 <a href="{u('/guides/nyc-dress-codes.html')}">Dress codes</a>
 </nav>"""
     write("/404.html", page("Page not found | NY Nightlife", "This page doesn't exist.", "/404.html",
@@ -1454,6 +1455,7 @@ def holiday_nights(page, write, u, actions, H, vs):
 <p>The Black Friday weekend is Friday, November 27 through Sunday, November 29. Bryant Park's midnight hours cover those nights. Columbus Circle's market does not open until December 1. Time Out says Dyker Heights is fullest from mid-December, so the weekend after Thanksgiving can be early for every house. Union Square's Friday hours are the ordinary Friday hours above. Made in NYC says the market is closed on Thanksgiving itself, November 26.</p>
 <h2 id="nye">New Year's Eve</h2>
 <p>December 31, 2026 is its own page. The ball drop, the two Circle Line sailings, and the 4am rule are on <a href="{u('/guides/nyc-new-years-eve.html')}">New Year's Eve 2026</a>. This guide does not repeat them. The Dead Rabbit's holiday block also lists New Year's Eve as 11am–2am. That line is the venue's, and it is not a Times Square plan.</p>
+<p>The ferry, the free walk, and the free skate admission are on <a href="{u('/guides/free-things-to-do-nyc-at-night.html')}">free things to do in NYC at night</a>.</p>
 {book}
 {present.faq_html(faqs)}
 <h2 id="sources">Sources</h2>
@@ -1499,6 +1501,311 @@ def holiday_nights(page, write, u, actions, H, vs):
         schema, "tall-bar", image="/img/og/nyc-holiday-nights.jpg",
         img_alt="NYC holiday nights 2026"))
     return path, HOLIDAY_CHECKED
+
+
+# Staten Island Ferry, read 2026-12-12:
+# https://www.nyc.gov/html/dot/html/ferrybus/siferryschedule.shtml
+#   "It is free to ride the ferry." Service every day, year-round. About 25 minutes.
+# https://www.nyc.gov/html/dot/html/ferrybus/ferry-facts.shtml
+#   "The Ferry runs 24 hours a day, 365 days a year."
+# https://www.nyc.gov/html/dot/html/ferrybus/sif-traveler-info.shtml
+#   Whitehall Terminal, 4 South Street; St. George Terminal, 1 Bay Street.
+#   Waiting rooms may close 1am–4:30am for a security sweep. The boats still run.
+# Bryant Park skate admission and midnight hours: the rink page already cited
+# on the holiday guide (opened 2026-11-25).
+# https://bryantpark.org/activities/bank-of-america-winter-village-at-bryant-park/ice-skating
+# Dyker Heights free walk: Time Out, dated November 20, 2026, already cited there.
+# https://www.timeout.com/newyork/things-to-do/dyker-heights-christmas-lights
+# Rockefeller tree through mid-January 2027, and no public ticket for the
+# December 2 ceremony: the tree and ceremony pages already cited on that guide.
+# Museum late hours are not on this page. No museum's official hours were opened for it.
+FREE_CHECKED = "2026-12-12"
+FERRY_SCHEDULE = "https://www.nyc.gov/html/dot/html/ferrybus/siferryschedule.shtml"
+FERRY_FACTS = "https://www.nyc.gov/html/dot/html/ferrybus/ferry-facts.shtml"
+FERRY_RIDER = "https://www.nyc.gov/html/dot/html/ferrybus/sif-traveler-info.shtml"
+FREE_LIMIT = 12
+_BOROUGH_RINGS = None
+
+
+def _borough_rings():
+    """Borough outlines already stored for the night map. Loaded once."""
+    global _BOROUGH_RINGS
+    if _BOROUGH_RINGS is None:
+        data = json.loads((ROOT / "data" / "boroughs.geojson").read_text(encoding="utf-8"))
+        rings = []
+        for feature in data.get("features") or []:
+            name = ((feature.get("properties") or {}).get("name") or "").strip()
+            geom = feature.get("geometry") or {}
+            if not name or geom.get("type") != "Polygon":
+                continue
+            for ring in geom.get("coordinates") or []:
+                if len(ring) >= 3:
+                    rings.append((name, ring))
+        _BOROUGH_RINGS = rings
+    return _BOROUGH_RINGS
+
+
+def _ring_contains(ring, lng, lat):
+    """Ray cast. A horizontal edge does not cross, so the division stays safe."""
+    inside = False
+    j = len(ring) - 1
+    for i, point in enumerate(ring):
+        xi, yi = point[0], point[1]
+        xj, yj = ring[j][0], ring[j][1]
+        if (yi > lat) != (yj > lat):
+            cross = (xj - xi) * (lat - yi) / (yj - yi) + xi
+            if lng < cross:
+                inside = not inside
+        j = i
+    return inside
+
+
+def borough_at(lat, lng):
+    """Borough name when a point sits inside an outline. Empty when it does not.
+
+    A point on a shared edge can hit two rings. The tighter ring wins, so a
+    small island is not swallowed by the mainland ring next to it.
+    """
+    try:
+        lat_f, lng_f = float(lat), float(lng)
+    except (TypeError, ValueError):
+        return ""
+    best, best_box = "", None
+    for name, ring in _borough_rings():
+        if not _ring_contains(ring, lng_f, lat_f):
+            continue
+        xs = [p[0] for p in ring]
+        ys = [p[1] for p in ring]
+        box = (max(xs) - min(xs)) * (max(ys) - min(ys))
+        if best_box is None or box < best_box:
+            best, best_box = name, box
+    return best
+
+
+def _with_borough(ev):
+    """Copy a row so a filled-in borough does not change the public feed object."""
+    if (ev.get("borough") or "").strip():
+        return ev
+    name = borough_at(ev.get("lat"), ev.get("lng"))
+    if not name:
+        return ev
+    out = dict(ev)
+    out["borough"] = name
+    return out
+
+
+def free_night_events(rows, now):
+    """Free listings that start at 5pm or later, New York time, across 7 days.
+
+    Parks programs and permitted street events with no price count as free,
+    and so does a price of zero. A positive price stays out. Viator products
+    stay out. Rows that have already ended stay out. `now` is timezone-aware
+    and must be the same clock that wrote the public feed. The caller passes
+    that feed's rows, so this does not read the snapshot a second time.
+    """
+    import events
+    import present
+    if now is None:
+        return []
+    now_ny = now.astimezone(events.NY)
+    horizon = now_ny + dt.timedelta(days=7)
+    earliest = now_ny - dt.timedelta(days=7)
+    kept = []
+    for ev in rows or []:
+        if ev.get("listing") or ev.get("source") == "viator" or not ev.get("start"):
+            continue
+        if not present.is_free_event(ev):
+            continue
+        start = events.parse_when(ev.get("start"))
+        if not start or events.has_ended(ev, now_ny, start):
+            continue
+        start = start.astimezone(events.NY)
+        # 5:00pm or later on the New York clock. A 1am start is a different night
+        # window; Tonight keeps those. This list does not.
+        if start.hour < 17:
+            continue
+        if start < earliest or start >= horizon:
+            continue
+        kept.append(ev)
+    kept.sort(key=lambda r: (r.get("start") or "", str(r.get("id") or "")))
+    return kept
+
+
+def _free_feed_html(rows, note, u, total):
+    import present
+    heading = "Free tonight & this week"
+    links = (f'<p>The rest of the feed is on <a href="{u("/tonight/")}">tonight</a> '
+             f'and <a href="{u("/this-weekend/")}">this weekend</a>.</p>')
+    if not rows:
+        empty = ("No free listing in the latest feed starts at 5pm or later, New York time, "
+                 "in the next 7 days, and is still ahead.")
+        return (f'<section class="whats-on" id="live"><h2>{heading}</h2>'
+                f"<p>{empty}</p><p class=\"small\">{e(note)}</p>{links}</section>")
+    block = present.events_html(rows, heading, note, "")
+    block = block.replace('class="whats-on"', 'class="whats-on" id="live"', 1)
+    extra = ""
+    if total > len(rows):
+        extra = f"<p class=\"small\">Showing the next {len(rows)} of {total}.</p>"
+    return block.replace("</section>", extra + links + "</section>", 1)
+
+
+def free_at_night(page, write, u, actions, H, rows, now, fetched):
+    """Evergreen free nights, plus the free evening slice of the events feed.
+
+    `rows` and `now` are the public feed and the clock that wrote it. Do not
+    call local_now() here. A second clock can drop a row that ends while the
+    sitemap is still being walked.
+    """
+    import present
+    path = "/guides/free-things-to-do-nyc-at-night.html"
+    matched = free_night_events(rows, now)
+    shown = [_with_borough(ev) for ev in matched[:FREE_LIMIT]]
+    places = json.loads((ROOT / "data" / "place_photos.json").read_text(encoding="utf-8"))["places"]
+    rink = places["bryant-winter-village"]
+    credit = f'<a href="{e(rink["page"])}" rel="noopener">{e(rink["credit"])}</a> · {e(rink["license"])}'
+    note = (
+        "Free here means a NYC Parks program or a permitted street event with no price on the row, "
+        "or any listing whose price is zero. A Ticketmaster row with a price stays off this list. "
+        "Each card is a start at 5pm or later, New York time, inside the next 7 days, that has not ended. "
+        "The borough is the one on the row, or the borough outline the coordinates fall inside. "
+        f"Feed checked {fetched}."
+    )
+    live = _free_feed_html(shown, note, u, len(matched))
+    viator_photos = {
+        "night-tours": ("home", "An East Village sidewalk at night"),
+        "sunset-cruise": ("circle-line-pier-83", PIER83_ALT),
+    }
+    klook_photos = {
+        "top-of-the-rock": ("rockefeller-tree",
+                            "The Rockefeller Center Christmas tree at night on December 2, 2023. Not the observation deck."),
+        "harbor-lights": ("circle-line-pier-83", PIER83_ALT),
+    }
+    pay = present.poster_row(
+        _offer_posters(("night-tours", "sunset-cruise"),
+                       "nynightlife-free-at-night", "free-at-night", viator_photos)
+        + _offer_posters(("top-of-the-rock", "harbor-lights"),
+                         "nynightlife-free-at-night", "klook:free-at-night", klook_photos, partner="klook"),
+        "Worth paying for",
+        "Viator searches for a night tour and a sunset cruise, and Klook listings for Top of the Rock and Harbor Lights. "
+        "Separate from the free stops above. This strip does not copy a price. "
+        "The sidewalk photo is not a tour. The pier photo is Pier 83, not the Staten Island Ferry and not the observation deck. "
+        "The tree photo is the 2023 Rockefeller Center Christmas tree, not Top of the Rock. " + affiliates.NOTE,
+        u("/affiliate-disclosure.html"), "pay")
+    faqs = [
+        ("What is free to do in NYC at night?",
+         "The Staten Island Ferry is free and runs 24 hours a day between Whitehall Terminal and St. George Terminal. In December, Time Out's November 20, 2026 guide says the Dyker Heights lights are a free walk, best from dusk to 9pm, and Bryant Park's rink page lists skate admission as free with the rink open until midnight from November 19 through January 3. The list on this page adds free events from the city feed that start at 5pm or later. This page does not rank them."),
+        ("Is the Staten Island Ferry free at night?",
+         "Yes. NYC DOT's ferry facts page says the Staten Island Ferry runs 24 hours a day, 365 days a year, between St. George Terminal and Whitehall Terminal. The schedule page says it is free to ride, it runs every day year-round, and the crossing takes about 25 minutes. The traveler page puts Whitehall Terminal at 4 South Street in Manhattan and St. George Terminal at 1 Bay Street on Staten Island. That page also says waiting rooms may close between 1am and 4:30am for a security sweep. The schedule page says times can change."),
+        ("Is ice skating at Bryant Park free?",
+         "Bryant Park's rink page lists skate admission as free. The rink and The Lodge run from October 28, 2026 through February 28, 2027. From November 19 through January 3 the rink is open 8am to midnight, and on January 31 it closes at 8pm. This page does not copy skate-rental prices. The same rink page still points those tickets at the 2025-2026 season."),
+        ("Where can you see Christmas lights for free at night in NYC?",
+         "Time Out's Dyker Heights guide, dated November 20, 2026, says walking the lights is free. The best time it names is mid-December through New Year's Eve, between dusk and 9pm, on 11th to 13th Avenues from 83rd to 86th Street in Brooklyn. Rockefeller Center's tree page says the tree stays up through mid-January 2027. The ceremony page said the December 2 lighting had no public ticket and that spectators watched from the surrounding streets. That tree page lists a paid Top of the Rock ticket. This guide does not state plaza hours after the ceremony."),
+        ("Where are tonight's free events?",
+         "The list on this page is the latest events feed, kept to rows that are free, start at 5pm or later in New York, fall in the next 7 days, and have not ended. NYC Parks programs and permitted street events with no price count as free. A Ticketmaster row with a price does not. If the list is empty, the feed did not include one. Tonight and this weekend show the rest of the feed, including paid listings."),
+    ]
+    ferry = present.static_poster(
+        "Staten Island Ferry", FERRY_SCHEDULE,
+        [("Place", "Whitehall and St. George"), ("Hours", "24 hours, every day"), ("Vibe", "Free")],
+        "NYC DOT: free, 24 hours a day, 365 days a year, about 25 minutes. Waiting rooms may close 1am to 4:30am for a security sweep. The photo is the harbor skyline, not the ferry.",
+        "F", external=True, photo="bachelorette-night")
+    dyker = present.static_poster(
+        "Dyker Heights lights", DYKER_TO,
+        [("Place", "83rd–86th St, 11th–13th Ave"), ("Hours", "Dusk to 9pm"), ("Vibe", "Free walk")],
+        "Time Out, dated November 20, 2026: a free walk, best from mid-December through New Year's Eve. Most houses turn the displays off after 9pm.",
+        "D", external=True, photo="dyker-heights")
+    bryant = present.static_poster(
+        "Bryant Park skating", BRYANT_RINK,
+        [("Place", "Bryant Park"), ("Hours", "To midnight through Jan 3"), ("Vibe", "Admission free")],
+        "The rink page lists skate admission as free. From November 19 through January 3 the rink is open until midnight. This card does not copy a rental price.",
+        "B", external=True, photo="bryant-winter-village")
+    tree = present.static_poster(
+        "Rockefeller tree", ROCK_TREE,
+        [("Place", "Rockefeller Center"), ("Hours", "Up through mid-January"), ("Vibe", "Street, not the deck")],
+        "The tree page says it stays up through mid-January 2027. The ceremony had no public ticket. The photo is the tree on December 2, 2023, not the observation deck.",
+        "R", external=True, photo="rockefeller-tree")
+    stops = (
+        ("1", "Ferry", "24 hours", "#ferry"),
+        ("2", "Lights", "Dusk", "#dyker"),
+        ("3", "Skate", "Midnight", "#bryant"),
+        ("4", "Tree", "Street", "#tree"),
+        ("5", "Feed", "5pm", "#live"),
+    )
+    route = "".join(
+        f'<li><a href="{href}"><b>{n}</b><span>{e(label)}</span><time>{e(when)}</time></a></li>'
+        for n, label, when, href in stops)
+    short = (
+        "The Staten Island Ferry is free and runs 24 hours a day between Whitehall and St. George. "
+        "In December, the Dyker Heights lights are a free walk and Bryant Park lists skate admission as free, with the rink open until midnight through January 3. "
+        "The list below is free events in the city feed that start at 5pm or later and have not ended."
+    )
+    media = H["picture"](
+        "bryant-winter-village",
+        "The rink at Bank of America Winter Village in Bryant Park, with the New York Public Library behind it.",
+        "(min-width: 1040px) 1016px, calc(100vw - 36px)", eager=True)
+    body = present.guide_hero(
+        "Free things to do in NYC at night", "Guide · free after 5pm", FREE_CHECKED,
+        ["Staten Island", "Dyker Heights", "Bryant Park", "The feed"], media) + f"""
+<p class="credit">Photo: {credit}. The rink at Bank of America Winter Village. Skate admission is the free part. The photo is not a clock.</p>
+{present.answer_box(short)}
+{present.jump_nav([("line", "The route"), ("ferry", "Ferry"), ("dyker", "Dyker Heights"), ("bryant", "Bryant Park"), ("tree", "The tree"), ("live", "Free tonight"), ("pay", "Worth paying for"), ("questions", "Questions"), ("sources", "Sources")])}
+<section class="route-block" id="line"><h2>Five free stops after dark</h2>
+<p class="small">A route, not a timetable. The ferry runs all night. The lights and the rink are December. The feed is whatever is still ahead.</p>
+<ol class="route" aria-label="Free things to do in NYC at night">{route}</ol></section>
+<h2 id="ferry">Staten Island Ferry</h2>
+<p><a href="{FERRY_FACTS}" rel="nofollow noopener">NYC DOT's facts page</a> says the ferry runs 24 hours a day, 365 days a year, between St. George and Whitehall. <a href="{FERRY_SCHEDULE}" rel="nofollow noopener">The schedule page</a> says the ride is free, service is every day year-round, and the crossing takes about 25 minutes. <a href="{FERRY_RIDER}" rel="nofollow noopener">The traveler page</a> puts Whitehall Terminal at 4 South Street and St. George Terminal at 1 Bay Street, and says waiting rooms may close between 1am and 4:30am for a security sweep. The schedule page says times can change. This guide does not copy the grid.</p>
+<div class="vlist two posters">{ferry}</div>
+<h2 id="dyker">Dyker Heights</h2>
+<p><a href="{DYKER_TO}" rel="nofollow noopener">Time Out's 2026 guide</a>, dated November 20, 2026, says the walk is free. The blocks it names are 11th to 13th Avenues, from 83rd to 86th Street. Most displays go off after 9pm. There is no official switch-on.</p>
+<div class="vlist two posters">{dyker}</div>
+<h2 id="bryant">Bryant Park</h2>
+<p><a href="{BRYANT_RINK}" rel="nofollow noopener">The rink page</a> lists skate admission as free. From November 19 through January 3 the rink is open until midnight. <a href="{BRYANT_LODGE}" rel="nofollow noopener">The Lodge</a> has last call at 11pm in that stretch. Rental prices are not copied here. The holiday guide has the shops and the other markets, which are not this list.</p>
+<div class="vlist two posters">{bryant}</div>
+<h2 id="tree">The tree, from the street</h2>
+<p>The <a href="{ROCK_TREE}" rel="nofollow noopener">tree page</a> says the tree stays up through mid-January 2027. The <a href="{ROCK_LIGHTING}" rel="nofollow noopener">ceremony page</a> said December 2 had no public ticket. This guide does not add plaza hours after that night. A paid observation-deck ticket is the Klook card below, not a free stop. December hours we could verify for bars are on <a href="{u('/guides/nyc-holiday-nights.html')}">holiday nights 2026</a>.</p>
+<div class="vlist two posters">{tree}</div>
+{live}
+{pay}
+{present.faq_html(faqs)}
+<h2 id="sources">Sources</h2>
+<p class="small">Ferry pages read {FREE_CHECKED}. Dyker Heights is Time Out's own date, November 20, 2026. Bryant Park, the tree, and the ceremony are the pages the holiday guide opened on 2026-11-25. The feed date is the line on the live list, not this date.</p>
+<ol class="sources">
+<li>NYC DOT, Staten Island Ferry schedule: <a href="{FERRY_SCHEDULE}" rel="nofollow noopener">siferryschedule.shtml</a></li>
+<li>NYC DOT, Staten Island Ferry facts: <a href="{FERRY_FACTS}" rel="nofollow noopener">ferry-facts.shtml</a></li>
+<li>NYC DOT, Staten Island Ferry traveler information: <a href="{FERRY_RIDER}" rel="nofollow noopener">sif-traveler-info.shtml</a></li>
+<li>Time Out, Dyker Heights Christmas Lights 2026: <a href="{DYKER_TO}" rel="nofollow noopener">timeout.com, dated November 20, 2026</a></li>
+<li>Bryant Park, Winter Village rink: <a href="{BRYANT_RINK}" rel="nofollow noopener">bryantpark.org ice skating</a></li>
+<li>Bryant Park, The Lodge: <a href="{BRYANT_LODGE}" rel="nofollow noopener">bryantpark.org/the-lodge</a></li>
+<li>Rockefeller Center, the tree: <a href="{ROCK_TREE}" rel="nofollow noopener">rockefellercenter.com/christmas-tree</a></li>
+<li>Rockefeller Center, 2026 tree lighting: <a href="{ROCK_LIGHTING}" rel="nofollow noopener">ceremony page</a></li>
+<li>Events feed: <a href="{u('/tonight/')}">tonight</a> and <a href="https://data.cityofnewyork.us/Recreation/NYC-Parks-Public-Events-Upcoming-14-Days/w3wp-dpdi" rel="nofollow noopener">NYC Parks public events</a></li>
+</ol>"""
+    btns = (f'<a class="btn primary" href="#pay">Worth paying for</a>'
+            f'<a class="btn quiet" href="{u("/tonight/")}">Tonight</a>')
+    schema = [
+        {"@context": "https://schema.org", "@type": "Article",
+         "headline": "Free things to do in NYC at night", "dateModified": FREE_CHECKED,
+         "author": {"@type": "Person", "name": "Dan Herlehy"}},
+        present.faq_schema(faqs),
+        present.item_list("Free things to do in NYC at night", [
+            ("Staten Island Ferry", path + "#ferry"),
+            ("Dyker Heights Christmas lights", path + "#dyker"),
+            ("Bryant Park skating", path + "#bryant"),
+            ("Rockefeller Center tree", path + "#tree"),
+            ("Free tonight and this week", path + "#live"),
+        ]),
+    ]
+    title = "Free things to do in NYC at night | NY Nightlife"
+    if len(title) > 60:
+        raise SystemExit(f"title over 60 characters ({len(title)}): {title}")
+    desc = ("Free NYC nights we could verify: the Staten Island Ferry runs all night, "
+            "Dyker Heights is a free walk, and Bryant Park lists free skate admission.")
+    write(path, page(
+        title, desc, path, body + actions(
+            btns, f"Affiliate links are labeled. Ferry pages read {FREE_CHECKED}. No guessed museum hours."),
+        schema, "tall-bar", image="/img/og/free-at-night.jpg",
+        img_alt="Free things to do in NYC at night"))
+    print(f"free at night: {len(matched)} events in the next 7 days")
+    return path, FREE_CHECKED
 
 
 def beyond_events(rows, now):
@@ -1670,7 +1977,7 @@ def beyond_the_bar(page, write, u, actions, H):
 <ol class="route" aria-label="Nights that are not a bar">{route}</ol>
 <div class="aff-row">{board}</div>
 <article class="tip" id="games"><span class="chip">Karaoke, arcades, bowling</span><p>This site has not checked a karaoke room, an arcade, or a bowling alley, so none is recommended here. If the events feed lists one that has not ended, it shows in the picks below.</p></article>
-<p class="small">Same doors: <a href="{u('/plans/nyc-boat-party.html')}">boat party</a>, <a href="{u('/guides/under-21-nyc-bars-clubs.html')}">under 21</a>, <a href="{u('/tonight/')}">tonight</a>, and <a href="{u('/this-weekend/')}">this weekend</a>.</p>
+<p class="small">Same doors: <a href="{u('/plans/nyc-boat-party.html')}">boat party</a>, <a href="{u('/guides/under-21-nyc-bars-clubs.html')}">under 21</a>, <a href="{u('/guides/free-things-to-do-nyc-at-night.html')}">free at night</a>, <a href="{u('/tonight/')}">tonight</a>, and <a href="{u('/this-weekend/')}">this weekend</a>.</p>
 </section>
 {picks}
 {book}
@@ -1681,6 +1988,7 @@ def beyond_the_bar(page, write, u, actions, H):
     ("Dinner cruises", u("/plans/nyc-dinner-cruises.html")),
     ("Boat party", u("/plans/nyc-boat-party.html")),
     ("Holiday nights", u("/guides/nyc-holiday-nights.html")),
+    ("Free at night", u("/guides/free-things-to-do-nyc-at-night.html")),
     ("Under 21", u("/guides/under-21-nyc-bars-clubs.html")),
     ("Tonight", u("/tonight/")),
     ("This weekend", u("/this-weekend/")),
@@ -1700,6 +2008,7 @@ def beyond_the_bar(page, write, u, actions, H):
             ("Harbor and skyline cruises", "/plans/nyc-dinner-cruises.html"),
             ("Boat party", "/plans/nyc-boat-party.html"),
             ("December lights and skating", "/guides/nyc-holiday-nights.html"),
+            ("Free at night", "/guides/free-things-to-do-nyc-at-night.html"),
             ("Under 21", "/guides/under-21-nyc-bars-clubs.html"),
             ("Tonight", "/tonight/"),
             ("This weekend", "/this-weekend/"),

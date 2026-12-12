@@ -112,6 +112,9 @@ def main():
         ("index.html", "/guides/nyc-new-years-eve.html"),
         ("index.html", "/guides/nyc-holiday-nights.html"),
         ("tonight/index.html", "/guides/nyc-holiday-nights.html"),
+        ("tonight/index.html", "/guides/free-things-to-do-nyc-at-night.html"),
+        ("beyond-the-bar/index.html", "/guides/free-things-to-do-nyc-at-night.html"),
+        ("index.html", "/guides/free-things-to-do-nyc-at-night.html"),
         ("this-weekend/index.html", "/guides/nyc-holiday-nights.html"),
         ("tonight/index.html", "/guides/nyc-comedy-clubs.html"),
         ("tonight/index.html", "/this-weekend/"),
@@ -200,6 +203,37 @@ def main():
         fail("holiday guide should have 3 Viator cards")
     if "is-poster" in holiday:
         fail("holiday guide drew a poster")
+    free = (ROOT / "guides" / "free-things-to-do-nyc-at-night.html").read_text(encoding="utf-8")
+    free_title = html.unescape(re.search(r"<title>(.*?)</title>", free).group(1))
+    if free_title != "Free things to do in NYC at night | NY Nightlife" or len(free_title) > 60:
+        fail(f"free guide title {free_title!r} ({len(free_title)})")
+    for needle in (
+        "FAQPage", "BreadcrumbList", "ItemList", "dateModified",
+        "Staten Island Ferry", "siferryschedule.shtml", "ferry-facts.shtml",
+        "24 hours", "Dyker Heights", "mid-December", "Bryant Park",
+        "skate admission", "pid=P00330813", "mcid=42383",
+        "campaign=nynightlife-free-at-night", "aid=145278",
+        'data-partner="viator"', 'data-partner="klook"',
+        'data-placement="free-at-night"', 'data-placement="klook:free-at-night"',
+        'data-track="', 'rel="sponsored nofollow noopener"',
+        "Worth paying for", "Affiliate disclosure.",
+        'id="live"', 'class="route"', 'class="short-answer"',
+        'class="guide-hero', 'loading="lazy"', 'loading="eager"',
+        "/tonight/", "/this-weekend/",
+    ):
+        if needle not in free:
+            fail(f"free guide missing {needle}")
+    live = free.split('id="live"', 1)[1].split("</section>", 1)[0]
+    if "/tonight/" not in live or "/this-weekend/" not in live:
+        fail("free guide live section missing tonight or weekend")
+    if "pcard" not in live and "No free listing" not in live:
+        fail("free guide live section has neither cards nor the empty note")
+    if free.count('data-partner="viator"') != 2 or free.count('data-partner="klook"') != 2:
+        fail("free guide should have 2 Viator and 2 Klook posters")
+    if "is-poster" in free:
+        fail("free guide drew a poster")
+    if re.search(r"MoMA|pay-what-you-wish|free Friday", free):
+        fail("free guide invented a museum hour")
     for slug in ("magic-hour-rooftop", "phd-rooftop-lounge", "employees-only"):
         if f"/venues/{slug}.html" not in nye:
             fail(f"NYE guide missing {slug}")
@@ -234,6 +268,29 @@ def main():
     beyond_titles = [ev["title"] for ev in pages.beyond_events(beyond_sample, beyond_now)]
     if beyond_titles != ["Karaoke in the park", "Jazz quartet", "Late set"]:
         fail(f"beyond feed filter returned {beyond_titles}")
+    # Fixed clock. Do not re-filter the built page with a new local_now(): a row
+    # can end between the build and this test, which is the feed-count miss.
+    free_now = dt.datetime(2026, 12, 12, 18, 0, tzinfo=events.NY)
+    free_sample = [
+        {"source": "nyc_parks", "title": "Evening concert", "start": "2026-12-12T17:00:00-05:00", "borough": "Manhattan"},
+        {"source": "nyc_parks", "title": "Afternoon class", "start": "2026-12-12T16:00:00-05:00"},
+        {"source": "nyc_permits", "title": "Night fair", "start": "2026-12-13T19:30:00-05:00", "borough": "Brooklyn"},
+        {"source": "ticketmaster", "title": "Priced show", "start": "2026-12-12T20:00:00-05:00", "price_min": 35},
+        {"source": "ticketmaster", "title": "Zero cover", "start": "2026-12-12T21:00:00-05:00", "price_min": 0},
+        {"source": "nyc_parks", "title": "After midnight", "start": "2026-12-13T01:00:00-05:00"},
+        {"source": "nyc_parks", "title": "Next week plus", "start": "2026-12-20T18:00:00-05:00"},
+        {"source": "nyc_parks", "title": "Already over", "start": "2026-12-12T17:00:00-05:00", "end": "2026-12-12T17:30:00-05:00"},
+        {"source": "viator", "title": "Viator product", "start": "2026-12-12T19:00:00-05:00"},
+        {"listing": True, "source": "nyc_parks", "title": "Listing", "start": "2026-12-12T19:00:00-05:00"},
+        {"source": "nyc_parks", "title": "Still going", "start": "2026-12-12T17:30:00-05:00", "end": "2026-12-12T20:00:00-05:00"},
+    ]
+    free_titles = [ev["title"] for ev in pages.free_night_events(free_sample, free_now)]
+    if free_titles != ["Evening concert", "Still going", "Zero cover", "Night fair"]:
+        fail(f"free night filter returned {free_titles}")
+    if pages.borough_at(40.7829, -73.9654) != "Manhattan":
+        fail("borough outline missed Central Park")
+    if pages.borough_at(40.6782, -73.9442) != "Brooklyn":
+        fail("borough outline missed central Brooklyn")
     home = (ROOT / "index.html").read_text(encoding="utf-8")
     tonight = (ROOT / "tonight" / "index.html").read_text(encoding="utf-8")
     if "59f0bf98-cda3-4aaf-9bd2-b750205147c8" not in home or "59f0bf98-cda3-4aaf-9bd2-b750205147c8" not in tonight:
@@ -511,6 +568,7 @@ def main():
         "https://nynightlife.com/plans/nyc-dinner-cruises.html",
         "https://nynightlife.com/llms-full.txt",
         "https://nynightlife.com/beyond-the-bar/",
+        "https://nynightlife.com/guides/free-things-to-do-nyc-at-night.html",
     ):
         if url not in llms:
             fail(f"llms.txt missing {url}")

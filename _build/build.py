@@ -138,7 +138,7 @@ def header():
 
 def footer():
     return f"""<footer class="site-foot"><div class="wrap">
-<nav aria-label="Footer"><a href="{u('/this-weekend/')}">This weekend</a><a href="{u('/beyond-the-bar/')}">Beyond the bar</a><a href="{u('/guides/nyc-speakeasies.html')}">Speakeasies</a><a href="{u('/guides/nyc-rooftop-bars.html')}">Rooftop bars</a><a href="{u('/guides/nyc-new-years-eve.html')}">New Year's Eve</a><a href="{u('/plans/nyc-dinner-cruises.html')}">Dinner cruises</a><a href="{u('/plans/nyc-boat-party.html')}">Boat party</a><a href="{u('/plans/bachelor-party.html')}">Bachelor party</a><a href="{u('/plans/birthday-night.html')}">Birthday night</a><a href="{u('/guides/nyc-comedy-clubs.html')}">Comedy clubs</a><a href="{u('/guides/nyc-bar-closing-time.html')}">Closing time</a><a href="{u('/guides/under-21-nyc-bars-clubs.html')}">Under 21</a><a href="{u('/changes/')}">What changed</a><a href="{u('/about.html')}">About</a><a href="{u('/how-we-check.html')}">How we check</a><a href="{u('/affiliate-disclosure.html')}">Affiliate disclosure</a><a href="{u('/privacy.html')}">Privacy</a><a href="{u('/contact.html')}">Contact</a></nav>
+<nav aria-label="Footer"><a href="{u('/this-weekend/')}">This weekend</a><a href="{u('/beyond-the-bar/')}">Beyond the bar</a><a href="{u('/guides/nyc-speakeasies.html')}">Speakeasies</a><a href="{u('/guides/nyc-rooftop-bars.html')}">Rooftop bars</a><a href="{u('/guides/nyc-new-years-eve.html')}">New Year's Eve</a><a href="{u('/plans/nyc-dinner-cruises.html')}">Dinner cruises</a><a href="{u('/plans/nyc-boat-party.html')}">Boat party</a><a href="{u('/plans/bachelor-party.html')}">Bachelor party</a><a href="{u('/plans/birthday-night.html')}">Birthday night</a><a href="{u('/guides/nyc-comedy-clubs.html')}">Comedy clubs</a><a href="{u('/guides/free-things-to-do-nyc-at-night.html')}">Free at night</a><a href="{u('/guides/nyc-bar-closing-time.html')}">Closing time</a><a href="{u('/guides/under-21-nyc-bars-clubs.html')}">Under 21</a><a href="{u('/changes/')}">What changed</a><a href="{u('/about.html')}">About</a><a href="{u('/how-we-check.html')}">How we check</a><a href="{u('/affiliate-disclosure.html')}">Affiliate disclosure</a><a href="{u('/privacy.html')}">Privacy</a><a href="{u('/contact.html')}">Contact</a></nav>
 <p>NY Nightlife is an independent guide. Facts are checked against the sources listed on each page; always confirm with the venue before you go. 21+ venues are for adults of legal drinking age. We may earn a commission when you book through links on this site, at no extra cost to you. Concert, comedy, theatre, and nightlife listings from Ticketmaster, when shown, are refreshed daily and the ticket link is that event's page.</p>
 <nav aria-label="More"><a href="{u('/image-credits.html')}">Image credits</a><a href="{u('/llms.txt')}">llms.txt</a></nav>
 </div></footer>
@@ -840,7 +840,7 @@ def dress_hub(vs):
 <div class="scroll-x"><table class="compare"><thead><tr><th>Venue</th><th>Dress code</th><th>Age</th><th>Cover</th></tr></thead><tbody>{rows}</tbody></table></div>
 {dress_row}
 {present.faq_html(faqs)}
-<p class="small" id="sources">Each venue page lists its sources. <a href="{u('/how-we-check.html')}">How we check</a>. Seasonal route: <a href="{u('/guides/nyc-holiday-nights.html')}">NYC holiday nights 2026</a>.</p>"""
+<p class="small" id="sources">Each venue page lists its sources. <a href="{u('/how-we-check.html')}">How we check</a>. Seasonal route: <a href="{u('/guides/nyc-holiday-nights.html')}">NYC holiday nights 2026</a>. <a href="{u('/guides/free-things-to-do-nyc-at-night.html')}">Free at night</a>.</p>"""
     schema = [
         {"@context": "https://schema.org", "@type": "Article", "headline": "NYC bar & club dress codes",
          "dateModified": max(v.get("checked", "2026-10-18") for v in vs), "author": {"@type": "Person", "name": "Dan Herlehy"}},
@@ -1012,6 +1012,7 @@ def write_meta(live_day):
         "- [Comedy clubs](https://nynightlife.com/guides/nyc-comedy-clubs.html): rooms the clubs publish, plus comedy in the feed\n"
         "- [New Year's Eve 2026](https://nynightlife.com/guides/nyc-new-years-eve.html): Times Square ball drop and NYE cruises from official pages, no invented prices\n"
         "- [Holiday nights 2026](https://nynightlife.com/guides/nyc-holiday-nights.html): Dyker Heights lights, the Rockefeller tree, winter villages, and festive bars, only what a 2026 source said\n"
+        "- [Free at night](https://nynightlife.com/guides/free-things-to-do-nyc-at-night.html): the Staten Island Ferry, Dyker Heights, Bryant Park skate admission, and free evening events from the feed. No invented museum hours\n"
         "- [Bachelorette night](https://nynightlife.com/plans/bachelorette-night.html): NYC bachelorette party ideas for 10. Cruise, party bus, or yacht, priced per person from listings checked October 18, 2026. The route links venue pages\n"
         "- [NYC dinner and sunset cruises](https://nynightlife.com/plans/nyc-dinner-cruises.html): piers and timing we could verify. No dinner-cruise price\n"
         "- [NYC boat party](https://nynightlife.com/plans/nyc-boat-party.html): the 18+ DJ cruise and the dinner boat\n"
@@ -1047,6 +1048,7 @@ def write_meta(live_day):
         ("Comedy clubs", "https://nynightlife.com/guides/nyc-comedy-clubs.html"),
         ("New Year's Eve 2026", "https://nynightlife.com/guides/nyc-new-years-eve.html"),
         ("Holiday nights 2026", "https://nynightlife.com/guides/nyc-holiday-nights.html"),
+        ("Free at night", "https://nynightlife.com/guides/free-things-to-do-nyc-at-night.html"),
         ("Bachelorette night", "https://nynightlife.com/plans/bachelorette-night.html"),
         ("NYC dinner and sunset cruises", "https://nynightlife.com/plans/nyc-dinner-cruises.html"),
         ("NYC boat party", "https://nynightlife.com/plans/nyc-boat-party.html"),
@@ -1095,6 +1097,12 @@ def main():
     # longer match data/events.json (211 vs 212 on the 2026-12-08 daily build).
     feed_now = events.local_now()
     feed = events.write_public_feed(snap, OUT / "data" / "events.json", feed_now)
+    # The free-night list uses this feed and this clock. A later public_feed()
+    # can drop a row that ends during the sitemap walk (the 211 vs 212 miss).
+    fetched = (snap.get("fetched_at") or "")[:10] or "unknown"
+    extra.append(pages.free_at_night(
+        page, write, u, actions, {"picture": picture},
+        feed.get("events") or [], feed_now, fetched))
     live_day = (snap.get("fetched_at") or SITE_EDITED)[:10]
     extra = [(p, live_day if p in ("/tonight/", "/", "/this-weekend/") else d) for p, d in extra]
     write_meta(live_day)

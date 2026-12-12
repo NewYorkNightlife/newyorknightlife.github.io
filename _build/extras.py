@@ -167,7 +167,8 @@ def tonight_page(H, vs):
 <li>Under 21? <a href="{u('/guides/under-21-nyc-bars-clubs.html')}">Which venues let you in</a>.</li>
 <li>Dressing for the door: <a href="{u('/guides/nyc-dress-codes.html')}">every dress code in one table</a>.</li>
 <li>Comedy tonight: <a href="{u('/guides/nyc-comedy-clubs.html')}">clubs we could verify</a>, plus any comedy row in the feed above.</li>
-<li>Lights, winter villages, and Christmas Eve hours we could verify: <a href="{u('/guides/nyc-holiday-nights.html')}">holiday nights 2026</a>.</li></ul>
+<li>Lights, winter villages, and Christmas Eve hours we could verify: <a href="{u('/guides/nyc-holiday-nights.html')}">holiday nights 2026</a>.</li>
+<li>Free after 5pm: the ferry, the lights walk, Bryant Park skating, and free rows in this feed. <a href="{u('/guides/free-things-to-do-nyc-at-night.html')}">Free things to do in NYC at night</a>.</li></ul>
 {affiliates.block(affiliates.TONIGHT, "nynightlife-tonight", "tonight", u, "Book a night out")}
 {newsletter_block(H)}
 <script defer src="{u('/js/live.js')}?v={H['LIVE_V']}"></script>
@@ -268,6 +269,7 @@ def weekend_page(H, vs):
 <li>Rooftop hours and dress codes: <a href="{u('/guides/nyc-rooftop-bars.html')}">NYC rooftop bars</a>.</li>
 <li>December 31 is its own page: <a href="{u('/guides/nyc-new-years-eve.html')}">New Year's Eve 2026</a>.</li>
 <li>Thanksgiving through New Year's Day: <a href="{u('/guides/nyc-holiday-nights.html')}">holiday nights 2026</a>.</li>
+<li>Free after 5pm, including the ferry and the evening feed: <a href="{u('/guides/free-things-to-do-nyc-at-night.html')}">free things to do in NYC at night</a>.</li>
 <li>A group plan: <a href="{u('/plans/')}">group nights</a>.</li></ul>
 {affiliates.block(affiliates.WEEKEND, "nynightlife-this-weekend", "this-weekend", u, "Book a weekend tour or cruise")}
 {affiliates.klook_block(affiliates.KLOOK_AHEAD, "klook:this-weekend", u, "Book ahead", "Klook listings for a New York visit, separate from the event feed and the Viator links above. " + affiliates.NOTE)}

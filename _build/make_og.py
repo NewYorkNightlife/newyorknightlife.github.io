@@ -236,6 +236,12 @@ def main():
          ROOT / "img" / "bryant-winter-village.jpg").save(
              OUT / "nyc-holiday-nights.jpg", "JPEG", quality=82, optimize=True, progressive=True)
     n += 1
+    # Same licensed rink photo as the holiday guide. The card text is this page's.
+    card("free-at-night", "Free at night in NYC", "Guide",
+         "Ferry, lights, skating, and the feed.", "Dec 12, 2026", None,
+         ROOT / "img" / "bryant-winter-village.jpg").save(
+             OUT / "free-at-night.jpg", "JPEG", quality=82, optimize=True, progressive=True)
+    n += 1
     # Same licensed rink photo as the holiday guide. The card text is this hub's.
     # The stamp is the holiday guide's check, not a new fact-check of the rink.
     card("beyond-the-bar", "Beyond the bar", "NYC nights that aren't bars",
