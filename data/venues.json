@@ -1,6 +1,6 @@
 {
  "schema": 3,
- "generated": "2026-12-12T12:45:39-05:00",
+ "generated": "2026-12-13T12:43:47-05:00",
  "feed_fetched_at": "2026-11-10T21:40:29-05:00",
  "venues": [
   {
@@ -1362,6 +1362,17 @@
     "free things to do",
     "free nightlife",
     "free at night"
+   ]
+  },
+  {
+   "slug": "index",
+   "title": "NYC nightlife guides",
+   "url": "guides/index.html",
+   "blurb": "Nine checked NYC nightlife guides: dress codes, the 4am close, under 21, speakeasies, rooftops, comedy, free nights, holidays, and New Year's Eve.",
+   "aliases": [
+    "all guides",
+    "nightlife guides",
+    "guides hub"
    ]
   },
   {

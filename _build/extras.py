@@ -308,6 +308,7 @@ def _fact_txt(f, key="value"):
 
 
 def guide_under21(H, vs):
+    # The guides hub (/guides/) links here. The shell adds the "All guides" line.
     live = [v for v in vs if v.get("status") != "closed"]
     in21 = [v for v in live if "under21" in ((v.get("chat") or {}).get("tags") or [])]
     rest = [v for v in live if v not in in21]

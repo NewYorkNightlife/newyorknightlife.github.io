@@ -114,7 +114,7 @@ def head(title, desc, path, schema=None, robots="index,follow", image=None, img_
 
 MENU = [("/tonight/", "Tonight"), ("/beyond-the-bar/", "Beyond the bar"),
         ("/this-weekend/", "Weekend"), ("/venues/", "Venues"),
-        ("/guides/nyc-dress-codes.html", "Dress codes"),
+        ("/guides/", "Guides"),
         ("/plans/", "Group nights"), ("/plans/nyc-dinner-cruises.html", "Cruises"),
         ("/how-we-check.html", "How we check")]
 # Cruises and How we check join the text nav only once the column is wide enough.
@@ -138,7 +138,7 @@ def header():
 
 def footer():
     return f"""<footer class="site-foot"><div class="wrap">
-<nav aria-label="Footer"><a href="{u('/this-weekend/')}">This weekend</a><a href="{u('/beyond-the-bar/')}">Beyond the bar</a><a href="{u('/guides/nyc-speakeasies.html')}">Speakeasies</a><a href="{u('/guides/nyc-rooftop-bars.html')}">Rooftop bars</a><a href="{u('/guides/nyc-new-years-eve.html')}">New Year's Eve</a><a href="{u('/plans/nyc-dinner-cruises.html')}">Dinner cruises</a><a href="{u('/plans/nyc-boat-party.html')}">Boat party</a><a href="{u('/plans/bachelor-party.html')}">Bachelor party</a><a href="{u('/plans/birthday-night.html')}">Birthday night</a><a href="{u('/guides/nyc-comedy-clubs.html')}">Comedy clubs</a><a href="{u('/guides/nyc-bar-closing-time.html')}">Closing time</a><a href="{u('/guides/under-21-nyc-bars-clubs.html')}">Under 21</a><a href="{u('/changes/')}">What changed</a><a href="{u('/about.html')}">About</a><a href="{u('/how-we-check.html')}">How we check</a><a href="{u('/affiliate-disclosure.html')}">Affiliate disclosure</a><a href="{u('/privacy.html')}">Privacy</a><a href="{u('/contact.html')}">Contact</a></nav>
+<nav aria-label="Footer"><a href="{u('/this-weekend/')}">This weekend</a><a href="{u('/beyond-the-bar/')}">Beyond the bar</a><a href="{u('/guides/')}">All guides</a><a href="{u('/guides/nyc-speakeasies.html')}">Speakeasies</a><a href="{u('/guides/nyc-rooftop-bars.html')}">Rooftop bars</a><a href="{u('/guides/nyc-new-years-eve.html')}">New Year's Eve</a><a href="{u('/plans/nyc-dinner-cruises.html')}">Dinner cruises</a><a href="{u('/plans/nyc-boat-party.html')}">Boat party</a><a href="{u('/plans/bachelor-party.html')}">Bachelor party</a><a href="{u('/plans/birthday-night.html')}">Birthday night</a><a href="{u('/guides/nyc-comedy-clubs.html')}">Comedy clubs</a><a href="{u('/guides/nyc-bar-closing-time.html')}">Closing time</a><a href="{u('/guides/under-21-nyc-bars-clubs.html')}">Under 21</a><a href="{u('/changes/')}">What changed</a><a href="{u('/about.html')}">About</a><a href="{u('/how-we-check.html')}">How we check</a><a href="{u('/affiliate-disclosure.html')}">Affiliate disclosure</a><a href="{u('/privacy.html')}">Privacy</a><a href="{u('/contact.html')}">Contact</a></nav>
 <p>NY Nightlife is an independent guide. Facts are checked against the sources listed on each page; always confirm with the venue before you go. 21+ venues are for adults of legal drinking age. We may earn a commission when you book through links on this site, at no extra cost to you. Concert, comedy, theatre, and nightlife listings from Ticketmaster, when shown, are refreshed daily and the ticket link is that event's page.</p>
 <nav aria-label="More"><a href="{u('/image-credits.html')}">Image credits</a><a href="{u('/llms.txt')}">llms.txt</a></nav>
 </div></footer>
@@ -160,7 +160,7 @@ def _auto_crumbs(path, label):
     elif path.startswith("/plans/"):
         crumbs.append(("Group nights", "/plans/"))
     elif path.startswith("/guides/"):
-        crumbs.append(("Guides", "/guides/nyc-dress-codes.html"))
+        crumbs.append(("Guides", "/guides/"))
     if not crumbs or crumbs[-1][1] != path:
         crumbs.append((label, path))
     return crumbs
@@ -174,6 +174,8 @@ def page(title, desc, path, body, schema=None, body_class="", robots="index,foll
     if trail:
         blocks.append(present.breadcrumb_schema(trail))
     crumb_html = "" if path in ("/", "/index.html") else present.crumbs_html(trail)
+    if path.startswith("/guides/") and path != "/guides/":
+        crumb_html += f'\n<p class="guides-back"><a href="{u("/guides/")}">All guides</a></p>'
     # Guide and plan pages carry the date inside the route hero, so the
     # automatic line above the crumbs would repeat it.
     guide = path.startswith("/guides/") or path.startswith("/plans/")
@@ -861,7 +863,7 @@ CHATBOT = ["css/concierge.css", "assets/nyla-full-welcome.png", "assets/nyla-hea
 def sitemap(vs, pbs, extra=()):
     """Generated, not hand-maintained. lastmod, dateModified, and the visible
     Updated line come from freshness.py (git history, or the day the listings changed)."""
-    paths = ["/", "/venues/", "/guides/nyc-dress-codes.html"]
+    paths = ["/", "/venues/", "/guides/", "/guides/nyc-dress-codes.html"]
     paths += [f"/venues/{v['slug']}.html" for v in vs]
     paths += [f"/plans/{p['slug']}.html" for p in pbs]
     paths += [p for p, _date in extra]
@@ -1004,6 +1006,7 @@ def write_meta(live_day):
         "- [This weekend](https://nynightlife.com/this-weekend/): Friday 5am through Monday 5am in New York, from the same feeds\n"
         "- [Venues](https://nynightlife.com/venues/): door facts for the checked bars and clubs\n"
         "- [Group nights](https://nynightlife.com/plans/): Group Nights HQ, with poster cards for a birthday night, a bachelorette night, a bachelor night, a boat party, and harbor cruises\n"
+        "- [Guides](https://nynightlife.com/guides/): nine checked guides for the door, where to go, and the season. Dress codes, the 4am close, under 21, speakeasies, rooftops, comedy, free nights, holiday nights, and New Year's Eve. No rankings\n"
         "- [NYC speakeasies](https://nynightlife.com/guides/nyc-speakeasies.html): hidden doors and walk-in cocktail bars from checked venue pages\n"
         "- [NYC rooftop bars](https://nynightlife.com/guides/nyc-rooftop-bars.html): hours and dress for the rooftops we have checked\n"
         "- [Dress codes](https://nynightlife.com/guides/nyc-dress-codes.html): dress, age, and cover for every checked venue, in one table\n"
@@ -1040,6 +1043,7 @@ def write_meta(live_day):
         ("This weekend", "https://nynightlife.com/this-weekend/"),
         ("Venues", "https://nynightlife.com/venues/"),
         ("Group nights", "https://nynightlife.com/plans/"),
+        ("Guides", "https://nynightlife.com/guides/"),
         ("NYC speakeasies", "https://nynightlife.com/guides/nyc-speakeasies.html"),
         ("NYC rooftop bars", "https://nynightlife.com/guides/nyc-rooftop-bars.html"),
         ("Dress codes", "https://nynightlife.com/guides/nyc-dress-codes.html"),

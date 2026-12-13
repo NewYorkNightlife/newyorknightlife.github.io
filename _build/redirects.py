@@ -90,7 +90,7 @@ REDIRECTS = {
     "categories/speakeasies-nyc.html": "/guides/nyc-speakeasies.html",
     "categories/comedy-nightlife-nyc.html": "/guides/nyc-comedy-clubs.html",
     "categories/after-hours-nyc.html": "/guides/nyc-bar-closing-time.html",
-    "guides/index.html": "/guides/nyc-dress-codes.html",
+    # /guides/ is a real hub (guides/index.html). Do not stub it.
     "guides/events-this-weekend.html": "/this-weekend/",
     "rankings/best-rooftops-in-nyc.html": "/guides/nyc-rooftop-bars.html",
     "rankings/best-bachelorette-nightlife-nyc.html": "/plans/bachelorette-night.html",

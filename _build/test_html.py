@@ -463,6 +463,55 @@ def main():
         fail("signal tiles hotlinked an image")
     if "https://nynightlife.com/beyond-the-bar/" not in sitemap:
         fail("sitemap missing beyond the bar")
+    ghub_path = ROOT / "guides" / "index.html"
+    if not ghub_path.is_file():
+        fail("missing guides/index.html")
+        ghub = ""
+    else:
+        ghub = ghub_path.read_text(encoding="utf-8")
+    if 'http-equiv="refresh"' in ghub or "location.replace" in ghub:
+        fail("guides hub is still a redirect")
+    for needle in (
+        "CollectionPage", "ItemList", "FAQPage", "BreadcrumbList",
+        'rel="canonical" href="https://nynightlife.com/guides/"',
+        'property="og:url" content="https://nynightlife.com/guides/"',
+        'property="og:title"', 'name="description"',
+        'src="/analytics.js"', 'class="short-answer"', 'class="route"',
+        'class="g-rail is-door"', 'class="g-rail is-rooms"', 'class="g-rail is-season"',
+        "Get in the door", "Where to go", "Seasonal",
+        "campaign=nynightlife-guides-hub", "pid=P00330813", "mcid=42383",
+        "affiliate.klook.com", 'data-placement="guides-hub"', 'data-placement="klook:guides-hub"',
+        'rel="sponsored nofollow noopener"', "Affiliate disclosure.",
+        "/guides/nyc-dress-codes.html", "/guides/under-21-nyc-bars-clubs.html",
+        "/guides/nyc-bar-closing-time.html", "/guides/nyc-speakeasies.html",
+        "/guides/nyc-rooftop-bars.html", "/guides/nyc-comedy-clubs.html",
+        "/guides/free-things-to-do-nyc-at-night.html", "/guides/nyc-holiday-nights.html",
+        "/guides/nyc-new-years-eve.html",
+    ):
+        if needle not in ghub:
+            fail(f"guides hub missing {needle}")
+    if "is-poster" in ghub:
+        fail("guides hub drew a photo fallback poster")
+    if ghub.count('class="g-tile') != 9:
+        fail(f"guides hub tile count {ghub.count('class=\"g-tile')}")
+    gtitle = re.search(r"<title>(.*?)</title>", ghub)
+    gtitle = html.unescape(gtitle.group(1)) if gtitle else ""
+    if gtitle != "NYC nightlife guides | NY Nightlife" or len(gtitle) > 60:
+        fail(f"guides hub title {gtitle!r}")
+    if "https://nynightlife.com/guides/" not in sitemap:
+        fail("sitemap missing /guides/")
+    if "https://nynightlife.com/guides/" not in (ROOT / "llms.txt").read_text(encoding="utf-8"):
+        fail("llms.txt missing /guides/")
+    for slug in (
+        "nyc-dress-codes", "under-21-nyc-bars-clubs", "nyc-bar-closing-time",
+        "nyc-speakeasies", "nyc-rooftop-bars", "nyc-comedy-clubs",
+        "free-things-to-do-nyc-at-night", "nyc-holiday-nights", "nyc-new-years-eve",
+    ):
+        gtext = (ROOT / "guides" / f"{slug}.html").read_text(encoding="utf-8")
+        if 'class="guides-back"' not in gtext or ">All guides</a>" not in gtext:
+            fail(f"{slug} missing the All guides link")
+    if 'href="/guides/">Guides' not in home:
+        fail("nav missing the guides hub")
     if "phone booth inside Crif Dogs" not in speak:
         fail("speakeasy door fact dropped while restyling")
     moved = (ROOT / "tonight" / "friday-night-nyc.html").read_text(encoding="utf-8")
@@ -618,10 +667,10 @@ def main():
     matched = [a for q, a in visible_faq if q.startswith("Can you go to bars or clubs in NYC under 21?")]
     if not matched or matched[0] != short_text:
         fail("under-21 short answer does not match the FAQ answer")
-    if article_dates != ["2026-12-08"]:
+    if article_dates != ["2026-12-13"]:
         fail(f"under-21 dateModified {article_dates}")
-    if 'datetime="2026-12-08"' not in under:
-        fail("under-21 visible Updated date is not 2026-12-08")
+    if 'datetime="2026-12-13"' not in under:
+        fail("under-21 visible Updated date is not 2026-12-13")
     for vp in sorted((ROOT / "venues").glob("*.html")):
         if vp.name == "index.html":
             continue

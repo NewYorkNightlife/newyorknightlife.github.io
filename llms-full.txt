@@ -8,6 +8,7 @@ Each venue page repeats only the facts checked for that place. Guides and plans 
 - [This weekend](https://nynightlife.com/this-weekend/)
 - [Venues](https://nynightlife.com/venues/)
 - [Group nights](https://nynightlife.com/plans/)
+- [Guides](https://nynightlife.com/guides/)
 - [NYC speakeasies](https://nynightlife.com/guides/nyc-speakeasies.html)
 - [NYC rooftop bars](https://nynightlife.com/guides/nyc-rooftop-bars.html)
 - [Dress codes](https://nynightlife.com/guides/nyc-dress-codes.html)
