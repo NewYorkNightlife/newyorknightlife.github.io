@@ -403,6 +403,7 @@ def trust_pages(page, write, u):
 <a href="{u('/guides/nyc-new-years-eve.html')}">New Year's Eve</a>
 <a href="{u('/guides/nyc-holiday-nights.html')}">Holiday nights</a>
 <a href="{u('/guides/free-things-to-do-nyc-at-night.html')}">Free at night</a>
+<a href="{u('/guides/')}">All guides</a>
 <a href="{u('/guides/nyc-dress-codes.html')}">Dress codes</a>
 </nav>"""
     write("/404.html", page("Page not found | NY Nightlife", "This page doesn't exist.", "/404.html",
@@ -2029,6 +2030,163 @@ def beyond_the_bar(page, write, u, actions, H):
     return path, "2026-12-08"
 
 
+def guides_hub(page, write, u, vs):
+    """Index of the nine checked guides. Hooks and FAQ lines are copied from those pages.
+
+    Tile dates are the date each guide already prints (a venue check, a statute
+    check, or the guide's own updated line). This page does not add a fact.
+    """
+    import extras
+    import present
+    path = "/guides/"
+    open_vs = [v for v in vs if v.get("status") != "closed"]
+    dress_day = max((v.get("checked") or "2026-10-18") for v in open_vs)
+    close_day = max(dress_day, extras.LAW_CHECKED)
+    speak_day = _checked(_pick(vs, (
+        "please-dont-tell", "the-back-room", "attaboy", "employees-only", "death-and-co")))
+    roof_day = _checked(_pick(vs, (
+        "230-fifth-rooftop", "harriets-rooftop", "le-bain", "magic-hour-rooftop", "mr-purple",
+        "ophelia-lounge", "phd-rooftop-lounge", "somewhere-nowhere", "westlight")))
+    # guide_under21 stamps the page 2026-12-07. Venue rows on that page keep their own checks.
+    under_day = "2026-12-07"
+    answer = _require_words(
+        "guides hub",
+        "Nine checked guides cover the door, the room, and the season. Dress, age, and the 4am close are the door. "
+        "Speakeasies, rooftops, comedy, and free nights are where to go. Holiday nights and New Year's Eve are the season. "
+        "Each page only states what we could verify. This page does not rank them.")
+    faqs = [
+        ("What time do NYC bars close?",
+         "4am. New York State law stops on-premises alcohol sales at 4am in all five boroughs, and drinks must be finished by 4:30am. Many places close earlier. The closing-time guide cites that rule. Its citation does not describe a New Year's Eve exception."),
+        ("Can you drink in a NYC bar under 21?",
+         "No. New York law says no one may sell or give alcohol to anyone under 21, and under-21s may not possess it intending to drink. Some checked bars and clubs still let some under-21s in, at some times, with conditions. That list is the under-21 guide."),
+        ("Which comedy clubs are in these guides?",
+         "Comedy Cellar, Gotham Comedy Club, The Stand, and New York Comedy Club. The comedy guide copies what those clubs published on their own sites on November 16, 2026, and it does not rank them."),
+        ("What can you do for free in NYC at night?",
+         "The Staten Island Ferry is free and runs 24 hours a day between Whitehall and St. George. In December, the Dyker Heights lights are a free walk and Bryant Park lists skate admission as free, with the rink open until midnight through January 3. The free-at-night guide does not invent museum hours."),
+    ]
+    tiles = (
+        ("door", "t-dress", "art-hatch", "Door", "Dress codes",
+         "Dress, age, and cover, in one table.", dress_day, "Checked", "DR",
+         present.signal_line("bar"), "/guides/nyc-dress-codes.html"),
+        ("door", "t-age", "art-ring", "21+", "Under 21",
+         "Some rooms let you in. A drink is still 21.", under_day, "Updated", "21",
+         present.signal_line("nightlife"), "/guides/under-21-nyc-bars-clubs.html"),
+        ("door", "t-close", "art-scan", "4am", "Closing time",
+         "Sales stop at 4am. Finish by 4:30.", close_day, "Checked", "4A",
+         present.signal_line("music"), "/guides/nyc-bar-closing-time.html"),
+        ("rooms", "t-speak", "art-slit", "Hidden", "Speakeasies",
+         "Phone booth, toy-company gate, AB 134.", speak_day, "Checked", "AB",
+         present.signal_line("theatre"), "/guides/nyc-speakeasies.html"),
+        ("rooms", "t-roof", "art-sky", "Roof", "Rooftop bars",
+         "Nine checked places with a roof. Not a ranking.", roof_day, "Checked", "RF",
+         present.signal_line("rooftop"), "/guides/nyc-rooftop-bars.html"),
+        ("rooms", "t-comedy", "art-spot", "Comedy", "Comedy clubs",
+         "Four clubs, from their own sites.", MONEY_CHECKED, "Checked", "CC",
+         present.signal_line("comedy"), "/guides/nyc-comedy-clubs.html"),
+        ("rooms", "t-free", "art-wave", "Free", "Free at night",
+         "The ferry runs all night, and it is free.", FREE_CHECKED, "Checked", "24",
+         present.signal_line("park"), "/guides/free-things-to-do-nyc-at-night.html"),
+        ("season", "t-holiday", "art-spark", "Dec", "Holiday nights",
+         "Dyker lights, the tree, Bryant Park.", HOLIDAY_CHECKED, "Checked", "DEC",
+         present.signal_line("festival"), "/guides/nyc-holiday-nights.html"),
+        ("season", "t-nye", "art-dial", "Dec 31", "New Year's Eve",
+         "Ball drop is December 31, 2026. No price copied.", NYE_CHECKED, "Checked", "31",
+         present.signal_line("cruise"), "/guides/nyc-new-years-eve.html"),
+    )
+    by_rail = {"door": [], "rooms": [], "season": []}
+    for n, (rail, slot, art, chip, title, hook, day, stamp, glyph, line, href) in enumerate(tiles, 1):
+        by_rail[rail].append(
+            f'<a class="g-tile {e(slot)} {e(art)}" href="{u(href)}" style="--line:{line}">'
+            f'<span class="g-art" aria-hidden="true"><b>{e(glyph)}</b></span>'
+            f'<span class="g-chip">{e(chip)}</span>'
+            f'<span class="g-idx" aria-hidden="true">{n:02d}</span>'
+            f'<span class="g-copy"><span class="g-t">{e(title)}</span>'
+            f'<span class="g-hook">{e(hook)}</span>'
+            f'<time class="g-fresh" datetime="{e(day)}">{e(stamp)} {e(day)}</time></span>'
+            f'<span class="route-sweep" aria-hidden="true"><i></i></span></a>'
+        )
+    def rail(section_id, letter, kicker, heading, kind):
+        cards = "\n".join(by_rail[kind])
+        return (
+            f'<section class="g-rail-block" id="{e(section_id)}">'
+            f'<p class="eyebrow"><span class="line-mark" aria-hidden="true">{e(letter)}</span>{e(kicker)}</p>'
+            f"<h2>{e(heading)}</h2>"
+            f'<div class="g-rail is-{e(kind)}">{cards}</div></section>'
+        )
+    book = affiliates.block(
+        ("comedy", "rooftop-speakeasy", "night-tours"),
+        "nynightlife-guides-hub", "guides-hub", u, "Book a night",
+        "Viator searches for comedy, a rooftop or speakeasy tour, and night tours. "
+        "Separate from the guides above. " + affiliates.NOTE,
+        heading_id="book")
+    book += affiliates.klook_block(
+        ("top-of-the-rock", "harbor-lights"),
+        "klook:guides-hub", u, "Book ahead",
+        "Klook listings for Top of the Rock and Harbor Lights. Separate from the guides above. "
+        "This page does not copy a price or an hour from them. " + affiliates.NOTE,
+        heading_id="book-ahead")
+    route = (
+        '<ol class="route" aria-label="Three guide rails">'
+        '<li><a href="#door"><b>1</b><span>Door</span><time>Get in</time></a></li>'
+        '<li><a href="#rooms"><b>2</b><span>Rooms</span><time>Where</time></a></li>'
+        '<li><a href="#season"><b>3</b><span>Season</span><time>Now</time></a></li>'
+        "</ol>"
+    )
+    hero = f"""<header class="guide-hero guides-hero">
+<div class="route-glow" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="guide-hero-copy">
+<p class="fresh">Updated <time datetime="{FREE_CHECKED}">{FREE_CHECKED}</time></p>
+<p class="eyebrow">New York City · nine guides</p>
+<h1>NYC nightlife<br><span>guides</span></h1>
+{route}
+</div></header>"""
+    answer_html = present.answer_box(answer).replace(
+        'class="short-answer"', 'class="short-answer" id="short"', 1)
+    body = f"""{hero}
+{answer_html}
+{present.jump_nav([("door", "Get in"), ("rooms", "Where"), ("season", "Season"), ("book", "Book"), ("questions", "Questions")])}
+{rail("door", "1", "The door", "Get in the door", "door")}
+{rail("rooms", "2", "The room", "Where to go", "rooms")}
+{rail("season", "3", "The season", "Seasonal", "season")}
+{book}
+{present.faq_html(faqs)}
+{present.related_links([
+    ("Tonight", u("/tonight/")),
+    ("This weekend", u("/this-weekend/")),
+    ("Venues", u("/venues/")),
+    ("Beyond the bar", u("/beyond-the-bar/")),
+    ("Group nights", u("/plans/")),
+])}"""
+    title = "NYC nightlife guides | NY Nightlife"
+    if len(title) > 60:
+        raise SystemExit(f"title over 60 characters ({len(title)}): {title}")
+    desc = ("Nine checked NYC nightlife guides: dress codes, the 4am close, under 21, "
+            "speakeasies, rooftops, comedy, free nights, holidays, and New Year's Eve.")
+    schema = [
+        {"@context": "https://schema.org", "@type": "CollectionPage",
+         "name": "NYC nightlife guides", "url": SITE + path,
+         "description": desc, "dateModified": FREE_CHECKED},
+        present.item_list("NYC nightlife guides", [
+            ("Dress codes", "/guides/nyc-dress-codes.html"),
+            ("Under 21", "/guides/under-21-nyc-bars-clubs.html"),
+            ("Closing time", "/guides/nyc-bar-closing-time.html"),
+            ("Speakeasies", "/guides/nyc-speakeasies.html"),
+            ("Rooftop bars", "/guides/nyc-rooftop-bars.html"),
+            ("Comedy clubs", "/guides/nyc-comedy-clubs.html"),
+            ("Free at night", "/guides/free-things-to-do-nyc-at-night.html"),
+            ("Holiday nights", "/guides/nyc-holiday-nights.html"),
+            ("New Year's Eve", "/guides/nyc-new-years-eve.html"),
+        ]),
+        present.faq_schema(faqs),
+    ]
+    write("/guides/index.html", page(
+        title, desc, path, body, schema, "no-bar guides-hub",
+        image="/img/og/site.jpg",
+        img_alt="NYC nightlife guides",
+        crumb_label="Guides"))
+    return path, FREE_CHECKED
+
+
 def build(page, write, u, actions, fmt_date, vs, H):
     for f in sorted((ROOT / "data" / "playbooks").glob("*.json")):
         playbook(page, write, u, actions, fmt_date, json.loads(f.read_text(encoding="utf-8")), H, vs)
@@ -2046,5 +2204,6 @@ def build(page, write, u, actions, fmt_date, vs, H):
     home(page, write, u, vs, H)
     trust_pages(page, write, u)
     beyond = beyond_the_bar(page, write, u, actions, H)
-    return [cruise, boat, bachelor, birthday, comedy, speak, roofs, nye, holiday, beyond,
+    guides = guides_hub(page, write, u, vs)
+    return [cruise, boat, bachelor, birthday, comedy, speak, roofs, nye, holiday, beyond, guides,
             ("/plans/", MONEY_CHECKED), ("/image-credits.html", "2026-11-11")]

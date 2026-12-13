@@ -35,6 +35,7 @@ GUIDE_ALIASES = {
     "nyc-dress-codes": ["dress code", "dress codes", "what to wear"],
     "nyc-bar-closing-time": ["closing time", "last call", "4am", "4 am", "when do bars close"],
     "under-21-nyc-bars-clubs": ["under 21", "under-21", "18+", "all ages"],
+    "index": ["all guides", "nightlife guides", "guides hub"],
 }
 
 EVENT_FIELDS = (

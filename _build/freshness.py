@@ -285,6 +285,11 @@ def inputs_for(path: str) -> list:
         files(_files_named_in("_build/pages.py", "beyond_the_bar"))
         return specs
 
+    if path == "/guides/":
+        fn("_build/pages.py", "guides_hub")
+        files(_all_venue_files())
+        return specs
+
     if path == "/changes/":
         fn("_build/extras.py", "changes_pages")
         files(["_build/data/changes.json", "_build/data/facts-snapshot.json"])
