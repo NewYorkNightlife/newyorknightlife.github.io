@@ -37,19 +37,16 @@
   ]
  },
  "getting_in": {
-  "value": "Book on Resy; reservations reportedly open 7 days ahead and fill fast. You enter through the phone booth inside Crif Dogs. There's no standing room, so walk-ins may be turned away or told to come back. Even with a booking, expect to wait at Crif Dogs.",
+  "value": "You enter through the phone booth inside Crif Dogs, and reservations are on Resy.",
   "status": "confirmed",
+  "checked": "2026-12-14",
   "sources": [
    {
-    "name": "PDT official site (Resy link)",
+    "name": "PDT official site (checked 2026-12-14)",
     "url": "https://www.pdtnyc.com/"
    },
    {
-    "name": "Time Out New York (Mar 2026)",
-    "url": "https://www.timeout.com/newyork/bars/pdt"
-   },
-   {
-    "name": "Haute Living (Jul 2026)",
+    "name": "Haute Living (2026-07-19)",
     "url": "https://hauteliving.com/2026/07/the-12-best-speakeasies-in-new-york-city-worth-the-visit/792535/"
    }
   ],

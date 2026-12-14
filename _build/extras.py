@@ -480,6 +480,16 @@ def _facts(v):
     return out
 
 
+def _change_date(v, key):
+    """A fact rechecked on its own date uses that date. The venue date covers the rest."""
+    fact = v.get(key)
+    if isinstance(fact, dict):
+        day = (fact.get("checked") or "").strip()
+        if re.fullmatch(r"\d{4}-\d{2}-\d{2}", day):
+            return day
+    return v.get("checked") or ""
+
+
 def update_changes(vs):
     """Compare each venue's facts with the last build's snapshot; record real changes, dated
     with the venue's own check date. Re-running with nothing changed adds nothing."""
@@ -497,7 +507,7 @@ def update_changes(vs):
                 if old.get(k) != now[v["slug"]][k]:
                     new = now[v["slug"]][k]
                     shown = new if isinstance(new, str) else (new[0] or "not found yet")
-                    log.append({"date": v.get("checked", ""), "slug": v["slug"], "text": f"{v['name']}: {label.lower()} now “{shown}”."})
+                    log.append({"date": _change_date(v, k), "slug": v["slug"], "text": f"{v['name']}: {label.lower()} now “{shown}”."})
     snap_p.write_text(json.dumps(now, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
     log_p.write_text(json.dumps(log, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
     return sorted(log, key=lambda x: x["date"], reverse=True)

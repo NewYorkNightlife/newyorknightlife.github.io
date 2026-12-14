@@ -46,36 +46,26 @@
   ]
  },
  "getting_in": {
-  "value": "Limited reservations on OpenTable (parties of 6 and under); everyone else first-come, first-served; ring the buzzer at the unmarked 'AB 134' door; expect a wait late and on weekends",
+  "value": "Limited reservations on OpenTable for parties of 6 and under; everyone else is first-come, first-served. The Visit Us page does not describe the door.",
   "status": "confirmed",
+  "checked": "2026-12-14",
   "sources": [
    {
-    "name": "Attaboy official Visit Us page",
+    "name": "Attaboy official Visit Us page (checked 2026-12-14)",
     "url": "https://attaboy.us/visit-us"
-   },
-   {
-    "name": "OpenTable",
-    "url": "https://www.opentable.com/r/attaboy-new-york"
-   },
-   {
-    "name": "NYC Tourism: best LES bars",
-    "url": "https://www.nyctourism.com/articles/best-lower-east-side-bars/"
    }
   ],
   "booking_platform": "opentable",
-  "booking_url": "https://www.opentable.com/r/attaboy-new-york"
+  "booking_url": "https://www.opentable.com/r/attaboy-reservations-new-york?restref=1460605"
  },
  "hours": {
   "value": "Daily 5pm–3am",
   "status": "confirmed",
+  "checked": "2026-12-14",
   "sources": [
    {
-    "name": "Attaboy official Visit Us page",
+    "name": "Attaboy official Visit Us page (checked 2026-12-14)",
     "url": "https://attaboy.us/visit-us"
-   },
-   {
-    "name": "OpenTable",
-    "url": "https://www.opentable.com/r/attaboy-new-york"
    }
   ],
   "kind": "fixed",
