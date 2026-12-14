@@ -174,6 +174,12 @@ def main():
             fail(f"speakeasy guide missing {slug}")
     if "phone booth inside Crif Dogs" not in speak or "Toy Company" not in speak or "AB 134" not in speak:
         fail("speakeasy guide dropped a checked door fact")
+    if "At a glance" not in speak or "ItemList" not in speak or 'class="compare door-compare"' not in speak:
+        fail("speakeasy guide missing the at-a-glance table or ItemList")
+    if 'class="route is-doors"' not in speak:
+        fail("speakeasy guide missing the door route")
+    if "not published" not in speak or "unconfirmed" not in speak:
+        fail("speakeasy guide is missing an unconfirmed or unpublished cell")
     if "rooftop bar" not in speak:
         fail("speakeasy guide does not say Mr. Purple is a rooftop")
     roofs = (ROOT / "guides" / "nyc-rooftop-bars.html").read_text(encoding="utf-8")
@@ -667,10 +673,10 @@ def main():
     matched = [a for q, a in visible_faq if q.startswith("Can you go to bars or clubs in NYC under 21?")]
     if not matched or matched[0] != short_text:
         fail("under-21 short answer does not match the FAQ answer")
-    if article_dates != ["2026-12-13"]:
+    if article_dates != ["2026-12-14"]:
         fail(f"under-21 dateModified {article_dates}")
-    if 'datetime="2026-12-13"' not in under:
-        fail("under-21 visible Updated date is not 2026-12-13")
+    if 'datetime="2026-12-14"' not in under:
+        fail("under-21 visible Updated date is not 2026-12-14")
     for vp in sorted((ROOT / "venues").glob("*.html")):
         if vp.name == "index.html":
             continue

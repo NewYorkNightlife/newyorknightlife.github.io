@@ -617,7 +617,8 @@ def image_credits(page, write):
 MONEY_CHECKED = "2026-11-16"
 
 
-def _money_page(page, write, path, title, desc, body, faqs, image_alt, checked=None, body_class="tall-bar"):
+def _money_page(page, write, path, title, desc, body, faqs, image_alt, checked=None, body_class="tall-bar",
+                 extra_schema=None):
     import present
     checked = checked or MONEY_CHECKED
     schema = [
@@ -625,6 +626,7 @@ def _money_page(page, write, path, title, desc, body, faqs, image_alt, checked=N
          "dateModified": checked, "author": {"@type": "Person", "name": "Dan Herlehy"}},
         present.faq_schema(faqs),
     ]
+    schema.extend(s for s in (extra_schema or []) if s)
     if len(title) > 60:
         raise SystemExit(f"title over 60 characters ({len(title)}): {title}")
     write(path, page(title, desc, path, body, schema, body_class, img_alt=image_alt, updated=checked))
@@ -902,7 +904,7 @@ def birthday_night(page, write, u, actions, H, vs):
     )
     speak_stops = (
         ("P", "Booth", "PDT", u("/venues/please-dont-tell.html")),
-        ("A", "Door", "Attaboy", u("/venues/attaboy.html")),
+        ("A", "First-come", "Attaboy", u("/venues/attaboy.html")),
         ("E", "Dinner", "Employees Only", u("/venues/employees-only.html")),
         ("D", "Drinks", "Death & Co", u("/venues/death-and-co.html")),
     )
@@ -952,7 +954,7 @@ def birthday_night(page, write, u, actions, H, vs):
 {present.route_stops(comedy_stops, "Bars after a comedy show", "comedy-line", "After the show, stop by stop")}
 <div class="vlist two posters">{comedy_cards}</div>
 <h2 id="speak">Speakeasy crawl</h2>
-<p>Three checked rooms publish a door that is not a normal street entrance. Please Don't Tell is the phone booth inside Crif Dogs, and it says to book on Resy. Attaboy is the unmarked AB 134 buzzer, and reservations are parties of 6 and under. Employees Only and Death &amp; Co are walk-in cocktail bars. Death &amp; Co takes parties up to 8 and has no standing room. <a href="{u('/venues/the-back-room.html')}">The Back Room</a>'s page says bachelor and bachelorette parties are not allowed. It does not mention birthday parties, so it is not a stop on this route. The full door list is <a href="{u('/guides/nyc-speakeasies.html')}">NYC speakeasies</a>.</p>
+<p>Please Don't Tell is the phone booth inside Crif Dogs, and it says to book on Resy. The Back Room's site describes a speakeasy through an alleyway, and it takes walk-ins and reservations. Attaboy takes limited reservations for parties of 6 and under, and everyone else is first-come, first-served. Its visit page does not describe the door. Employees Only and Death &amp; Co are walk-in cocktail bars. Death &amp; Co takes parties up to 8 and has no standing room. <a href="{u('/venues/the-back-room.html')}">The Back Room</a>'s page says bachelor and bachelorette parties are not allowed. It does not mention birthday parties, so it is not a stop on this route. The full door list is <a href="{u('/guides/nyc-speakeasies.html')}">NYC speakeasies</a>.</p>
 {present.route_stops(speak_stops, "Speakeasy crawl", "speak-line", "Speakeasy crawl, stop by stop")}
 <div class="vlist two posters">{speak_cards}</div>
 <h2 id="quiet">Low-key, beyond the club</h2>
@@ -1133,54 +1135,296 @@ def _notes(venues):
     return f'<div class="card">{bits}</div>'
 
 
+_DOOR_MARKS = (
+    ("phone booth", "Phone booth"),
+    ("alley", "Alley"),
+    ("unmarked", "Unmarked door"),
+    ("buzzer", "Unmarked door"),
+    ("gate", "Gate"),
+    ("walk-in", "Walk-in"),
+    ("walk-ins", "Walk-in"),
+)
+_WALK_IN = re.compile(
+    r"walk-ins are (?:always )?welcome|are walk-in|first-come|first come",
+    re.I,
+)
+_RESERVE = re.compile(r"reserv|\bbook\b", re.I)
+_CLOSE_DAYS = (
+    ("sun", "Sun"), ("mon", "Mon"), ("tue", "Tue"), ("wed", "Wed"),
+    ("thu", "Thu"), ("fri", "Fri"), ("sat", "Sat"),
+)
+_DOOR_SHORT = {
+    "please-dont-tell": "PDT",
+    "the-back-room": "Back Room",
+    "attaboy": "Attaboy",
+    "employees-only": "Employees Only",
+    "death-and-co": "Death & Co",
+}
+
+
+def _chip_html(status):
+    return {"likely": ' <span class="chip">1 source</span>',
+            "unconfirmed": ' <span class="chip">unconfirmed</span>'}.get(status or "", "")
+
+
+def _fact_day(fact):
+    day = ((fact or {}).get("checked") or "").strip()
+    return day if re.fullmatch(r"\d{4}-\d{2}-\d{2}", day) else ""
+
+
+def _recheck_day(venues):
+    days = []
+    for v in venues:
+        for key in ("getting_in", "hours", "price"):
+            day = _fact_day(v.get(key))
+            if day:
+                days.append(day)
+    return max(days) if days else ""
+
+
+def _door_label(value):
+    low = (value or "").lower()
+    for needle, label in _DOOR_MARKS:
+        if needle in low:
+            return label
+    return ""
+
+
+def _booking_label(value):
+    text = value or ""
+    walk = bool(_WALK_IN.search(text))
+    reserve = bool(_RESERVE.search(text))
+    if walk and reserve:
+        return "Walk-in and reservation"
+    if walk:
+        return "Walk-in"
+    if reserve:
+        return "Reservation"
+    return ""
+
+
+def _glance_pair(fact, reader):
+    """Shown text plus a chip status. No confirmed text becomes not published or unconfirmed."""
+    fact = fact or {}
+    value = (fact.get("value") or "").strip()
+    status = fact.get("status") or ""
+    if status not in ("confirmed", "likely"):
+        if value or status == "unconfirmed":
+            return "unconfirmed", ""
+        return "not published", ""
+    shown = reader(value)
+    if not shown:
+        return "not published", ""
+    return shown, ("likely" if status == "likely" else "")
+
+
+def _close_phrase(week):
+    import extras
+    groups = []
+    for key, label in _CLOSE_DAYS:
+        span = (week or {}).get(key)
+        token = None
+        if span and "-" in str(span):
+            token = str(span).split("-", 1)[1]
+        if groups and groups[-1][0] == token:
+            groups[-1][1].append(label)
+        else:
+            groups.append([token, [label]])
+    if len(groups) == 1 and groups[0][0]:
+        return extras._t(groups[0][0]) + " daily"
+    parts = []
+    for token, days in groups:
+        when = days[0] if len(days) == 1 else f"{days[0]}–{days[-1]}"
+        clock = "not published" if not token else extras._t(token)
+        parts.append(f"{clock} {when}")
+    return " · ".join(parts)
+
+
+def _door_cell(v):
+    return _glance_pair(v.get("getting_in"), _door_label)
+
+
+def _booking_cell(v):
+    return _glance_pair(v.get("getting_in"), _booking_label)
+
+
+def _closes_cell(v):
+    hours = v.get("hours") or {}
+    status = hours.get("status") or ""
+    week = hours.get("week") or {}
+    if status not in ("confirmed", "likely"):
+        if week or (hours.get("value") or "").strip() or status == "unconfirmed":
+            return "unconfirmed", ""
+        return "not published", ""
+    if hours.get("kind") != "fixed" or not week:
+        return "not published", ""
+    phrase = _close_phrase(week)
+    if not phrase:
+        return "not published", ""
+    return phrase, ("likely" if status == "likely" else "")
+
+
+def _price_cell(v):
+    def reader(value):
+        if re.search(r"aren['’]t published|not published|no price", value, re.I):
+            return ""
+        head = re.split(r"[;(]", value, maxsplit=1)[0].strip()
+        if "$" not in head and not re.search(r"\d", head):
+            return ""
+        return head
+    return _glance_pair(v.get("price"), reader)
+
+
+def _glance_table(venues, u):
+    rows = []
+    for v in venues:
+        door, door_st = _door_cell(v)
+        book, book_st = _booking_cell(v)
+        closes, close_st = _closes_cell(v)
+        price, price_st = _price_cell(v)
+        hood = (v.get("neighborhood") or "").strip() or "not published"
+        rows.append(
+            "<tr>"
+            f'<td data-label="Venue"><a href="{u("/venues/" + v["slug"] + ".html")}">{e(v["name"])}</a></td>'
+            f'<td data-label="Neighborhood">{e(hood)}</td>'
+            f'<td data-label="The door">{e(door)}{_chip_html(door_st)}</td>'
+            f'<td data-label="Booking">{e(book)}{_chip_html(book_st)}</td>'
+            f'<td data-label="Closes">{e(closes)}{_chip_html(close_st)}</td>'
+            f'<td data-label="Price">{e(price)}{_chip_html(price_st)}</td>'
+            "</tr>"
+        )
+    return (
+        '<h2 id="glance">At a glance</h2>'
+        '<p class="small">One row per room already on this page, read from its venue file. '
+        'Not published means that file has no confirmed fact. Unconfirmed means the sources do not settle it.</p>'
+        '<div class="scroll-x"><table class="compare door-compare"><thead><tr>'
+        "<th>Venue</th><th>Neighborhood</th><th>The door</th><th>Booking</th><th>Closes</th><th>Price</th>"
+        f"</tr></thead><tbody>{''.join(rows)}</tbody></table></div>"
+    )
+
+
+def _door_route(venues, u):
+    import present
+    stops = []
+    for v in venues:
+        label, _status = _door_cell(v)
+        letter = label[:1].upper() if label[:1].isalpha() else "–"
+        stops.append((
+            letter, label, _DOOR_SHORT.get(v["slug"], v["name"]),
+            u(f"/venues/{v['slug']}.html"),
+        ))
+    return present.route_stops(
+        stops, "Door types on this page", "doors", "The door route",
+        "Each stop is the door type in that room's checked getting-in line. "
+        "Not published means the venue page did not describe the door. This is not a walking map.",
+        "route is-doors",
+    )
+
+
+def _walkin_line(v):
+    gi = v.get("getting_in") or {}
+    val = (gi.get("value") or "").strip()
+    name = v["name"]
+    if gi.get("status") != "confirmed" or not val:
+        return f"{name} is unconfirmed."
+    if re.search(r"walk-in", val, re.I):
+        return f"{name} describes a walk-in."
+    if _WALK_IN.search(val):
+        return f"{name} says first-come, first-served for people without a reservation."
+    if _RESERVE.search(val):
+        return f"{name} says to reserve, and does not say walk-ins are welcome."
+    return f"{name} does not publish a walk-in line."
+
+
 def speakeasies(page, write, u, actions, H, vs):
     """Hidden-door facts copied from venue pages. No venue is called a speakeasy unless the door fact says so."""
     import present
     order = ("please-dont-tell", "the-back-room", "attaboy", "employees-only", "death-and-co")
     venues = _pick(vs, order)
     checked = _checked(venues)
+    recheck = _recheck_day(venues) or checked
     path = "/guides/nyc-speakeasies.html"
 
     def answer(v):
         # Hours sit on the poster facts. This line is the door, which is the guide's point.
         return _field(v, "getting_in", "value")
 
+    pdt = next(v for v in venues if v["slug"] == "please-dont-tell")
+    pdt_in = pdt.get("getting_in") or {}
+    pdt_how = (pdt_in.get("value") or "").strip()
+    if pdt_in.get("status") == "confirmed" and pdt_how:
+        pdt_faq = pdt_how
+    else:
+        pdt_faq = "The getting-in line is unconfirmed. Read the venue page before you go."
+    book_bits = []
+    close_bits = []
+    for v in venues:
+        label, _st = _booking_cell(v)
+        book_bits.append(f"{v['name']}: {label}")
+        text, _st = _closes_cell(v)
+        if text in ("unconfirmed", "not published"):
+            close_bits.append(f"{v['name']}: {text}")
+        else:
+            close_bits.append(f"{v['name']} closes {text}")
     book = affiliates.block(
         affiliates.SPEAKEASY_GUIDE, "nynightlife-nyc-speakeasies", "nyc-speakeasies", u,
         "Book a tour",
         "Viator search, separate from the bars above. " + affiliates.NOTE,
         heading_id="book")
     faqs = [
+        ("How do you get into PDT?", pdt_faq),
+        ("Which NYC speakeasies take walk-ins?",
+         "From the checked getting-in lines. " + " ".join(_walkin_line(v) for v in venues)),
         ("Which doors are actually hidden?",
-         "Three of the checked rooms describe a door that is not a normal street entrance. Please Don't Tell is entered through the phone booth inside Crif Dogs. The Back Room is entered through the Lower East Side Toy Company gate. Attaboy is the unmarked AB 134 buzzer. Employees Only and Death & Co are walk-in cocktail bars. Their pages do not describe a hidden door."),
+         "Please Don't Tell's site says you enter through the phone booth inside Crif Dogs. "
+         "The Back Room's site describes the entrance as a speakeasy through an alleyway. "
+         "Haute Living (2026-07-19) says that gate reads Lower East Side Toy Company. The venue page does not print that name, so it is one source. "
+         "Attaboy's Visit Us page does not describe the door. A 2020-01-16 NYC Tourism article says to ring a buzzer labeled AB 134, and that article also says there are no reservations, which the venue page no longer says. "
+         f"OpenTable did not load on {recheck}, so the AB 134 line stays unconfirmed. "
+         "Employees Only and Death & Co describe walk-in service. Their pages do not describe a hidden door."),
         ("Is Mr. Purple a speakeasy?",
          "No. Mr. Purple's checked type is rooftop bar. Its getting-in line names SpeakeasyGo as the events booking page. This site does not treat that ticketing link as a speakeasy. The rooftop guide has the door facts."),
         ("Do these bars take reservations?",
-         "It depends on the room, and the card copies the checked line. Please Don't Tell says to book on Resy. Attaboy takes limited reservations and is otherwise first-come at the buzzer. The Back Room says walk-ins are welcome and reservations run through the venue site. Employees Only's bar is walk-in. Death & Co says walk-ins are welcome, with limited reservations."),
+         "The booking column is the checked getting-in line, shortened. " + ". ".join(book_bits) + "."),
         ("What time do they close?",
-         "Each card copies the checked hours. Employees Only lists daily 6pm to 4am. State law still stops on-premises alcohol sales at 4am. Holiday hours can differ from the weekly hours. Confirm on the venue page before you go."),
+         ". ".join(close_bits) + ". Closes are read from checked weekly hours. State law still stops on-premises alcohol sales at 4am. Holiday hours can differ. Confirm on the venue page before you go."),
     ]
-    body = present.guide_hero("NYC speakeasies", f"Guide · checked {checked}", checked, present.place_chips(venues)) + f"""
-<p class="lede">Hidden doors we could check, then two walk-in cocktail bars on the same list. Mr. Purple is a rooftop, so it is not here. Nothing on this page is a ranking.</p>
-{present.answer_box("Three checked rooms publish a door that is not a normal street entrance: Please Don't Tell through the phone booth inside Crif Dogs, The Back Room through the Lower East Side Toy Company gate, and Attaboy at the unmarked AB 134 buzzer. Employees Only and Death & Co are walk-in cocktail bars on this page. Mr. Purple is a rooftop bar, so it is not listed here as a speakeasy. Checked " + checked + ".")}
-{present.jump_nav([("line", "The night"), ("doors", "The doors"), ("book", "Book a tour"), ("questions", "Questions"), ("sources", "Sources")])}
+    short = (
+        "Please Don't Tell is entered through the phone booth inside Crif Dogs, and its site says to book on Resy. "
+        "The Back Room describes the entrance as a speakeasy through an alleyway and takes walk-ins and reservations. "
+        "Attaboy takes limited reservations for parties of 6 and under and is otherwise first-come; its visit page does not describe the door. "
+        "Employees Only and Death & Co are walk-in cocktail bars. "
+        "Mr. Purple is a rooftop bar, so it is not listed here. "
+        f"Door and booking were rechecked {recheck}."
+    )
+    body = present.guide_hero("NYC speakeasies", f"Guide · doors rechecked {recheck}", checked, present.place_chips(venues)) + f"""
+<p class="lede">Hidden doors the venue sites still describe, then the walk-in cocktail bars on the same list. Mr. Purple is a rooftop, so it is not here. Nothing on this page is a ranking.</p>
+{present.answer_box(short)}
+{present.jump_nav([("glance", "At a glance"), ("doors", "Door route"), ("book", "Book a tour"), ("line", "The night"), ("rooms", "The rooms"), ("questions", "Questions"), ("sources", "Sources")])}
+{_glance_table(venues, u)}
+{_door_route(venues, u)}
+<p class="small">The Back Room alley is the venue's own description. Haute Living (2026-07-19) says the gate reads Lower East Side Toy Company.{_chip_html("likely")} Attaboy's visit page does not describe the door. The AB 134 buzzer line stays unconfirmed{_chip_html("unconfirmed")}: a 2020-01-16 NYC Tourism article still says it, and that article also says there are no reservations, which the venue no longer says. OpenTable did not load on {e(recheck)}. Please Don't Tell does not publish hours on its site, so that close stays unconfirmed.</p>
+{book}
 {present.route_html()}
-<h2 id="doors">The doors</h2>
+<h2 id="rooms">The rooms</h2>
 <p class="small">Getting in, then hours. Both lines are copied from the venue page. Dress, age, cover, and the source links stay on that page.</p>
 {_posters(H, venues, answer)}
 <p>Mr. Purple is a rooftop bar in the checked data, not a hidden-door room. It is on the <a href="{u('/guides/nyc-rooftop-bars.html')}">rooftop guide</a>. <a href="{u('/venues/mr-purple.html')}">Mr. Purple door facts</a>.</p>
 <p>The same checked set, for a different question: <a href="{u('/guides/nyc-dress-codes.html')}">dress codes</a>, <a href="{u('/guides/nyc-bar-closing-time.html')}">the 4am rule</a>, <a href="{u('/tonight/')}">tonight</a>, and <a href="{u('/this-weekend/')}">this weekend</a>.</p>
-{book}
 {present.faq_html(faqs)}
 <h2 id="sources">Sources</h2>
-<p class="small">Venue facts checked {checked}. Each venue page lists the links behind the lines above. We did not add a door, a price, or a ranking that those pages do not already state.</p>"""
+<p class="small">Door and booking rechecked {recheck} on each venue's own site, for the lines that site published. Please Don't Tell's hours stay on the earlier unconfirmed check because the official site still does not publish them. Attaboy's OpenTable page did not load, so the AB 134 door line was not confirmed. Other facts on the venue pages keep their earlier dates. We did not add a door, a price, or a ranking that those pages do not already state.</p>"""
     btns = (f'<a class="btn primary" href="#book">See tours</a>'
             f'<a class="btn quiet" href="{u("/guides/nyc-rooftop-bars.html")}">Rooftop bars</a>')
+    items = present.item_list(
+        "NYC speakeasies",
+        [(v["name"], f"/venues/{v['slug']}.html") for v in venues],
+    )
     _money_page(page, write, path,
                 "NYC speakeasies | NY Nightlife",
-                "NYC speakeasy doors we could check: Please Don't Tell, The Back Room, and Attaboy, plus the walk-in cocktail bars beside them.",
-                body + actions(btns, f"Affiliate links are labeled. Door facts checked {checked}."),
-                faqs, "NYC speakeasies", checked=checked)
+                "Please Don't Tell's phone booth, The Back Room's alley, and the walk-in lines beside them. Door and booking rechecked on the venue sites.",
+                body + actions(btns, f"Affiliate links are labeled. Door and booking rechecked {recheck}."),
+                faqs, "NYC speakeasies", checked=checked, extra_schema=[items])
     return path, checked
 
 
@@ -2042,8 +2286,9 @@ def guides_hub(page, write, u, vs):
     open_vs = [v for v in vs if v.get("status") != "closed"]
     dress_day = max((v.get("checked") or "2026-10-18") for v in open_vs)
     close_day = max(dress_day, extras.LAW_CHECKED)
-    speak_day = _checked(_pick(vs, (
-        "please-dont-tell", "the-back-room", "attaboy", "employees-only", "death-and-co")))
+    speak_vs = _pick(vs, (
+        "please-dont-tell", "the-back-room", "attaboy", "employees-only", "death-and-co"))
+    speak_day = max(_checked(speak_vs), _recheck_day(speak_vs) or "2026-10-18")
     roof_day = _checked(_pick(vs, (
         "230-fifth-rooftop", "harriets-rooftop", "le-bain", "magic-hour-rooftop", "mr-purple",
         "ophelia-lounge", "phd-rooftop-lounge", "somewhere-nowhere", "westlight")))
@@ -2075,7 +2320,7 @@ def guides_hub(page, write, u, vs):
          "Sales stop at 4am. Finish by 4:30.", close_day, "Checked", "4A",
          present.signal_line("music"), "/guides/nyc-bar-closing-time.html"),
         ("rooms", "t-speak", "art-slit", "Hidden", "Speakeasies",
-         "Phone booth, toy-company gate, AB 134.", speak_day, "Checked", "AB",
+         "Phone booth, an alley, and walk-in bars.", speak_day, "Checked", "AB",
          present.signal_line("theatre"), "/guides/nyc-speakeasies.html"),
         ("rooms", "t-roof", "art-sky", "Roof", "Rooftop bars",
          "Nine checked places with a roof. Not a ranking.", roof_day, "Checked", "RF",

@@ -41,16 +41,13 @@
   ]
  },
  "getting_in": {
-  "value": "Walk-ins always welcome and mostly first come, first served; limited reservations on SevenRooms; parties up to 8, no standing room, 2-hour limit. Door takes your number and texts when a seat opens.",
+  "value": "Walk-ins are always welcome. Limited reservations are available and the room is mostly first come, first served. Parties are up to 8, there is no standing room, and a visit is capped at 2 hours.",
   "status": "confirmed",
+  "checked": "2026-12-14",
   "sources": [
    {
-    "name": "Death & Co New York (official)",
+    "name": "Death & Co New York (checked 2026-12-14)",
     "url": "https://www.deathandcompany.com/location/death-co-new-york/"
-   },
-   {
-    "name": "Foursquare tips",
-    "url": "https://redirect.foursquare.com/deathco.5337860"
    }
   ],
   "booking_platform": "sevenrooms",
@@ -59,9 +56,10 @@
  "hours": {
   "value": "Sun–Wed 6pm–1am; Thu–Sat 6pm–2am",
   "status": "confirmed",
+  "checked": "2026-12-14",
   "sources": [
    {
-    "name": "Death & Co New York (official)",
+    "name": "Death & Co New York (checked 2026-12-14)",
     "url": "https://www.deathandcompany.com/location/death-co-new-york/"
    }
   ],
@@ -79,6 +77,7 @@
  "price": {
   "value": "Cocktails $18–26 (most $19–23); zero-proof $17–19; food $10–28",
   "status": "confirmed",
+  "checked": "2026-12-14",
   "sources": [
    {
     "name": "Death & Co New York menu (official)",

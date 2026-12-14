@@ -9,7 +9,7 @@
  "website": "https://www.backroomnyc.com/",
  "instagram": "@thebackroomnyc",
  "status": "open",
- "status_note": "Official site is current. It lists closures for private events on 10/21, 10/24 and 10/28–10/31, so check before Halloween week. Haute Living's July 2026 guide also lists it as operating.",
+ "status_note": "Official site is current. On 2026-12-14 the homepage listed closures for NYE (Play Marquee) and for 2026-12-15 (Play Marquee). Weekly hours are separate from those closures.",
  "dress": {
   "answer": "No hats, flip-flops, men's tanks or real fur",
   "detail": "The official site bans baseball hats, flip-flops, tank tops on men and real fur (faux fur, leather and suede are fine); Time Out repeats the same rules.",
@@ -54,16 +54,17 @@
   ]
  },
  "getting_in": {
-  "value": "Walk-ins welcome. Reserve through the venue site (taken until 11:30pm, Tue–Sun). Small-group reservations have a bar minimum, large groups need bottle service Fri–Sat, and bachelor/bachelorette parties aren't allowed. Enter through the 'Lower East Side Toy Company' gate.",
+  "value": "The venue describes the entrance as a speakeasy through an alleyway. Walk-ins are welcome. Reservations on the venue site are taken until 11:30pm, Tuesday through Sunday, and after 11:30pm it is walk-in. Monday jazz night asks for an RSVP. Smaller groups reserve with a bar minimum, large groups need bottle service on Friday and Saturday, and bachelor and bachelorette parties are not allowed.",
   "status": "confirmed",
+  "checked": "2026-12-14",
   "sources": [
    {
-    "name": "The Back Room official reservations page",
-    "url": "https://www.backroomnyc.com/reservations"
+    "name": "The Back Room official site (checked 2026-12-14)",
+    "url": "https://www.backroomnyc.com/"
    },
    {
-    "name": "Haute Living speakeasy guide (July 2026)",
-    "url": "https://hauteliving.com/2026/07/the-12-best-speakeasies-in-new-york-city-worth-the-visit/792535/"
+    "name": "The Back Room official reservations page (checked 2026-12-14)",
+    "url": "https://www.backroomnyc.com/reservations"
    }
   ],
   "booking_platform": "venue site",
@@ -72,14 +73,11 @@
  "hours": {
   "value": "Sun–Mon 6pm–1am; Tue–Thu 6pm–2am; Fri–Sat 6pm–3am",
   "status": "confirmed",
+  "checked": "2026-12-14",
   "sources": [
    {
-    "name": "The Back Room official site",
+    "name": "The Back Room official site (checked 2026-12-14)",
     "url": "https://www.backroomnyc.com/"
-   },
-   {
-    "name": "Time Out review (Sept 2025)",
-    "url": "https://www.timeout.com/newyork/bars/the-back-room"
    }
   ],
   "kind": "fixed",

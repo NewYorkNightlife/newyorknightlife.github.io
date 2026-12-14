@@ -807,6 +807,34 @@ p.eyebrow:has(.line-mark) {
   .route time { font-size: 10px; letter-spacing: .02em; }
   .route b { width: 20px; height: 20px; font-size: 10px; top: -38px; }
 }
+/* Door route on the speakeasy guide. Labels stay readable and the line scrolls. */
+.route.is-doors li { flex: 1 0 104px; min-width: 104px; }
+@media (max-width: 700px) {
+  .route.is-doors { padding-right: 0; }
+  .route.is-doors li { flex: 1 0 92px; min-width: 92px; font-size: 11px; }
+  .route.is-doors b { width: 22px; height: 22px; font-size: 11px; }
+}
+/* At-a-glance table. Dark field, neon edge. Phones stack into cards via table.compare. */
+table.door-compare {
+  background: #070b12;
+  border: 1px solid rgba(110, 168, 255, .4);
+  box-shadow: 0 0 0 1px rgba(255, 184, 107, .12), 0 12px 40px rgba(0, 0, 0, .35);
+}
+table.door-compare th {
+  color: #9ec2ff;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  font-size: 12px;
+}
+table.door-compare td a { color: var(--warm); }
+table.door-compare .chip { margin-left: 6px; }
+@media (max-width: 640px) {
+  table.door-compare tr {
+    background: #070b12;
+    border: 1px solid rgba(110, 168, 255, .45);
+    box-shadow: 0 0 18px rgba(110, 168, 255, .16);
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .lamp { display: none; }
   body { background-attachment: scroll; }

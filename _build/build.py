@@ -331,7 +331,9 @@ def fact(label, f, big=False, full=False):
     cls = "fact full" if full else "fact"
     dd = "big" if big and val and len(val) <= 8 else ""
     chip = STATUS_CHIP.get(st, "") if not (st == "unknown" and not val) else ""
-    return f'<div class="{cls}"><dt>{e(label)}</dt><dd class="{dd}">{shown}{chip}</dd></div>'
+    when = (f.get("checked") or "").strip()
+    dated = f' <span class="small">checked {e(when)}</span>' if re.fullmatch(r"\d{4}-\d{2}-\d{2}", when) else ""
+    return f'<div class="{cls}"><dt>{e(label)}</dt><dd class="{dd}">{shown}{chip}{dated}</dd></div>'
 
 
 def all_sources(v):

@@ -42,16 +42,13 @@
   ]
  },
  "getting_in": {
-  "value": "Bar and drinks are walk-in only, first come first served; dinner reservations 6–11pm on Resy or by phone; after 11pm no reservations. Expect lines at peak and late night",
+  "value": "The reservations page says entrance to the dining room is with a dinner reservation. Drinks and appetizers are walk-in, first come, first served. Dinner reservations run from 6pm to 11pm on Resy or by phone. After 11pm there are no reservations.",
   "status": "confirmed",
+  "checked": "2026-12-14",
   "sources": [
    {
-    "name": "Employees Only reservations page (official)",
+    "name": "Employees Only reservations page (checked 2026-12-14)",
     "url": "https://www.employeesonlynyc.com/reservations"
-   },
-   {
-    "name": "Time Out New York (2025)",
-    "url": "https://www.timeout.com/newyork/news/is-a-3am-cup-of-free-chicken-soup-worth-the-wait-at-nycs-most-iconic-speakeasy-worth-staying-out-for-080125"
    }
   ],
   "booking_platform": "resy",
@@ -60,14 +57,11 @@
  "hours": {
   "value": "Daily 6pm–4am (bar and indoor dining); kitchen full menu until 3am; outdoor dining 6–11pm",
   "status": "confirmed",
+  "checked": "2026-12-14",
   "sources": [
    {
-    "name": "Employees Only reservations page (official)",
+    "name": "Employees Only reservations page (checked 2026-12-14)",
     "url": "https://www.employeesonlynyc.com/reservations"
-   },
-   {
-    "name": "Time Out New York",
-    "url": "https://www.timeout.com/newyork/bars/employees-only"
    }
   ],
   "kind": "fixed",
