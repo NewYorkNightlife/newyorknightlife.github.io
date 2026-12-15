@@ -32,20 +32,44 @@ def _venue_cards(H, vs, slugs):
     return "".join(H["poster"](by[s], "") for s in slugs)
 
 
+def _offer(i, campaign, placement, photos, partner="viator"):
+    if partner == "klook":
+        o = affiliates.KLOOK_BY_ID[i]
+        href, sub = o["url"], affiliates._ksub(o)
+    else:
+        o = affiliates.BY_ID[i]
+        href, sub = affiliates.href(o, campaign), affiliates._sub(o)
+    slug, alt = photos[i]
+    return o, href, sub, slug, alt
+
+
 def _offer_posters(ids, campaign, placement, photos, partner="viator"):
     import present
     cards = []
     for i in ids:
-        if partner == "klook":
-            o = affiliates.KLOOK_BY_ID[i]
-            href, sub = o["url"], affiliates._ksub(o)
-        else:
-            o = affiliates.BY_ID[i]
-            href, sub = affiliates.href(o, campaign), affiliates._sub(o)
-        slug, alt = photos[i]
+        o, href, sub, slug, alt = _offer(i, campaign, placement, photos, partner)
         cards.append(present.sponsored_poster(
             href, o["title"], sub, o["go"], slug, alt, partner, placement, o["title"]))
     return "".join(cards)
+
+
+def _vibe_posters(specs, campaign, photos):
+    """specs: (tier, tone, offer id, placement, why, partner). Href and tracking stay on the offer."""
+    import present
+    cards = []
+    for tier, tone, i, placement, why, partner in specs:
+        o, href, sub, slug, alt = _offer(i, campaign, placement, photos, partner)
+        cards.append(present.vibe_card(
+            tier, tone, href, o["title"], sub, o["go"], slug, alt, partner, placement, o["title"], why))
+    return "".join(cards)
+
+
+def _night_stop(vs, u, slug, role):
+    """One stop from a venue already in the dataset. Neighborhood and borough are copied."""
+    v = next(item for item in vs if item["slug"] == slug)
+    hood, boro = (v.get("neighborhood") or "").strip(), (v.get("borough") or "").strip()
+    where = f"{hood} · {boro}" if hood and boro else (hood or boro)
+    return (role, v["name"], where, u(f"/venues/{slug}.html"), slug, "")
 
 
 def playbook(page, write, u, actions, fmt_date, pb, H, vs):
@@ -105,18 +129,24 @@ def playbook(page, write, u, actions, fmt_date, pb, H, vs):
         "sunset-dinner": (pb["slug"], HARBOR_ALT),
         "dinner-cruise": ("pier-16-seaport", PIER16_ALT),
         "sunset-cruise": ("circle-line-pier-83", PIER83_ALT),
+        "harbor-lights": ("circle-line-pier-83", PIER83_ALT),
     }
+    vibe = _vibe_posters((
+        ("Good", "good", "sunset-cruise", "bach",
+         "A sunset-cruise search, not a private boat.", "viator"),
+        ("Better", "better", "harbor-lights", "klook:bachelorette-night",
+         "Circle Line's evening Harbor Lights cruise.", "klook"),
+        ("Best", "best", "sunset-yacht", "bach",
+         "The small-yacht listing, separate from the checked prices.", "viator"),
+    ), "nynightlife-bach", photos)
     book = _offer_posters(
-        ("sunset-yacht", "sunset-dinner", "dinner-cruise", "sunset-cruise"),
+        ("sunset-dinner", "dinner-cruise"),
         "nynightlife-bach", "bach", photos)
-    book += _offer_posters(
-        affiliates.KLOOK_HARBOR, "nynightlife-bach", "klook:bachelorette-night",
-        {"harbor-lights": ("circle-line-pier-83", PIER83_ALT)}, partner="klook")
     faqs = faqs + [
         ("What changes if the group is 6 instead of 10?",
          "With 6 people the bus and yacht cost more per head, and the cruise price does not change. The cruise is a per-ticket price. The bus and the yacht are the whole booking divided by the group."),
         ("Which checked rooms book a group, and which turn a bachelorette away?",
-         "Beauty & Essex takes OpenTable parties up to 14, and 15 or more email the venue. It is closed Mondays. 230 Fifth takes reservations only for parties of 10 or more, and lists a cover of $15 on Friday and $20 on Saturday from 8pm. The Back Room's page says bachelor and bachelorette parties are not allowed."),
+         "Beauty & Essex takes OpenTable parties up to 14, and 15 or more email the venue. It is closed Mondays. 230 Fifth takes reservations only for parties of 10 or more, and lists a cover of $15 on Friday and $20 on Saturday from 8pm. The Back Room's page says bachelor and bachelorette parties are not allowed. The short route is dinner at Beauty & Essex, 230 Fifth, then Marquee."),
     ]
     if len(faqs) < 5 or len(faqs) > 6:
         raise SystemExit(f"bachelorette FAQ count {len(faqs)}")
@@ -126,6 +156,11 @@ def playbook(page, write, u, actions, fmt_date, pb, H, vs):
         "and a small yacht is $120–$170. Cruise plus party bus is about $130–$175 each. Listings were checked "
         f"{checked}. With 6 people the bus and yacht cost more per head, and the cruise price does not change.")
     media = H["picture"](pb["slug"], HARBOR_ALT, "100vw", eager=True)
+    quick = (
+        _night_stop(vs, u, "beauty-and-essex", "Dinner"),
+        _night_stop(vs, u, "230-fifth-rooftop", "Main event"),
+        _night_stop(vs, u, "marquee-new-york", "Late"),
+    )
     stops = (
         ("D", "Dinner", "Essex", u("/venues/beauty-and-essex.html")),
         ("R", "Rooftop", "230 Fifth", u("/venues/230-fifth-rooftop.html")),
@@ -153,9 +188,9 @@ def playbook(page, write, u, actions, fmt_date, pb, H, vs):
         "NYC bachelorette party ideas", f"Group of {pb['group']} · listing prices", pb["checked"],
         ["Pier 83", "Pier 36", "Lower East Side", "Chelsea"], media) + f"""
 <p class="credit">Photo: {credit}</p>
-{present.answer_box(short)}
+{present.sixty_block(present.answer_box(short), quick, "Bachelorette night in three stops")}
 {present.route_stops(stops, "Bachelorette night from dinner to late")}
-{present.jump_nav([("route", "Route"), ("stops", "Stops"), ("prices", "Prices"), ("tips", "Tips"), ("book", "Book"), ("questions", "Questions"), ("related", "Related"), ("sources", "Sources")])}
+{present.jump_nav([("sixty", "60 seconds"), ("route", "Route"), ("stops", "Stops"), ("prices", "Prices"), ("vibe", "Vibe"), ("tips", "Tips"), ("book", "Book"), ("questions", "Questions"), ("related", "Related"), ("sources", "Sources")])}
 <h2 id="stops">Stops on the route</h2>
 <p class="lede">Dinner, a rooftop that books parties of 10 or more, a bar, then a club. The cards repeat the door facts already on each venue page. They are not next door to each other, and the harbor cruise is a ticket, not one of these rooms.</p>
 <div class="vlist two posters">{cards}</div>
@@ -167,8 +202,9 @@ def playbook(page, write, u, actions, fmt_date, pb, H, vs):
 <h2 id="worked">How we worked it out</h2>
 <p>Cruise prices are per ticket. Bus and yacht prices are the whole booking divided by {pb['group']} people, before tip, tolls and fees unless noted. Listing prices change by date and season, so confirm the total before you pay.</p>
 <p>These prices are for a group of {pb['group']}. With 6 people the bus and yacht cost more per head, and the cruise price does not change.</p>
+{present.vibe_row(vibe)}
 {tips}
-{present.poster_row(book, "Book a cruise", "Viator and Klook listings, separate from the checked prices above. " + affiliates.NOTE, u("/affiliate-disclosure.html"), "book")}
+{present.poster_row(book, "Book a cruise", "More Viator listings, separate from the checked prices and the three cards above. " + affiliates.NOTE, u("/affiliate-disclosure.html"), "book")}
 {present.faq_html(faqs)}
 {related}
 <h2 id="sources">Sources</h2>
@@ -554,12 +590,20 @@ def plans_hub(page, write, u, H):
                             "Friday through Sunday, from the same feeds as Tonight.",
                             "See the weekend", "home", "An East Village sidewalk at night"),
     ))
+    quick = (
+        ("For 10", "Bachelorette", "Cruise, party bus, or yacht", u("/plans/bachelorette-night.html"),
+         "bachelorette-night", HARBOR_ALT),
+        ("Group", "Bachelor party", "Boat, comedy, or a checked club", u("/plans/bachelor-party.html"),
+         "marquee-new-york", "Marquee nightclub in New York"),
+        ("Harbor", "Boat party", "DJ cruise from Pier 83", u("/plans/nyc-boat-party.html"),
+         "circle-line-pier-83", PIER83_ALT),
+    )
     body = present.guide_hero(
         "Group Nights HQ", "Plans · New York", "2026-11-16",
         ["Bachelorette", "Bachelor", "Harbor", "Comedy"], media) + f"""
 <p class="credit">Photo: {credit}</p>
-{present.answer_box(short)}
-{present.jump_nav([("plans", "Plans"), ("weekend", "This weekend"), ("bach", "Bachelorette"), ("birthday", "Birthday"), ("cruises", "Cruises"), ("boat", "Boat party"), ("bachelor", "Bachelor party"), ("comedy", "Comedy"), ("book-ahead", "Book ahead"), ("questions", "Questions")])}
+{present.sixty_block(present.answer_box(short), quick, "Three group nights")}
+{present.jump_nav([("sixty", "60 seconds"), ("plans", "Plans"), ("weekend", "This weekend"), ("bach", "Bachelorette"), ("birthday", "Birthday"), ("cruises", "Cruises"), ("boat", "Boat party"), ("bachelor", "Bachelor party"), ("comedy", "Comedy"), ("book-ahead", "Book ahead"), ("questions", "Questions")])}
 <h2 id="plans">Pick a plan</h2>
 <div class="aff-row" id="weekend">{posters}</div>
 <p class="small">The same doors: <a id="bach" href="/plans/bachelorette-night.html">bachelorette prices</a>, <a id="birthday" href="/plans/birthday-night.html">birthday night</a>, <a id="cruises" href="/plans/nyc-dinner-cruises.html">dinner cruises</a>, <a id="boat" href="/plans/nyc-boat-party.html">boat party</a>, <a id="bachelor" href="/plans/bachelor-party.html">bachelor party</a>, <a id="comedy" href="/guides/nyc-comedy-clubs.html">comedy clubs</a>, and <a href="/this-weekend/">this weekend</a>.</p>
@@ -734,13 +778,19 @@ def bachelor_party(page, write, u, actions, H, vs):
         "comedy": ("comedy-cellar", "Comedy Cellar"),
         "sunset-cruise": ("circle-line-pier-83", PIER83_ALT),
         "night-tours": ("home", "An East Village sidewalk at night"),
+        "lion-king": ("home", "An East Village sidewalk at night"),
     }
+    vibe = _vibe_posters((
+        ("Good", "good", "comedy", "bachelor-party",
+         "A show is a simpler group plan than a club door.", "viator"),
+        ("Better", "better", "sunset-cruise", "bachelor-party",
+         "A harbor boat. We are not printing a ticket price.", "viator"),
+        ("Best", "best", "lion-king", "klook:bachelor-party",
+         "A Broadway ticket. The photo is not the show.", "klook"),
+    ), "nynightlife-bachelor-party", photos)
     book = _offer_posters(
-        ("sunset-cruise", "comedy", "bar-crawls", "night-tours"),
+        ("bar-crawls", "night-tours"),
         "nynightlife-bachelor-party", "bachelor-party", photos)
-    book += _offer_posters(
-        affiliates.KLOOK_SHOW, "nynightlife-bachelor-party", "klook:bachelor-party",
-        {"lion-king": ("home", "An East Village sidewalk at night")}, partner="klook")
     faqs = [
         ("What are NYC bachelor party ideas you actually checked?",
          "A harbor boat, a comedy club, or a nightclub that already has a fact page here. Circle Line's Sip 'N Groove is an 18+ DJ cruise. Comedy Cellar, Gotham Comedy Club, The Stand, and New York Comedy Club publish their rooms on their own sites. This page does not sell a package or a price."),
@@ -751,7 +801,7 @@ def bachelor_party(page, write, u, actions, H, vs):
         ("What should the group wear?",
          "City Cruises prints a casual dress code for its Signature Dinner Cruise. Circle Line's evening pages we checked do not print one. Clubs are different: use the dress-code table and the venue page before you go."),
         ("Where can the night go on land?",
-         "Employees Only takes dinner reservations from 6pm to 11pm, and the bar is open until 4am. Magic Hour is 21+ at night, with walk-ins at the bar and no cover listed. House of Yes is 21+ and says to dress to express. Marquee lists Wednesday, Friday, and Saturday, 11pm to 4am. Read the venue page before you promise the group a yes at the door."),
+         "Employees Only takes dinner reservations from 6pm to 11pm, and the bar is open until 4am. Magic Hour is 21+ at night, with walk-ins at the bar and no cover listed. House of Yes is 21+ and says to dress to express. Marquee lists Wednesday, Friday, and Saturday, 11pm to 4am. The short route is dinner at Employees Only, House of Yes, then Marquee. Read the venue page before you promise the group a yes at the door."),
         ("Will every bar take a bachelor party?",
          "No. The Back Room's checked page says bachelor and bachelorette parties are not allowed. The rooms on this route do not print that ban. They still set their own door rules."),
     ]
@@ -769,6 +819,11 @@ def bachelor_party(page, write, u, actions, H, vs):
         "Sip 'N Groove is Circle Line's 18+ DJ cruise from Pier 83. Comedy Cellar, Gotham, The Stand, and "
         "New York Comedy Club publish their own rooms. Covers and dress codes stay on the venue pages. "
         f"Checked {MONEY_CHECKED}.")
+    quick = (
+        _night_stop(vs, u, "employees-only", "Dinner"),
+        _night_stop(vs, u, "house-of-yes", "Main event"),
+        _night_stop(vs, u, "marquee-new-york", "Late"),
+    )
     stops = (
         ("D", "Dinner", "Employees Only", u("/venues/employees-only.html")),
         ("B", "Bar", "Magic Hour", u("/venues/magic-hour-rooftop.html")),
@@ -795,9 +850,9 @@ def bachelor_party(page, write, u, actions, H, vs):
     body = present.guide_hero("NYC bachelor party ideas", "Guide · group night", MONEY_CHECKED,
                               ["Pier 83", "West Village", "Times Square", "Chelsea"], media) + f"""
 <p class="credit">Photo: {credit}</p>
-{present.answer_box(short)}
+{present.sixty_block(present.answer_box(short), quick, "Bachelor night in three stops")}
 {present.route_stops(stops, "Bachelor night from dinner to late")}
-{present.jump_nav([("route", "Route"), ("stops", "Stops"), ("water", "On the water"), ("comedy", "Comedy"), ("tips", "Tips"), ("book", "Book"), ("questions", "Questions"), ("related", "Related"), ("sources", "Sources")])}
+{present.jump_nav([("sixty", "60 seconds"), ("route", "Route"), ("stops", "Stops"), ("water", "On the water"), ("comedy", "Comedy"), ("vibe", "Vibe"), ("tips", "Tips"), ("book", "Book"), ("questions", "Questions"), ("related", "Related"), ("sources", "Sources")])}
 <h2 id="stops">Stops on the route</h2>
 <p class="lede">Dinner, a rooftop bar, a club, then late. These rooms are not a walking route, and they are not a ranking. The boat and the comedy rooms are the other plans we could verify. They are linked below, because they are not venue pages on this site.</p>
 <div class="vlist two posters">{cards}</div>
@@ -805,8 +860,9 @@ def bachelor_party(page, write, u, actions, H, vs):
 <p>Sip 'N Groove is Circle Line's 18+ DJ cruise from Pier 83, and City Cruises runs a 2.5-hour dinner with a DJ from Pier 61. Read <a href="{u('/plans/nyc-boat-party.html')}">NYC boat party</a> and <a href="{u('/plans/nyc-dinner-cruises.html')}">dinner and sunset cruises</a>. We are not printing a ticket price.</p>
 <h2 id="comedy">Comedy</h2>
 <p>A show is a simpler group plan than a club door. Addresses, Comedy Cellar's published prices, and any comedy row in the events feed are on <a href="{u('/guides/nyc-comedy-clubs.html')}">NYC comedy clubs</a>.</p>
+{present.vibe_row(vibe)}
 {tips}
-{present.poster_row(book, "Book a piece of the night", "Viator listings and a Klook ticket for The Lion King, separate from the checked pages above. The sidewalk photo is not the show and not a tour. " + affiliates.NOTE, u("/affiliate-disclosure.html"), "book")}
+{present.poster_row(book, "Book a piece of the night", "More Viator listings, separate from the checked pages and the three cards above. The sidewalk photo is not a tour. " + affiliates.NOTE, u("/affiliate-disclosure.html"), "book")}
 {present.faq_html(faqs)}
 {related}
 <h2 id="sources">Sources</h2>

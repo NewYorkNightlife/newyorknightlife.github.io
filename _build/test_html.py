@@ -396,7 +396,7 @@ def main():
             fail(f"{rel} short answer is {count} words")
         if 'class="route"' not in text and rel != "plans/index.html":
             fail(f"{rel} missing the route line")
-        posters = text.count('class="aff-poster"')
+        posters = len(re.findall(r'class="[^"]*\baff-poster\b', text))
         if rel == "plans/index.html":
             if posters < 4:
                 fail(f"{rel} has {posters} plan posters")
@@ -414,6 +414,47 @@ def main():
                 fail(f"{rel} hero image is not prioritized")
         if 'loading="lazy"' not in text:
             fail(f"{rel} missing lazy images")
+        if rel in ("plans/bachelorette-night.html", "plans/bachelor-party.html", "plans/index.html"):
+            if "Plan it in 60 seconds" not in text or 'class="sixty-line"' not in text:
+                fail(f"{rel} missing the 60-second route")
+            if text.count('class="sixty-card"') != 3:
+                fail(f"{rel} 60-second route is not 3 stops")
+            if 'loading="lazy"' not in text.split('class="sixty-line"', 1)[-1][:4000]:
+                fail(f"{rel} 60-second photos are not lazy")
+        if rel in ("plans/bachelorette-night.html", "plans/bachelor-party.html"):
+            if "Pick your vibe" not in text or text.count("vibe-card") != 3:
+                fail(f"{rel} missing the vibe row")
+            for tier in ("Good", "Better", "Best"):
+                if f'class="tier">{tier}<' not in text:
+                    fail(f"{rel} missing the {tier} card")
+            visible_q = [html.unescape(q) for q in re.findall(
+                r'<details class="qa"[^>]*>\s*<summary>(.*?)</summary>', text, re.S)]
+            schema_q = []
+            for raw in re.findall(r'<script type="application/ld\+json">(.*?)</script>', text, re.S):
+                try:
+                    data = json.loads(raw)
+                except json.JSONDecodeError as ex:
+                    fail(f"{rel} FAQ JSON-LD {ex}")
+                    continue
+                if isinstance(data, dict) and data.get("@type") == "FAQPage":
+                    schema_q = [q.get("name") for q in data.get("mainEntity") or []]
+                    for q in data.get("mainEntity") or []:
+                        if q.get("@type") != "Question" or not (q.get("acceptedAnswer") or {}).get("text"):
+                            fail(f"{rel} FAQ item is not a Question with an answer")
+            if visible_q != schema_q:
+                fail(f"{rel} FAQPage does not match the visible questions")
+        if rel == "plans/bachelorette-night.html":
+            for needle in ("campaign=nynightlife-bach", 'data-placement="bach"',
+                           'data-placement="klook:bachelorette-night"', 'data-partner="viator"',
+                           'data-partner="klook"', 'data-track="'):
+                if needle not in text:
+                    fail(f"{rel} lost affiliate tracking {needle}")
+        if rel == "plans/bachelor-party.html":
+            for needle in ("campaign=nynightlife-bachelor-party", 'data-placement="bachelor-party"',
+                           'data-placement="klook:bachelor-party"', 'data-partner="viator"',
+                           'data-partner="klook"'):
+                if needle not in text:
+                    fail(f"{rel} lost affiliate tracking {needle}")
     bday = (ROOT / "plans" / "birthday-night.html").read_text(encoding="utf-8")
     for needle in (
         "ItemList", "FAQPage", "BreadcrumbList",
