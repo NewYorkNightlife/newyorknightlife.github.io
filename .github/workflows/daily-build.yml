@@ -9,18 +9,20 @@
 # between runs. The Pages artifact below ships whatever is in audio/nyla.
 #
 # The visible New York night on / and /tonight/ is computed in the browser
-# from data/events.json (js/tonight.js). The baked HTML is only the no-JS
-# fallback for the night of the build. GitHub's cron is often late or skipped
-# (on 2026-11-18 the 09:17 and 14:41 UTC runs never started; the last build
-# was 04:18Z, which is 23:18 in New York). More crons would not keep the date
-# current. These two schedules, plus a run after each successful Live data
-# job, only refresh the week snapshot. Overlapping production runs queue on
-# one group and each run rewrites the events snapshot in place.
+# from data/events.json (js/tonight.js). The baked HTML is the no-JS
+# fallback, and crawlers read that date. 14:05 UTC is 9:05am EST (10:05am EDT),
+# so a mid-morning run dates /tonight/ for the New York morning. GitHub's cron
+# is often late or skipped (on 2026-11-18 the 09:17 and 14:41 UTC runs never
+# started). The 09:17 and 14:41 schedules stay. These three schedules, plus a
+# run after each successful Live data job, refresh the week snapshot.
+# Overlapping production runs queue on one group and each run rewrites the
+# events snapshot in place.
 name: Daily build
 
 on:
   schedule:
     - cron: "17 9 * * *"
+    - cron: "5 14 * * *"
     - cron: "41 14 * * *"
   workflow_dispatch:
   workflow_run:

@@ -1158,6 +1158,64 @@ def sponsored_poster(href, title, sub, cta, photo, alt, partner, placement, trac
     )
 
 
+def sixty_block(answer_html, stops, label):
+    """Answer-first plan: the short answer, then three stops already on this site.
+
+    Each stop is (role, name, where, href, photo, alt). Photos are licensed files.
+    `where` is a neighborhood or a line already printed on the page. No new facts.
+    """
+    if len(stops) != 3:
+        raise SystemExit(f"sixty route wants 3 stops, got {len(stops)}")
+    items = []
+    for n, (role, name, where, href, photo, alt) in enumerate(stops, 1):
+        shot = poster_shot(photo, alt, "(min-width: 900px) 380px, 78vw")
+        if not shot:
+            raise SystemExit(f"sixty stop missing photo {photo}")
+        items.append(
+            f'<li><a class="sixty-card" href="{e(href)}">'
+            f'<span class="shot">{shot}</span>'
+            f'<span class="panel"><b aria-hidden="true">{n}</b>'
+            f'<span class="role">{e(role)}</span>'
+            f'<span class="t">{e(name)}</span>'
+            f'<span class="where">{e(where)}</span></span></a></li>'
+        )
+    return (
+        '<section class="sixty" id="sixty">'
+        '<div class="sixty-panel">'
+        '<p class="sixty-kicker">Plan it in 60 seconds</p>'
+        f'{answer_html}'
+        '</div>'
+        f'<ol class="sixty-line" aria-label="{e(label)}">{"".join(items)}</ol>'
+        '</section>'
+    )
+
+
+def vibe_card(tier, tone, href, title, sub, cta, photo, alt, partner, placement, track, why):
+    """One good/better/best card. Same affiliate href and data attributes as the book row."""
+    shot = poster_shot(photo, alt)
+    if not shot:
+        raise SystemExit(f"vibe card missing photo {photo}")
+    return (
+        f'<a class="aff-poster vibe-card is-{e(tone)}" href="{e(href)}" rel="sponsored nofollow noopener" target="_blank" '
+        f'data-partner="{e(partner)}" data-placement="{e(placement)}" data-track="{e(track)}">'
+        f'<span class="shot">{shot}</span>'
+        f'<span class="panel"><span class="tier">{e(tier)}</span>'
+        f'<span class="chip">Sponsored</span>'
+        f'<span class="t">{e(title)}</span><span class="sub">{e(sub)}</span>'
+        f'<span class="why">{e(why)}</span>'
+        f'<span class="go">{e(cta)} →</span></span></a>'
+    )
+
+
+def vibe_row(cards):
+    """Three existing listings. The tier is a reading order, not a new ranking of rooms."""
+    return (
+        '<section class="vibe" id="vibe"><h2>Pick your vibe</h2>'
+        '<p class="small">Good, better, and best are three listings already on this page. Not a ranking of rooms.</p>'
+        f'<div class="vibe-row">{cards}</div></section>'
+    )
+
+
 def poster_row(cards, heading, note, disclosure_href, heading_id=None):
     hid = f' id="{e(heading_id)}"' if heading_id else ""
     h = f"<h2{hid}>{e(heading)}</h2>" if heading else ""
