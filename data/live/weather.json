@@ -1,12 +1,12 @@
 {
- "end": "2026-12-14T06:00:00-05:00",
- "fetched": "2026-12-14T05:03:52+00:00",
- "issued": "2026-12-14T00:02:51+00:00",
- "period": "Tonight",
- "rain_pct": 2,
- "short": "Mostly Cloudy",
+ "end": "2026-12-16T06:00:00-05:00",
+ "fetched": "2026-12-15T11:25:05+00:00",
+ "issued": "2026-12-15T07:47:53+00:00",
+ "period": "Tuesday Night",
+ "rain_pct": 96,
+ "short": "Showers And Thunderstorms",
  "source": "National Weather Service (weather.gov)",
- "start": "2026-12-13T19:00:00-05:00",
- "temp_f": 48,
- "wind": "3 to 8 mph SE"
+ "start": "2026-12-15T18:00:00-05:00",
+ "temp_f": 43,
+ "wind": "10 mph W"
 }
