@@ -242,6 +242,7 @@ def inputs_for(path: str) -> list:
         "/guides/free-things-to-do-nyc-at-night.html": ("_build/pages.py", "free_at_night", False),
         "/plans/nyc-dinner-cruises.html": ("_build/pages.py", "cruise_guide", False),
         "/plans/nyc-boat-party.html": ("_build/pages.py", "boat_party", False),
+        "/plans/nyc-night-tours.html": ("_build/pages.py", "night_tours", False),
         "/plans/bachelor-party.html": ("_build/pages.py", "bachelor_party", False),
         "/plans/birthday-night.html": ("_build/pages.py", "birthday_night", False),
         "/plans/": ("_build/pages.py", "plans_hub", False),

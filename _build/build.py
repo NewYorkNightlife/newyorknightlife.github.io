@@ -1021,6 +1021,7 @@ def write_meta(live_day):
         "- [Bachelorette night](https://nynightlife.com/plans/bachelorette-night.html): NYC bachelorette party ideas for 10. Cruise, party bus, or yacht, priced per person from listings checked October 18, 2026. The route links venue pages\n"
         "- [NYC dinner and sunset cruises](https://nynightlife.com/plans/nyc-dinner-cruises.html): piers and timing we could verify. No dinner-cruise price\n"
         "- [NYC boat party](https://nynightlife.com/plans/nyc-boat-party.html): the 18+ DJ cruise and the dinner boat\n"
+        "- [NYC night tours](https://nynightlife.com/plans/nyc-night-tours.html): an observation deck, Harbor Lights from Pier 83, then comedy or a night-tour search. No invented price or schedule\n"
         "- [Bachelor party](https://nynightlife.com/plans/bachelor-party.html): NYC bachelor party ideas. A boat, a comedy room, or a checked club. No package price\n"
         "- [Birthday night](https://nynightlife.com/plans/birthday-night.html): NYC birthday party ideas for adults. A dinner cruise, a comedy room, a speakeasy crawl, or a rooftop and a club. No package price\n"
         "- [How we check](https://nynightlife.com/how-we-check.html): confirmed, one source, unconfirmed, and not found\n"
@@ -1058,6 +1059,7 @@ def write_meta(live_day):
         ("Bachelorette night", "https://nynightlife.com/plans/bachelorette-night.html"),
         ("NYC dinner and sunset cruises", "https://nynightlife.com/plans/nyc-dinner-cruises.html"),
         ("NYC boat party", "https://nynightlife.com/plans/nyc-boat-party.html"),
+        ("NYC night tours", "https://nynightlife.com/plans/nyc-night-tours.html"),
         ("Bachelor party", "https://nynightlife.com/plans/bachelor-party.html"),
         ("Birthday night", "https://nynightlife.com/plans/birthday-night.html"),
         ("How we check", "https://nynightlife.com/how-we-check.html"),

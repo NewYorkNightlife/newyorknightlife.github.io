@@ -21,6 +21,7 @@ Each venue page repeats only the facts checked for that place. Guides and plans 
 - [Bachelorette night](https://nynightlife.com/plans/bachelorette-night.html)
 - [NYC dinner and sunset cruises](https://nynightlife.com/plans/nyc-dinner-cruises.html)
 - [NYC boat party](https://nynightlife.com/plans/nyc-boat-party.html)
+- [NYC night tours](https://nynightlife.com/plans/nyc-night-tours.html)
 - [Bachelor party](https://nynightlife.com/plans/bachelor-party.html)
 - [Birthday night](https://nynightlife.com/plans/birthday-night.html)
 - [How we check](https://nynightlife.com/how-we-check.html)

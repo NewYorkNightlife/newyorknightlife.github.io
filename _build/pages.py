@@ -507,7 +507,7 @@ def cruise_guide(page, write, u, actions, fmt_date, H):
 <p>Circle Line publishes three evening cruises. Checked on the operator's pages, Nov 11, 2026.</p>
 <div class="vlist two posters">{sailings}</div>
 <p>Circle Line says Harbor Lights and Statue at Sunset can work for families comfortable with an evening departure. Sip 'N Groove is 18 and older. Those three pages do not publish a dress code. Harbor Lights has open-air decks, so bring a layer for that sailing.</p>
-<p>On Oct 18, 2026 we checked two public sunset and harbor tickets, Circle Line Harbor Lights and the Grande Mariner DJ sunset cruise from Pier 36 (21+), at about $48–$55 a person. That number is from those listings on that date. It is not a dinner-cruise price. The same check is on <a href="{u('/plans/bachelorette-night.html')}">Bachelorette Night for 10</a>. The party cruise and the dinner boat are on <a href="{u('/plans/nyc-boat-party.html')}">NYC boat party</a>.</p>
+<p>On Oct 18, 2026 we checked two public sunset and harbor tickets, Circle Line Harbor Lights and the Grande Mariner DJ sunset cruise from Pier 36 (21+), at about $48–$55 a person. That number is from those listings on that date. It is not a dinner-cruise price. The same check is on <a href="{u('/plans/bachelorette-night.html')}">Bachelorette Night for 10</a>. The party cruise and the dinner boat are on <a href="{u('/plans/nyc-boat-party.html')}">NYC boat party</a>. A night that pairs an observation deck with this harbor is on <a href="{u('/plans/nyc-night-tours.html')}">NYC night tours</a>.</p>
 <h2 id="dinner">Dinner cruises</h2>
 <p>A dinner cruise is a different ticket from a sightseeing cruise that happens to sell drinks. NYC Tourism lists City Cruises Signature Dining at Pier 61, Chelsea Piers, West 23rd Street and 12th Avenue, and marks that listing wheelchair accessible. The tourism page does not say how long the cruise runs or what to wear.</p>
 <p>Other dinner boats leave from other piers and set their own dress codes. Read the listing for the boat you book. We are not publishing a dinner-cruise price.</p>
@@ -554,7 +554,7 @@ def plans_hub(page, write, u, H):
         ("Where do the cruises leave from?",
          "The dinner and sunset cruise guide covers piers and timing. It was checked Nov 11, 2026, and it does not publish a dinner-cruise price."),
         ("What else is on this page?",
-         "A birthday night page, a boat party page, and a bachelor party page. The boat and bachelor pages were checked Nov 16, 2026. Comedy clubs are the rooms the clubs publish."),
+         "A birthday night page, a boat party page, a bachelor party page, and a night tours page. The boat and bachelor pages were checked Nov 16, 2026. Comedy clubs are the rooms the clubs publish. The night tours page links an observation deck, Harbor Lights, and a night-tour search. It does not print a package price."),
         ("Is there a birthday or bachelor package price?",
          "No. The birthday page and the bachelor page do not publish a package price. The only per-person split is Bachelorette Night for a group of 10."),
         ("Which checked room turns a bachelor or bachelorette party away?",
@@ -562,7 +562,7 @@ def plans_hub(page, write, u, H):
     ]
     short = _require_words(
         "plans hub",
-        "Group Nights HQ is checked pages for a birthday night, a bachelorette night, a bachelor night, a boat party, and harbor cruises. "
+        "Group Nights HQ is checked pages for a birthday night, a bachelorette night, a bachelor night, a boat party, harbor cruises, and night tours. "
         "The bachelorette split is for 10 people, from listings checked Oct 18, 2026. The boat and bachelor pages were "
         "checked Nov 16, 2026. None of these pages invents a package price.")
     credit = f'<a href="{e(HOME_PHOTO["page"])}" rel="noopener">{e(HOME_PHOTO["credit"])}</a> · {e(HOME_PHOTO["license"])}'
@@ -580,6 +580,10 @@ def plans_hub(page, write, u, H):
         present.plan_poster("/plans/nyc-boat-party.html", "Boat party",
                             "DJ cruise, sunset sail, and the dinner boat. Checked Nov 16, 2026.",
                             "Read", "circle-line-pier-83", PIER83_ALT),
+        present.plan_poster("/plans/nyc-night-tours.html", "Night tours",
+                            "Observation deck, Harbor Lights, then a tour search. No package price.",
+                            "See the route", "rockefeller-tree",
+                            "The Rockefeller Center Christmas tree at night on December 2, 2023. Not the observation deck."),
         present.plan_poster("/plans/nyc-dinner-cruises.html", "Dinner cruises",
                             "Piers and timing we could verify. Checked Nov 11, 2026.",
                             "Read", "pier-16-seaport", PIER16_ALT),
@@ -603,16 +607,16 @@ def plans_hub(page, write, u, H):
         ["Bachelorette", "Bachelor", "Harbor", "Comedy"], media) + f"""
 <p class="credit">Photo: {credit}</p>
 {present.sixty_block(present.answer_box(short), quick, "Three group nights")}
-{present.jump_nav([("sixty", "60 seconds"), ("plans", "Plans"), ("weekend", "This weekend"), ("bach", "Bachelorette"), ("birthday", "Birthday"), ("cruises", "Cruises"), ("boat", "Boat party"), ("bachelor", "Bachelor party"), ("comedy", "Comedy"), ("book-ahead", "Book ahead"), ("questions", "Questions")])}
+{present.jump_nav([("sixty", "60 seconds"), ("plans", "Plans"), ("weekend", "This weekend"), ("bach", "Bachelorette"), ("birthday", "Birthday"), ("cruises", "Cruises"), ("boat", "Boat party"), ("tours", "Night tours"), ("bachelor", "Bachelor party"), ("comedy", "Comedy"), ("book-ahead", "Book ahead"), ("questions", "Questions")])}
 <h2 id="plans">Pick a plan</h2>
 <div class="aff-row" id="weekend">{posters}</div>
-<p class="small">The same doors: <a id="bach" href="/plans/bachelorette-night.html">bachelorette prices</a>, <a id="birthday" href="/plans/birthday-night.html">birthday night</a>, <a id="cruises" href="/plans/nyc-dinner-cruises.html">dinner cruises</a>, <a id="boat" href="/plans/nyc-boat-party.html">boat party</a>, <a id="bachelor" href="/plans/bachelor-party.html">bachelor party</a>, <a id="comedy" href="/guides/nyc-comedy-clubs.html">comedy clubs</a>, and <a href="/this-weekend/">this weekend</a>.</p>
+<p class="small">The same doors: <a id="bach" href="/plans/bachelorette-night.html">bachelorette prices</a>, <a id="birthday" href="/plans/birthday-night.html">birthday night</a>, <a id="cruises" href="/plans/nyc-dinner-cruises.html">dinner cruises</a>, <a id="boat" href="/plans/nyc-boat-party.html">boat party</a>, <a id="tours" href="/plans/nyc-night-tours.html">night tours</a>, <a id="bachelor" href="/plans/bachelor-party.html">bachelor party</a>, <a id="comedy" href="/guides/nyc-comedy-clubs.html">comedy clubs</a>, and <a href="/this-weekend/">this weekend</a>.</p>
 """ + affiliates.klook_block(
         affiliates.KLOOK_AHEAD, "klook:plans", u, "Book ahead",
         "Klook listings for a New York visit, separate from the guides above. " + affiliates.NOTE,
         heading_id="book-ahead") + present.faq_html(faqs)
     write("/plans/index.html", page("NYC Group Nights HQ | NY Nightlife",
-                                    "Group nights in NYC: birthday ideas, bachelorette prices for 10, a bachelor night, a boat party, and dinner cruises. Only checked facts.",
+                                    "Group nights in NYC: birthday ideas, bachelorette prices for 10, a bachelor night, a boat party, dinner cruises, and night tours. Only checked facts.",
                                     "/plans/", body, [
                                         {"@context": "https://schema.org", "@type": "WebPage",
                                          "name": "NYC Group Nights HQ", "url": SITE + "/plans/",
@@ -741,7 +745,7 @@ def boat_party(page, write, u, actions, H, vs):
 <p>Statue at Sunset is about 90 minutes from Pier 16 at the South Street Seaport, with music and drinks and no narration. Its departure is the one Circle Line moves to stay near sunset. The schedule lists it as limited in winter, about 4:00–5:30pm off-peak, about 6:00–7:00pm in the shoulder, and about 7:30pm at peak.</p>
 <p>The same comparison says Harbor Lights and Statue at Sunset can work for families who are fine with an evening departure. Sip 'N Groove is 18 and older. None of those three write a dress code.</p>
 <p>A Holiday Harbor Lights cruise is listed on the Harbor Lights page for November 27, 2026 through January 3, 2027. That is a separate sailing from the regular Harbor Lights cruise.</p>
-<p>Public sunset tickets we priced on October 18, 2026, and the piers we had already written up, are on <a href="{u('/plans/nyc-dinner-cruises.html')}">NYC dinner and sunset cruises</a> and <a href="{u('/plans/bachelorette-night.html')}">Bachelorette Night for 10</a>. A bachelor group using the same boats is on <a href="{u('/plans/bachelor-party.html')}">bachelor party ideas</a>. A birthday group using the same boats is on <a href="{u('/plans/birthday-night.html')}">birthday night ideas</a>.</p>
+<p>Public sunset tickets we priced on October 18, 2026, and the piers we had already written up, are on <a href="{u('/plans/nyc-dinner-cruises.html')}">NYC dinner and sunset cruises</a> and <a href="{u('/plans/bachelorette-night.html')}">Bachelorette Night for 10</a>. A bachelor group using the same boats is on <a href="{u('/plans/bachelor-party.html')}">bachelor party ideas</a>. A birthday group using the same boats is on <a href="{u('/plans/birthday-night.html')}">birthday night ideas</a>. A route that starts at an observation deck, takes this harbor cruise, and ends at a comedy room or a night-tour search is on <a href="{u('/plans/nyc-night-tours.html')}">NYC night tours</a>.</p>
 <h2 id="dinner">Dinner cruise</h2>
 <p>City Cruises' Signature Dinner Cruise page says the sailing is 2.5 hours from Pier 61, Chelsea Piers, West 23rd Street and 12th Avenue, New York, NY. Boarding is 30 minutes before the start. The page lists a dinner buffet, a live DJ, alcoholic drinks for sale, a casual dress code, a table for the party, and an open-air rooftop lounge. Children are welcome and infants under three cruise free. The page shows a starting price that changes with the date, so this guide does not print a number.</p>
 <h2 id="land">If the night continues on land</h2>
@@ -2062,7 +2066,7 @@ def free_at_night(page, write, u, actions, H, rows, now, fetched):
 <p><a href="{BRYANT_RINK}" rel="nofollow noopener">The rink page</a> lists skate admission as free. From November 19 through January 3 the rink is open until midnight. <a href="{BRYANT_LODGE}" rel="nofollow noopener">The Lodge</a> has last call at 11pm in that stretch. Rental prices are not copied here. The holiday guide has the shops and the other markets, which are not this list.</p>
 <div class="vlist two posters">{bryant}</div>
 <h2 id="tree">The tree, from the street</h2>
-<p>The <a href="{ROCK_TREE}" rel="nofollow noopener">tree page</a> says the tree stays up through mid-January 2027. The <a href="{ROCK_LIGHTING}" rel="nofollow noopener">ceremony page</a> said December 2 had no public ticket. This guide does not add plaza hours after that night. A paid observation-deck ticket is the Klook card below, not a free stop. December hours we could verify for bars are on <a href="{u('/guides/nyc-holiday-nights.html')}">holiday nights 2026</a>.</p>
+<p>The <a href="{ROCK_TREE}" rel="nofollow noopener">tree page</a> says the tree stays up through mid-January 2027. The <a href="{ROCK_LIGHTING}" rel="nofollow noopener">ceremony page</a> said December 2 had no public ticket. This guide does not add plaza hours after that night. A paid observation-deck ticket is the Klook card below, not a free stop. December hours we could verify for bars are on <a href="{u('/guides/nyc-holiday-nights.html')}">holiday nights 2026</a>. A paid route that pairs that deck, Harbor Lights, and a night-tour search is on <a href="{u('/plans/nyc-night-tours.html')}">NYC night tours</a>. It is not one of the free stops.</p>
 <div class="vlist two posters">{tree}</div>
 {live}
 {pay}
@@ -2278,7 +2282,7 @@ def beyond_the_bar(page, write, u, actions, H):
 <ol class="route" aria-label="Nights that are not a bar">{route}</ol>
 <div class="aff-row">{board}</div>
 <article class="tip" id="games"><span class="chip">Karaoke, arcades, bowling</span><p>This site has not checked a karaoke room, an arcade, or a bowling alley, so none is recommended here. If the events feed lists one that has not ended, it shows in the picks below.</p></article>
-<p class="small">Same doors: <a href="{u('/plans/nyc-boat-party.html')}">boat party</a>, <a href="{u('/guides/under-21-nyc-bars-clubs.html')}">under 21</a>, <a href="{u('/guides/free-things-to-do-nyc-at-night.html')}">free at night</a>, <a href="{u('/tonight/')}">tonight</a>, and <a href="{u('/this-weekend/')}">this weekend</a>.</p>
+<p class="small">Same doors: <a href="{u('/plans/nyc-night-tours.html')}">night tours</a>, <a href="{u('/plans/nyc-boat-party.html')}">boat party</a>, <a href="{u('/guides/under-21-nyc-bars-clubs.html')}">under 21</a>, <a href="{u('/guides/free-things-to-do-nyc-at-night.html')}">free at night</a>, <a href="{u('/tonight/')}">tonight</a>, and <a href="{u('/this-weekend/')}">this weekend</a>.</p>
 </section>
 {picks}
 {book}
@@ -2286,6 +2290,7 @@ def beyond_the_bar(page, write, u, actions, H):
 {present.faq_html(faqs)}
 {present.related_links([
     ("Comedy clubs", u("/guides/nyc-comedy-clubs.html")),
+    ("Night tours", u("/plans/nyc-night-tours.html")),
     ("Dinner cruises", u("/plans/nyc-dinner-cruises.html")),
     ("Boat party", u("/plans/nyc-boat-party.html")),
     ("Holiday nights", u("/guides/nyc-holiday-nights.html")),
@@ -2307,6 +2312,7 @@ def beyond_the_bar(page, write, u, actions, H):
             ("Jazz and live music", "/venues/public-records.html"),
             ("Immersive nights", "/venues/house-of-yes.html"),
             ("Harbor and skyline cruises", "/plans/nyc-dinner-cruises.html"),
+            ("NYC night tours", "/plans/nyc-night-tours.html"),
             ("Boat party", "/plans/nyc-boat-party.html"),
             ("December lights and skating", "/guides/nyc-holiday-nights.html"),
             ("Free at night", "/guides/free-things-to-do-nyc-at-night.html"),
@@ -2488,6 +2494,144 @@ def guides_hub(page, write, u, vs):
     return path, FREE_CHECKED
 
 
+TREE_ALT = "The Rockefeller Center Christmas tree at night on December 2, 2023. Not the observation deck."
+SAKS_ALT = "Saks Fifth Avenue holiday light show. The photo is the 2020 show, not this year's."
+NIGHT_TOURS_CAMPAIGN = "nynightlife-night-tours"
+
+
+def night_tours(page, write, u, actions, H):
+    """Night tours after dark. Links are existing Viator searches and Klook portal URLs.
+
+    No new product id, price, rating, duration, or schedule. Harbor and deck facts
+    stay the ones already written on the boat and holiday pages.
+    """
+    import present
+    path = "/plans/nyc-night-tours.html"
+    photos = {
+        "night-tours": ("home", "An East Village sidewalk at night. Not a tour."),
+        "holiday-lights-bus": ("saks-light-show", SAKS_ALT),
+        "bar-crawls": ("employees-only", "Employees Only"),
+        "rooftop-speakeasy": ("230-fifth-rooftop", "230 Fifth Rooftop"),
+        "comedy": ("comedy-cellar", "The Comedy Cellar building"),
+        "sunset-cruise": ("pier-16-seaport", PIER16_ALT),
+        "harbor-lights": ("circle-line-pier-83", PIER83_ALT),
+        "top-of-the-rock": ("rockefeller-tree", TREE_ALT),
+    }
+    vibe = _vibe_posters((
+        ("Good", "good", "night-tours", "night-tours",
+         "A Viator search for New York City night tours. Not one named bus, walk, or flight.", "viator"),
+        ("Better", "better", "harbor-lights", "klook:night-tours",
+         "Circle Line's evening Harbor Lights cruise.", "klook"),
+        ("Best", "best", "top-of-the-rock", "klook:night-tours",
+         "An observation-deck ticket. The photo is the 2023 tree, not the deck.", "klook"),
+    ), NIGHT_TOURS_CAMPAIGN, photos)
+    book = _offer_posters(
+        ("night-tours", "holiday-lights-bus", "bar-crawls", "rooftop-speakeasy", "comedy", "sunset-cruise"),
+        NIGHT_TOURS_CAMPAIGN, "night-tours", photos)
+    book += _offer_posters(
+        ("harbor-lights", "top-of-the-rock"),
+        NIGHT_TOURS_CAMPAIGN, "klook:night-tours", photos, partner="klook")
+    faqs = [
+        ("What is a simple way to see New York after dark?",
+         "Start at an observation deck, then Circle Line's Harbor Lights cruise from Pier 83, then a comedy room or the NYC night tours search. Harbor Lights is a two-hour sightseeing cruise from Pier 83. The holiday guide's tree page lists Holiday Top of the Rock timed admission from $49, and it says to check back for visiting hours beyond the December 2, 2026 ceremony. This page does not add a clock time for the deck."),
+        ("Where do Harbor Lights and Top of the Rock book from this page?",
+         "Harbor Lights is the Klook listing for Circle Line's evening cruise. Top of the Rock is the Klook observation-deck listing. The other cards are Viator searches, plus the holiday lights bus already in our catalog. This page does not copy a price or an hour from the Klook cards."),
+        ("Do you list a night bus, a ghost walk, a helicopter flight, or the Brooklyn Bridge?",
+         "Not as a separate checked product. The NYC night tours card is a Viator search. Use it for a night bus, a ghost walk, a helicopter flight, or the Brooklyn Bridge. The holiday lights bus card is the NYC holiday lights tour, not a year-round night-bus timetable. Read the listing before you pay. This page does not print a price or a schedule for those."),
+        ("What time does Harbor Lights leave?",
+         "Circle Line's schedule lists Harbor Lights at 7pm in off-peak, shoulder, and peak seasons, and at 5pm in the winter season it dates January 5 to March 5. Its comparison page instead says 6pm from January through March. Check the operator's calendar. The boat party page has the sources. Checked 2026-11-16."),
+        ("Can you do this night without drinking?",
+         "A comedy ticket and a sightseeing cruise do not require you to drink. Harbor Lights has a full bar on board, and alcohol service in New York is 21 and over. The under-21 guide lists which checked rooms let some people under 21 in. This page does not certify any tour as dry."),
+        ("What can you do after dark without paying for a tour?",
+         "The free-at-night guide covers the Staten Island Ferry, the Dyker Heights lights walk, and Bryant Park skate admission. Those are not tickets on this page. A paid deck, cruise, or tour search is a different booking."),
+    ]
+    if len(faqs) < 5 or len(faqs) > 6:
+        raise SystemExit(f"night tours FAQ count {len(faqs)}")
+    short = _require_words(
+        "night tours",
+        "Start with an observation deck, then Circle Line Harbor Lights from Pier 83, then a comedy room or the NYC night tours search. "
+        "Use that search for a night bus, a ghost walk, a helicopter flight, or the Brooklyn Bridge. "
+        "This page names no product, price, or schedule for those.")
+    credit = f'<a href="{e(HARBOR_PHOTO["page"])}" rel="noopener">{e(HARBOR_PHOTO["credit"])}</a> · {e(HARBOR_PHOTO["license"])}'
+    media = H["picture"]("bachelorette-night", HARBOR_ALT, "100vw", eager=True)
+    quick = (
+        ("Deck", "Observation deck", "Rockefeller Center", u("/guides/nyc-holiday-nights.html") + "#tree",
+         "rockefeller-tree", TREE_ALT),
+        ("Cruise", "Harbor Lights", "Pier 83", u("/plans/nyc-boat-party.html"),
+         "circle-line-pier-83", PIER83_ALT),
+        ("Late", "Comedy clubs", "Or a night-tour search", u("/guides/nyc-comedy-clubs.html"),
+         "comedy-cellar", "The Comedy Cellar building"),
+    )
+    stops = (
+        ("D", "Deck", "Tree page", u("/guides/nyc-holiday-nights.html") + "#tree"),
+        ("H", "Harbor", "Pier 83", u("/plans/nyc-boat-party.html")),
+        ("L", "Late", "Comedy", u("/guides/nyc-comedy-clubs.html")),
+    )
+    tips = present.tip_row((
+        ("Route",
+         "Deck, then Harbor Lights from Pier 83, then a comedy room or the night-tours search. These stops are not next door to each other, and this is not a walking map."),
+        ("Cost",
+         "This page does not print a tour price. The holiday guide quotes Holiday Top of the Rock from $49 on the tree page. Harbor Lights groups of 15 or more can ask Circle Line for special pricing. That rate is not printed."),
+        ("Booking",
+         "Book Harbor Lights and Top of the Rock on the labeled cards. Night buses, ghost walks, helicopter flights, and the Brooklyn Bridge are not separate products here. Read the listing the search opens."),
+    ))
+    related = present.related_links((
+        ("Boat party", u("/plans/nyc-boat-party.html")),
+        ("Dinner cruises", u("/plans/nyc-dinner-cruises.html")),
+        ("Free at night", u("/guides/free-things-to-do-nyc-at-night.html")),
+        ("Comedy clubs", u("/guides/nyc-comedy-clubs.html")),
+        ("Holiday nights", u("/guides/nyc-holiday-nights.html")),
+        ("Beyond the bar", u("/beyond-the-bar/")),
+        ("Under 21", u("/guides/under-21-nyc-bars-clubs.html")),
+        ("Group nights", u("/plans/")),
+    ))
+    body = present.guide_hero(
+        "NYC night tours", "After dark · not a ranking", "2026-12-16",
+        ["Rockefeller Center", "Pier 83", "Comedy", "Harbor"], media) + f"""
+<p class="credit">Photo: {credit}. Lower Manhattan at sunset from the harbor. Not a tour bus, and not the observation deck.</p>
+{present.sixty_block(present.answer_box(short), quick, "Night tours in three stops")}
+{present.route_stops(stops, "Night tours from the deck to late", note="A route line, not a walking map. Each stop is a page on this site.")}
+{present.jump_nav([("sixty", "60 seconds"), ("route", "Route"), ("stops", "Stops"), ("vibe", "Vibe"), ("tips", "Tips"), ("book", "Book"), ("questions", "Questions"), ("related", "Related"), ("sources", "Sources")])}
+<h2 id="stops">Three stops</h2>
+<p class="lede">An observation deck, Harbor Lights, then comedy or a night-tour search. These are not next door to each other, and this is not a ranking. The third stop is comedy clubs, or a night-tour search. The tree photo is the 2023 Rockefeller Center Christmas tree, not the observation deck. The pier photo is Pier 83. The comedy photo is the Comedy Cellar building.</p>
+<p>Harbor Lights facts are on <a href="{u('/plans/nyc-boat-party.html')}">NYC boat party</a>. Piers for the other evening boats are on <a href="{u('/plans/nyc-dinner-cruises.html')}">dinner and sunset cruises</a>. The tree page's deck ticket is on <a href="{u('/guides/nyc-holiday-nights.html')}#tree">holiday nights</a>. A night that does not need a ticket is on <a href="{u('/guides/free-things-to-do-nyc-at-night.html')}">free things to do in NYC at night</a>.</p>
+{present.vibe_row(vibe)}
+{tips}
+{present.poster_row(book, "Night tour options", "Viator searches for night tours, bar crawls, a rooftop or speakeasy tour, comedy, and a sunset cruise, plus the holiday lights bus already in the catalog, and Klook listings for Harbor Lights and Top of the Rock. Night buses, ghost walks, helicopter flights, and the Brooklyn Bridge are not separate products on this page. Use the NYC night tours search for those. The holiday lights card is that bus tour, not a year-round night-bus timetable. The sidewalk photo is not a tour. The tree photo is the 2023 Rockefeller Center Christmas tree, not the deck. The pier photo is Pier 83. The Saks photo is the 2020 light show, not the bus. The Comedy Cellar photo is the building. " + affiliates.NOTE, u("/affiliate-disclosure.html"), "book")}
+{present.faq_html(faqs)}
+{related}
+<h2 id="sources">Sources</h2>
+<p class="small">Checked 2026-11-16. That date is the Harbor Lights check on the boat party page. The tree page was opened on 2026-11-25. This page adds no price or clock time of its own.</p>
+<ol class="sources">
+<li>Circle Line Harbor Lights: <a href="https://www.circleline.com/sightseeing-cruises/harbor-lights" rel="nofollow noopener">Harbor Lights cruise</a></li>
+<li>Circle Line evening cruises: <a href="https://www.circleline.com/about/nyc-cruise-guide/NYC-Sunset-and-Night-Cruises-Compared" rel="nofollow noopener">Sunset and night cruises compared</a></li>
+<li>Circle Line schedule: <a href="https://www.circleline.com/schedule" rel="nofollow noopener">2026 cruise schedule</a></li>
+<li>Rockefeller Center, the tree: <a href="{ROCK_TREE}" rel="nofollow noopener">rockefellercenter.com/christmas-tree</a></li>
+<li>Boat write-up: <a href="{u('/plans/nyc-boat-party.html')}">NYC boat party</a></li>
+<li>Comedy rooms: <a href="{u('/guides/nyc-comedy-clubs.html')}">NYC comedy clubs</a></li>
+</ol>"""
+    btns = (f'<a class="btn primary" href="#book">See night tours</a>'
+            f'<a class="btn quiet" href="{u("/plans/nyc-boat-party.html")}">Boat party</a>')
+    disclose = "Affiliate links are labeled. We did not invent a tour price or a schedule. Harbor Lights facts checked 2026-11-16."
+    _money_page(
+        page, write, path,
+        "NYC Night Tours After Dark | NY Nightlife",
+        "See New York after dark: an observation deck, Harbor Lights from Pier 83, then comedy or a night-tour search. No invented price or schedule.",
+        body + actions(btns, disclose), faqs,
+        "NYC night tours after dark",
+        body_class="tall-bar plan-night",
+        extra_schema=[present.item_list("NYC night tours", [
+            ("Observation deck", "/guides/nyc-holiday-nights.html#tree"),
+            ("Harbor Lights", "/plans/nyc-boat-party.html"),
+            ("Comedy clubs", "/guides/nyc-comedy-clubs.html"),
+            ("Night tour options", path + "#book"),
+            ("Free at night", "/guides/free-things-to-do-nyc-at-night.html"),
+            ("Dinner cruises", "/plans/nyc-dinner-cruises.html"),
+            ("Beyond the bar", "/beyond-the-bar/"),
+        ])])
+    return path, "2026-12-16"
+
+
 def build(page, write, u, actions, fmt_date, vs, H):
     for f in sorted((ROOT / "data" / "playbooks").glob("*.json")):
         playbook(page, write, u, actions, fmt_date, json.loads(f.read_text(encoding="utf-8")), H, vs)
@@ -2495,6 +2639,7 @@ def build(page, write, u, actions, fmt_date, vs, H):
     boat = boat_party(page, write, u, actions, H, vs)
     bachelor = bachelor_party(page, write, u, actions, H, vs)
     birthday = birthday_night(page, write, u, actions, H, vs)
+    tours = night_tours(page, write, u, actions, H)
     comedy = comedy_clubs(page, write, u, actions, H, vs)
     speak = speakeasies(page, write, u, actions, H, vs)
     roofs = rooftop_bars(page, write, u, actions, H, vs)
@@ -2506,5 +2651,5 @@ def build(page, write, u, actions, fmt_date, vs, H):
     trust_pages(page, write, u)
     beyond = beyond_the_bar(page, write, u, actions, H)
     guides = guides_hub(page, write, u, vs)
-    return [cruise, boat, bachelor, birthday, comedy, speak, roofs, nye, holiday, beyond, guides,
+    return [cruise, boat, bachelor, birthday, tours, comedy, speak, roofs, nye, holiday, beyond, guides,
             ("/plans/", MONEY_CHECKED), ("/image-credits.html", "2026-11-11")]

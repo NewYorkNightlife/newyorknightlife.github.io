@@ -16,6 +16,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 MONEY = {
     "/plans/nyc-boat-party.html": "NYC boat party and sunset cruise | NY Nightlife",
+    "/plans/nyc-night-tours.html": "NYC Night Tours After Dark | NY Nightlife",
     "/plans/bachelor-party.html": "NYC Bachelor Party Ideas 2026 | NY Nightlife",
     "/plans/birthday-night.html": "NYC Birthday Party Ideas 2026 | NY Nightlife",
     "/guides/nyc-comedy-clubs.html": "NYC comedy clubs | NY Nightlife",
@@ -100,6 +101,12 @@ def main():
     # hubs that should point at the new pages
     for hub, needle in (
         ("plans/index.html", "/plans/nyc-boat-party.html"),
+        ("plans/index.html", "/plans/nyc-night-tours.html"),
+        ("beyond-the-bar/index.html", "/plans/nyc-night-tours.html"),
+        ("index.html", "/plans/nyc-night-tours.html"),
+        ("plans/nyc-boat-party.html", "/plans/nyc-night-tours.html"),
+        ("plans/nyc-dinner-cruises.html", "/plans/nyc-night-tours.html"),
+        ("guides/free-things-to-do-nyc-at-night.html", "/plans/nyc-night-tours.html"),
         ("plans/index.html", "/plans/bachelor-party.html"),
         ("plans/index.html", "/plans/birthday-night.html"),
         ("index.html", "/plans/birthday-night.html"),
@@ -455,6 +462,59 @@ def main():
                            'data-partner="klook"'):
                 if needle not in text:
                     fail(f"{rel} lost affiliate tracking {needle}")
+    tours = (ROOT / "plans" / "nyc-night-tours.html").read_text(encoding="utf-8")
+    tours_visible = re.search(
+        r'<aside class="short-answer"[^>]*>\s*<p class="label">Short answer</p><p>(.*?)</p>',
+        tours, re.S)
+    tours_plain = html.unescape(tours_visible.group(1)) if tours_visible else ""
+    if not 40 <= len(tours_plain.split()) <= 60:
+        fail(f"night tours short answer is {len(tours_plain.split())} words")
+    if "Plan it in 60 seconds" not in tours or tours.count('class="sixty-card"') != 3:
+        fail("night tours missing the 3-stop 60-second route")
+    if "Pick your vibe" not in tours or tours.count("vibe-card") != 3:
+        fail("night tours missing the vibe row")
+    for tier in ("Good", "Better", "Best"):
+        if f'class="tier">{tier}<' not in tours:
+            fail(f"night tours missing the {tier} card")
+    book = tours.split('id="book"', 1)[-1].split('id="questions"', 1)[0]
+    book_posters = book.count('class="aff-poster"')
+    if not 6 <= book_posters <= 8:
+        fail(f"night tours book strip has {book_posters} posters")
+    for needle in (
+        "ItemList", "FAQPage", "BreadcrumbList",
+        "campaign=nynightlife-night-tours", "pid=P00330813", "mcid=42383",
+        "aff_adid=1599974", "aff_adid=1599975", "aid=145278",
+        'data-placement="night-tours"', 'data-placement="klook:night-tours"',
+        'data-partner="viator"', 'data-partner="klook"', 'data-track="',
+        'rel="sponsored nofollow noopener"', "Affiliate disclosure.",
+        'class="route"', 'class="fresh"', "Updated <time datetime=",
+        'loading="lazy"', 'loading="eager"', 'fetchpriority="high"',
+    ):
+        if needle not in tours:
+            fail(f"night tours missing {needle}")
+    if tours.count("<details class=\"qa\"") < 5 or tours.count("<details class=\"qa\"") > 6:
+        fail(f"night tours FAQ count {tours.count('<details class=\"qa\"')}")
+    if "4.9" in tours or "$86" in tours:
+        fail("night tours copied a Viator rating or yacht price")
+    if "is-poster" in tours:
+        fail("night tours drew a poster fallback")
+    lazy_imgs = re.findall(r"<img\b[^>]*>", tours)
+    if not lazy_imgs:
+        fail("night tours has no images")
+    for img in lazy_imgs:
+        if "width=" not in img or "height=" not in img or "loading=" not in img:
+            fail(f"night tours image missing width, height, or loading: {img[:120]}")
+    visible_q = [html.unescape(q) for q in re.findall(
+        r'<details class="qa"[^>]*>\s*<summary>(.*?)</summary>', tours, re.S)]
+    schema_q = []
+    for raw in re.findall(r'<script type="application/ld\+json">(.*?)</script>', tours, re.S):
+        data = json.loads(raw)
+        if isinstance(data, dict) and data.get("@type") == "FAQPage":
+            schema_q = [q.get("name") for q in data.get("mainEntity") or []]
+        if isinstance(data, dict) and data.get("@type") == "ItemList" and not data.get("itemListElement"):
+            fail("night tours ItemList is empty")
+    if visible_q != schema_q:
+        fail("night tours FAQPage does not match the visible questions")
     bday = (ROOT / "plans" / "birthday-night.html").read_text(encoding="utf-8")
     for needle in (
         "ItemList", "FAQPage", "BreadcrumbList",
@@ -662,6 +722,7 @@ def main():
         "https://nynightlife.com/plans/bachelorette-night.html",
         "https://nynightlife.com/plans/birthday-night.html",
         "https://nynightlife.com/plans/nyc-dinner-cruises.html",
+        "https://nynightlife.com/plans/nyc-night-tours.html",
         "https://nynightlife.com/llms-full.txt",
         "https://nynightlife.com/beyond-the-bar/",
         "https://nynightlife.com/guides/free-things-to-do-nyc-at-night.html",

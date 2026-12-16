@@ -1,6 +1,6 @@
 {
  "schema": 3,
- "generated": "2026-12-15T12:48:25-05:00",
+ "generated": "2026-12-16T12:46:25-05:00",
  "feed_fetched_at": "2026-11-10T21:40:29-05:00",
  "venues": [
   {
@@ -1348,6 +1348,15 @@
    "url": "plans/nyc-dinner-cruises.html",
    "group": null,
    "blurb": "Sunset, dinner, and New Year's Eve cruises in NYC: piers and timing we could verify, plus Viator listings. Checked Nov 11, 2026.",
+   "options": [],
+   "combo": null
+  },
+  {
+   "slug": "nyc-night-tours",
+   "title": "NYC Night Tours After Dark",
+   "url": "plans/nyc-night-tours.html",
+   "group": null,
+   "blurb": "See New York after dark: an observation deck, Harbor Lights from Pier 83, then comedy or a night-tour search. No invented price or schedule.",
    "options": [],
    "combo": null
   }
