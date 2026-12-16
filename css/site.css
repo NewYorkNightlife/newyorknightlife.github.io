@@ -2458,12 +2458,13 @@ body.beyond-page .tip { margin-top: 14px; }
   .sig-tile { height: auto; scroll-snap-align: none; }
   .signal-rail.is-beyond {
     grid-template-columns: 1.45fr 1fr 1fr;
-    grid-template-rows: 268px 236px 210px 196px;
+    grid-template-rows: 268px 236px 210px 196px 196px;
     grid-template-areas:
       "hub comedy speak"
       "hub roofs cruise"
       "holiday holiday nye"
-      "weekend dress close";
+      "weekend dress close"
+      "tours tours tours";
   }
   .signal-rail.is-group {
     grid-template-columns: 1.35fr 1fr 1fr;
@@ -2482,6 +2483,7 @@ body.beyond-page .tip { margin-top: 14px; }
   .is-beyond .t-weekend { grid-area: weekend; }
   .is-beyond .t-dress { grid-area: dress; }
   .is-beyond .t-close { grid-area: close; }
+  .is-beyond .t-tours { grid-area: tours; }
   .is-group .t-hub { grid-area: hub; }
   .is-group .t-birthday { grid-area: birthday; }
   .is-group .t-bach { grid-area: bach; }

@@ -154,6 +154,7 @@ def main():
         "guides/nyc-new-years-eve.html": affiliates.KLOOK_AHEAD,
         "plans/nyc-dinner-cruises.html": affiliates.KLOOK_HARBOR,
         "plans/nyc-boat-party.html": affiliates.KLOOK_HARBOR,
+        "plans/nyc-night-tours.html": ("harbor-lights", "top-of-the-rock", "harbor-lights", "top-of-the-rock"),
         "plans/bachelor-party.html": affiliates.KLOOK_SHOW,
         "plans/bachelorette-night.html": affiliates.KLOOK_HARBOR,
         "plans/birthday-night.html": affiliates.KLOOK_HARBOR,

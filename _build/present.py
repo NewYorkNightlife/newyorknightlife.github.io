@@ -1076,6 +1076,10 @@ def signal_section_beyond(u, venues_n):
          "title": "Dinner and sunset cruises", "hook": "Piers and timing we could verify", "cta": "Read →",
          "photo": "pier-16-seaport", "line": signal_line("cruise"), "pos": "50% 45%",
          "alt": "Pier 16 at the South Street Seaport."},
+        {"slot": "t-tours", "href": u("/plans/nyc-night-tours.html"), "chip": "After dark",
+         "title": "NYC night tours", "hook": "Deck, Harbor Lights, then a search", "cta": "See the route →",
+         "photo": "bachelorette-night", "line": signal_line("cruise"), "pos": "50% 42%",
+         "alt": "Lower Manhattan skyline at sunset from New York Harbor"},
         {"slot": "t-holiday", "href": u("/guides/nyc-holiday-nights.html"), "chip": "December",
          "title": "Holiday nights 2026", "hook": "Winter villages, bars after dark", "cta": "Read →",
          "photo": "rockefeller-tree", "line": signal_line("festival"), "pos": "50% 30%",
@@ -1105,7 +1109,7 @@ def signal_section_beyond(u, venues_n):
         '<h2>Beyond the bar</h2>'
         f'<p class="lede">{e(lede)}</p>'
         f'{signal_rail(tiles, "beyond")}'
-        f'<p class="small">Free after dark: <a href="{u("/guides/free-things-to-do-nyc-at-night.html")}">free things to do in NYC at night</a>.</p>'
+        f'<p class="small">Free after dark: <a href="{u("/guides/free-things-to-do-nyc-at-night.html")}">free things to do in NYC at night</a>. After dark for a fee: <a href="{u("/plans/nyc-night-tours.html")}">NYC night tours</a>.</p>'
         '</section>'
     )
 
