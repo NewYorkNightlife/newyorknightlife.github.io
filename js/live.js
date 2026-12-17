@@ -1,5 +1,5 @@
 /* NY Nightlife "tonight" data: open tonight (from checked weekly hours), NWS weather,
-   nightlife headlines and new liquor licenses. Fills #tonight-box (home) and #tonight (Tonight page).
+   nightlife headlines and new liquor licenses. Fills #tonight on the Tonight page.
    Data comes from /data/venues.json (build) and the live-data branch (scheduled job, see _build/live.py).
    Everything from outside is inserted as text, never as HTML. */
 (function () {
@@ -7,8 +7,8 @@
   var SRC = (document.currentScript && document.currentScript.src) || '';
   var ROOT = /js\/live\.js/.test(SRC) ? SRC.replace(/js\/live\.js.*$/, '') : '/';
   function R(p) { return ROOT + String(p).replace(/^\//, ''); }
-  var box = document.getElementById('tonight-box'), full = document.getElementById('tonight');
-  if (!box && !full) return;
+  var full = document.getElementById('tonight');
+  if (!full) return;
 
   var DAYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
   var DAYNAME = { sun: 'Sunday', mon: 'Monday', tue: 'Tuesday', wed: 'Wednesday', thu: 'Thursday', fri: 'Friday', sat: 'Saturday' };
@@ -144,15 +144,6 @@
       var venues = (r[0] && r[0].venues) || [];
       if (!venues.length) return;
       var t = openTonight(venues), w = weatherLine(r[1]);
-      if (box) {
-        box.textContent = '';
-        box.appendChild(el('h2', null, 'Tonight in NYC'));
-        if (w) box.appendChild(w);
-        var ul = el('ul', 'clean tonight-list');
-        t.open.slice(0, 5).forEach(function (o) { ul.appendChild(venueRow(o)); });
-        if (t.open.length) { box.appendChild(el('p', null, 'Latest open tonight (' + DAYNAME[t.day] + '), from our checked hours:')); box.appendChild(ul); }
-        box.appendChild(link(R('tonight/'), 'Everything open tonight, headlines and new licenses →'));
-      }
       if (full) {
         full.textContent = '';
         if (w) full.appendChild(w);

@@ -561,10 +561,23 @@ def main():
         fail("home missing the beyond-the-bar link")
     if 'class="signal-rail is-beyond"' not in home or 'class="signal-rail is-group"' not in home:
         fail("home signal rails missing")
-    if home.count('class="sig-tile') < 15:
+    group = home.find("<h2>Group nights</h2>")
+    guides = home.find("<h2>Guides</h2>")
+    book = home.find('id="book"')
+    if not (beyond < group < guides < book):
+        fail("home sections are out of order")
+    if home.count('class="sig-tile') != 9:
         fail(f"home signal tiles {home.count('class=\"sig-tile')}")
-    posters = home[beyond:home.find('id="tonight-box"')]
-    if posters.count('loading="lazy"') < 15 or posters.count('width="') < 15:
+    if 'id="tonight-box"' in home or "<h2>Most asked about</h2>" in home or "<h2>Why trust this</h2>" in home:
+        fail("removed homepage section came back")
+    if "<h2>Book ahead</h2>" in home or home.count("<h2>Book a night out</h2>") != 1:
+        fail("homepage affiliate strips were not merged")
+    if "campaign=nynightlife-home" not in home or 'data-placement="home"' not in home or 'data-partner="viator"' not in home:
+        fail("home lost the Viator block")
+    if 'data-placement="klook:home"' not in home or "affiliate.klook.com" not in home or 'data-partner="klook"' not in home:
+        fail("home lost the Klook block")
+    posters = home[beyond:guides]
+    if posters.count('loading="lazy"') < 9 or posters.count('width="') < 9:
         fail("signal tiles missing lazy images with dimensions")
     if re.search(r'<img[^>]+src="https?://', posters):
         fail("signal tiles hotlinked an image")

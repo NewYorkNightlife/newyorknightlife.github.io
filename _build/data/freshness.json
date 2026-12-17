@@ -2,7 +2,7 @@
  "version": 1,
  "pages": {
   "/": {
-   "hash": "3daaa7303e321884ea8b88d4c23a7eb284adcda2b7fa95291f4e61e944087f69",
+   "hash": "b99cb6e3bae37e9489f02f84ddadc2f9e88bf0379181f12a8642d3e07d29da3e",
    "lastmod": "2026-12-17"
   },
   "/about.html": {
@@ -102,7 +102,7 @@
    "lastmod": "2026-12-16"
   },
   "/privacy.html": {
-   "hash": "f690984b0ece0da6bc6a89d1e0ee795c148fb242bb29f7f6f5eae1d02e88586d",
+   "hash": "1cbc0dc1b778ea9d38a38d6399c99ecca1f2b7c951813fd1704472f520b406e5",
    "lastmod": "2026-12-17"
   },
   "/this-weekend/": {

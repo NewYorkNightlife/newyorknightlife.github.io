@@ -11,7 +11,6 @@ import affiliates
 e = html.escape
 ROOT = pathlib.Path(__file__).resolve().parent
 SITE = "https://nynightlife.com"
-FEATURED = ["death-and-co", "attaboy", "nebula", "ophelia-lounge", "the-back-room", "mr-purple"]
 HARBOR_ALT = "Lower Manhattan skyline at sunset from New York Harbor"
 PIER83_ALT = "The Circle Line terminal at Pier 83."
 PIER16_ALT = "Pier 16 at the South Street Seaport."
@@ -228,11 +227,6 @@ def playbook(page, write, u, actions, fmt_date, pb, H, vs):
                      img_alt="NYC bachelorette party ideas"))
 
 
-def age_bit(v):
-    a = (v.get("age") or {}).get("value") or ""
-    return f" · Age: {e(a)}" if a else ""
-
-
 HOME_PHOTO = {"url": "https://commons.wikimedia.org/wiki/Special:FilePath/East_Village_Sidewalk_After_Dark_(New_York,_NY)_(5720189120).jpg?width=1200",
               "page": "https://commons.wikimedia.org/wiki/File:East_Village_Sidewalk_After_Dark_(New_York,_NY)_(5720189120).jpg",
               "credit": "takomabibelot, Wikimedia Commons", "license": "CC BY 2.0"}
@@ -241,12 +235,6 @@ HOME_PHOTO = {"url": "https://commons.wikimedia.org/wiki/Special:FilePath/East_V
 def home(page, write, u, vs, H):
     import events
     import present
-    by = {v["slug"]: v for v in vs}
-    feat = [by[s] for s in FEATURED if s in by and by[s].get("status") != "closed"]
-    cards = "".join(
-        H["vcard"](v, v.get("neighborhood", ""),
-                   "Dress: " + e((v.get("dress") or {}).get("answer") or "not found yet") + age_bit(v))
-        for v in feat)
     n = len([v for v in vs if v.get("status") != "closed"])
     credit = f'<a href="{e(HOME_PHOTO["page"])}" rel="noopener">{e(HOME_PHOTO["credit"])}</a> · {e(HOME_PHOTO["license"])}'
     import extras
@@ -279,27 +267,23 @@ def home(page, write, u, vs, H):
         events_block = present.empty_night(week[:6], posters, note, attrs)
     body = f"""<section class="hero route-hero">{hero}<div class="hero-copy"><p class="eyebrow"><span class="line-mark" aria-hidden="true">N</span>New York City</p><h1>Tonight in New York</h1>
 <p class="hero-live" data-night-line>{e(live)}</p>
-<div class="inline-actions"><a class="btn primary" href="{u('/tonight/')}">What's on tonight</a><a class="btn ghost" href="{u('/beyond-the-bar/')}">Beyond the bar</a><a class="btn ghost" href="{u('/this-weekend/')}">This weekend</a><a class="btn ghost" href="{u('/plans/')}">Plan a group night</a></div>
+<div class="inline-actions"><a class="btn primary" href="{u('/tonight/')}">What's on tonight</a></div>
 {present.route_html(heading=False)}
 </div></section>
 <p class="credit">Photo: {credit}</p>
 {present.answer_box(short, "home", n)}
 {events_block}
 {night}
-{present.signal_section_beyond(u, n)}
+{present.signal_section_beyond(u)}
 {present.signal_section_group(u)}
-{H['home_box']()}
-<script defer src="{H['tonight_js']}"></script>
-<h2>Most asked about</h2>
-<div class="vlist two posters">{cards}</div>
-{affiliates.block(affiliates.HOME, "nynightlife-home", "home", u, "Book a night out")}
-{affiliates.klook_block(affiliates.KLOOK_VISITOR, "klook:home", u, "Book ahead", "Klook listings for a New York visit, separate from the Viator links above. " + affiliates.NOTE)}
-<h2>Why trust this</h2>
-<div class="card"><ul class="clean">
-<li>Each fact is checked against the venue's own site or two independent sources.</li>
-<li>If we can't confirm something, we say so, with an "unconfirmed" label.</li>
-<li>Every page shows the date it was checked. We never pretend it's fresher.</li></ul>
-<p><a href="{u('/how-we-check.html')}">How we check →</a></p></div>"""
+{present.signal_section_guides(u)}
+<section class="home-book" id="book">
+<h2>Book a night out</h2>
+{affiliates.block(affiliates.HOME, "nynightlife-home", "home", u, note="Viator listings, separate from the checked pages above. " + affiliates.NOTE)}
+<h2 class="as-h3">On Klook</h2>
+{affiliates.klook_block(affiliates.KLOOK_VISITOR, "klook:home", u, note="Klook listings for a New York visit, separate from the Viator links above. " + affiliates.NOTE)}
+</section>
+<script defer src="{H['tonight_js']}"></script>"""
     schema = [
         organization(),
         {"@context": "https://schema.org", "@type": "WebSite", "@id": SITE + "/#website",
@@ -412,7 +396,7 @@ def trust_pages(page, write, u):
 <li>Nyla, our chat helper, runs in your browser. What you type isn't sent or saved anywhere. If you ask her out loud, your browser's own speech service (Google in Chrome, Apple in Safari) turns your voice into text; we never receive or keep your audio. Her spoken answers are short recordings made ahead of time and loaded from this site like a picture, so playing one tells our host no more than opening a page does. She only remembers when she last said hello and whether her voice is on.</li>
 <li>Our fonts are served from this site, so loading a page no longer sends your IP address to Google.</li>
 <li>Our analytics provider, PostHog, does receive page views and clicks from US servers. It sets no cookies, doesn't identify you, and honours Do Not Track. Add <code>?notrack=1</code> to any URL to opt out.</li>
-<li>The Tonight page and the home page's tonight box load their data from this site and from GitHub (raw.githubusercontent.com), where our scheduled job saves it. GitHub sees your IP address like any web host. The job fetches the forecast (National Weather Service), headlines and liquor-license data itself, so your browser never contacts those services.</li>
+<li>The Tonight page loads its open-tonight list, forecast, headlines, and new licenses from this site and from GitHub (raw.githubusercontent.com), where our scheduled job saves them. GitHub sees your IP address like any web host. The job fetches the forecast (National Weather Service), headlines and liquor-license data itself, so your browser never contacts those services.</li>
 <li>The weekly email, once it starts, will be sent with Kit (kit.com). If you sign up, Kit stores your email address to send it; you confirm by email first, every email has an unsubscribe link, and we delete your address on request.</li>
 <li>If you click through to a booking site, that site has its own privacy policy and may set its own cookies.</li>
 <li>When the build has a Ticketmaster key, concert, comedy, theatre, and nightlife listings on the homepage and Tonight page come from the Ticketmaster Discovery API. They are refreshed about daily and past events are dropped. Ticket links go to that event's page. Event images are loaded from Ticketmaster beside that listing and are not kept as a photo library. Continuing to Ticketmaster is covered by Ticketmaster's own privacy policy.</li>

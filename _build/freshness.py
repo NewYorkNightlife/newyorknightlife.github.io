@@ -215,12 +215,14 @@ def inputs_for(path: str) -> list:
         fn("_build/pages.py", "home")
         fn("_build/night_map.py", "markup")
         fn("_build/present.py", "events_html")
+        fn("_build/present.py", "signal_section_beyond")
+        fn("_build/present.py", "signal_section_group")
+        fn("_build/present.py", "signal_section_guides")
+        fn("_build/extras.py", "late_posters")
         files(["_build/img/home.jpg", "_build/data/boroughs.geojson", "_build/data/venue_geo.json"])
-        import pages
-        featured = []
-        for slug in pages.FEATURED:
-            featured += [f"_build/data/venues/{slug}.json", f"_build/img/{slug}.jpg"]
-        files(featured)
+        files(_files_named_in("_build/present.py", "signal_section_beyond"))
+        files(_files_named_in("_build/present.py", "signal_section_group"))
+        files(_files_named_in("_build/present.py", "signal_section_guides"))
         return specs
 
     if path in ("/tonight/", "/this-weekend/"):

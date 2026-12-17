@@ -1050,11 +1050,8 @@ def signal_rail(tiles, rail):
     return f'<div class="signal-rail is-{e(rail)}">\n' + "\n".join(cards) + "\n</div>"
 
 
-def signal_section_beyond(u, venues_n):
-    """Homepage 'Beyond the bar'. Same destinations as the old link list, as posters.
-
-    Photos and alts are ones already used on /beyond-the-bar/ or the guide pages.
-    """
+def signal_section_beyond(u):
+    """Homepage 'Beyond the bar'. Four posters. Door facts and seasonal guides sit in Guides."""
     tiles = [
         {"lead": True, "slot": "t-hub", "href": u("/beyond-the-bar/"), "chip": "Not a bar",
          "title": "Beyond the bar", "hook": "And the gaps we have not checked", "cta": "Open →",
@@ -1064,14 +1061,6 @@ def signal_section_beyond(u, venues_n):
          "title": "NYC comedy clubs", "hook": "Rooms we could verify, plus the feed", "cta": "Read →",
          "photo": "comedy-cellar", "line": signal_line("comedy"), "pos": "50% 28%",
          "alt": "The Comedy Cellar building"},
-        {"slot": "t-speak", "href": u("/guides/nyc-speakeasies.html"), "chip": "Hidden door",
-         "title": "NYC speakeasies", "hook": "Hidden doors, and the walk-in bars", "cta": "Read →",
-         "photo": "the-back-room", "line": signal_line("theatre"), "pos": "50% 22%",
-         "alt": "The Back Room"},
-        {"slot": "t-roofs", "href": u("/guides/nyc-rooftop-bars.html"), "chip": "Rooftop",
-         "title": "NYC rooftop bars", "hook": "Hours and dress we have checked", "cta": "Read →",
-         "photo": "230-fifth-rooftop", "line": signal_line("rooftop"), "pos": "50% 40%",
-         "alt": "230 Fifth Rooftop"},
         {"slot": "t-cruise", "href": u("/plans/nyc-dinner-cruises.html"), "chip": "Harbor",
          "title": "Dinner and sunset cruises", "hook": "Piers and timing we could verify", "cta": "Read →",
          "photo": "pier-16-seaport", "line": signal_line("cruise"), "pos": "50% 45%",
@@ -1080,36 +1069,13 @@ def signal_section_beyond(u, venues_n):
          "title": "NYC night tours", "hook": "Deck, Harbor Lights, then a search", "cta": "See the route →",
          "photo": "bachelorette-night", "line": signal_line("cruise"), "pos": "50% 42%",
          "alt": "Lower Manhattan skyline at sunset from New York Harbor"},
-        {"slot": "t-holiday", "href": u("/guides/nyc-holiday-nights.html"), "chip": "December",
-         "title": "Holiday nights 2026", "hook": "Winter villages, bars after dark", "cta": "Read →",
-         "photo": "rockefeller-tree", "line": signal_line("festival"), "pos": "50% 30%",
-         "alt": "The Rockefeller Center Christmas tree at night on December 2, 2023. Not the observation deck."},
-        {"slot": "t-nye", "href": u("/guides/nyc-new-years-eve.html"), "chip": "Dec 31",
-         "title": "New Year's Eve 2026", "hook": "Only what the official pages say", "cta": "Read →",
-         "photo": "saks-light-show", "line": signal_line("music"), "pos": "50% 40%",
-         "alt": "Saks Fifth Avenue holiday light show. The photo is the 2020 show, not this year's."},
-        {"slot": "t-weekend", "href": u("/this-weekend/"), "chip": "Fri–Sun",
-         "title": "This weekend", "hook": "Friday through Sunday, same feeds", "cta": "See the weekend →",
-         "photo": "public-records", "line": signal_line("music"), "pos": "50% 42%",
-         "alt": "The Westerlies at Public Records, June 2025"},
-        {"slot": "t-dress", "href": u("/guides/nyc-dress-codes.html"), "chip": "Door",
-         "title": "Dress codes", "hook": f"What {venues_n} venues say, or nothing", "cta": "Read →",
-         "photo": "death-and-co", "line": signal_line("bar"), "pos": "50% 55%",
-         "alt": "Death & Co"},
-        {"slot": "t-close", "href": u("/guides/nyc-bar-closing-time.html"), "chip": "4am",
-         "title": "The 4am rule", "hook": "When service stops, who lists later", "cta": "Read →",
-         "photo": "employees-only", "line": signal_line("nightlife"), "pos": "50% 40%",
-         "alt": "Employees Only"},
     ]
-    lede = ("The front door for a New York night that is not a bar: comedy, live music, cruises, "
-            "December lights, and the door facts. Each page only states what we could verify.")
     return (
         '<section class="signal-posters">'
         '<p class="eyebrow"><span class="line-mark" aria-hidden="true">B</span>Not a bar</p>'
         '<h2>Beyond the bar</h2>'
-        f'<p class="lede">{e(lede)}</p>'
+        '<p class="lede">Comedy, cruises, and night tours. Each page only states what we could verify.</p>'
         f'{signal_rail(tiles, "beyond")}'
-        f'<p class="small">Free after dark: <a href="{u("/guides/free-things-to-do-nyc-at-night.html")}">free things to do in NYC at night</a>. After dark for a fee: <a href="{u("/plans/nyc-night-tours.html")}">NYC night tours</a>.</p>'
         '</section>'
     )
 
@@ -1143,6 +1109,30 @@ def signal_section_group(u):
         '<p class="eyebrow"><span class="line-mark" aria-hidden="true">G</span>For a group</p>'
         '<h2>Group nights</h2>'
         f'{signal_rail(tiles, "group")}'
+        '</section>'
+    )
+
+
+def signal_section_guides(u):
+    """Homepage guides as text chips. Same pages the old Beyond posters linked, without a second rail."""
+    links = [
+        ("All guides", "/guides/"),
+        ("Speakeasies", "/guides/nyc-speakeasies.html"),
+        ("Rooftop bars", "/guides/nyc-rooftop-bars.html"),
+        ("Dress codes", "/guides/nyc-dress-codes.html"),
+        ("Closing time", "/guides/nyc-bar-closing-time.html"),
+        ("Under 21", "/guides/under-21-nyc-bars-clubs.html"),
+        ("Holiday nights", "/guides/nyc-holiday-nights.html"),
+        ("New Year's Eve", "/guides/nyc-new-years-eve.html"),
+        ("Free at night", "/guides/free-things-to-do-nyc-at-night.html"),
+        ("This weekend", "/this-weekend/"),
+    ]
+    anchors = "".join(f'<a href="{e(u(href))}">{e(name)}</a>' for name, href in links)
+    return (
+        '<section class="signal-posters home-guides">'
+        '<p class="eyebrow"><span class="line-mark" aria-hidden="true">D</span>Before you go</p>'
+        '<h2>Guides</h2>'
+        f'<nav class="related" aria-label="Guides">{anchors}</nav>'
         '</section>'
     )
 
