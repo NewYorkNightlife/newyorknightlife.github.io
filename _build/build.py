@@ -160,17 +160,47 @@ MENU = [("/tonight/", "Tonight"), ("/beyond-the-bar/", "Beyond the bar"),
 NAV_WIDE = {"/plans/nyc-dinner-cruises.html", "/how-we-check.html"}
 
 
-def header():
+BRAND_MARK = (
+    '<svg class="brand-mark" width="34" height="34" viewBox="0 0 40 40" aria-hidden="true" focusable="false">'
+    '<circle cx="20" cy="20" r="18.2" fill="#0A0E17" stroke="#FFB86B" stroke-width="1.6"/>'
+    '<g stroke="#FFB86B" stroke-width="1.3" stroke-linecap="round" opacity=".85">'
+    '<line x1="20" y1="3.4" x2="20" y2="6"/><line x1="20" y1="34" x2="20" y2="36.6"/>'
+    '<line x1="3.4" y1="20" x2="6" y2="20"/><line x1="34" y1="20" x2="36.6" y2="20"/>'
+    '<line x1="8.3" y1="8.3" x2="10.1" y2="10.1"/><line x1="29.9" y1="29.9" x2="31.7" y2="31.7"/>'
+    '<line x1="31.7" y1="8.3" x2="29.9" y2="10.1"/><line x1="10.1" y1="29.9" x2="8.3" y2="31.7"/></g>'
+    '<text x="20" y="25.6" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="600" '
+    'font-size="16.5" fill="#F2F5FA" letter-spacing="-.3">NY</text></svg>'
+)
+
+
+def _nav_current(menu_path, path):
+    """True when the page at `path` belongs to the menu item `menu_path`."""
+    if menu_path == "/plans/":
+        # Group nights owns /plans/ except the Cruises page, which has its own item.
+        return path.startswith("/plans/") and path != "/plans/nyc-dinner-cruises.html"
+    if menu_path.endswith("/") and menu_path != "/":
+        return path.startswith(menu_path)
+    return path == menu_path
+
+
+def header(path=""):
     def link(p, t):
-        extra = " nav-wide" if p in NAV_WIDE else ""
-        return f'<a class="txt{extra}" href="{u(p)}">{e(t)}</a>'
+        cls = "txt" + (" nav-wide" if p in NAV_WIDE else "") + (" nav-tonight" if p == "/tonight/" else "")
+        cur = ' aria-current="page"' if _nav_current(p, path) else ""
+        dot = '<span class="live-dot" aria-hidden="true"></span>' if p == "/tonight/" else ""
+        return f'<a class="{cls}" href="{u(p)}"{cur}>{dot}{e(t)}</a>'
     links = "".join(link(p, t) for p, t in MENU)
-    panel = "".join(f'<a href="{u(p)}">{e(t)}</a>' for p, t in MENU)
+
+    def panel_link(i, p, t):
+        cur = ' aria-current="page"' if _nav_current(p, path) else ""
+        return (f'<a href="{u(p)}"{cur}><span class="mi" aria-hidden="true">{i:02d}</span>'
+                f'<span class="mt">{e(t)}</span><span class="ma" aria-hidden="true"></span></a>')
+    panel = "".join(panel_link(i, p, t) for i, (p, t) in enumerate(MENU, 1))
     return f"""<header class="site-head"><div class="wrap">
-<a class="wordmark" href="{u('/')}">NY Nightlife</a>
+<a class="wordmark" href="{u('/')}">{BRAND_MARK}<span class="wm-ny">NY</span><span class="wm-div" aria-hidden="true"></span><span class="wm-name">Nightlife</span></a>
 <nav class="head-nav" aria-label="Main">{links}
-<details class="menu"><summary class="icon-btn" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
-<div class="panel">{panel}</div></details>
+<details class="menu"><summary class="icon-btn" aria-label="Menu"><span class="burger" aria-hidden="true"><i></i><i></i></span></summary>
+<div class="panel"><p class="panel-k">Explore</p>{panel}</div></details>
 </nav></div></header>
 """
 
@@ -227,7 +257,7 @@ def page(title, desc, path, body, schema=None, body_class="", robots="index,foll
         upd = ""
     signal = f'<script defer src="{u("/js/signal.js")}?v={SIGNAL_V}"></script>\n'
     return (head(title, desc, path, blocks, robots, image, img_alt) +
-            f'<body class="{body_class}">\n<div class="lamp" aria-hidden="true"></div>\n' + header() +
+            f'<body class="{body_class}">\n<div class="lamp" aria-hidden="true"></div>\n' + header(path) +
             f'<main class="wrap">\n{upd}{crumb_html}\n{body}\n</main>\n' + footer() + signal + "</body>\n</html>\n")
 
 

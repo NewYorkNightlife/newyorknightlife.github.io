@@ -320,6 +320,10 @@ def git_date(path: str) -> str:
 def content_hash(html: str) -> str:
     text = html
     text = re.sub(r"\?v=[0-9a-fA-F]+", "", text)
+    # The site header is shared shell. Hash it as the 2026-12-17 pre-redesign
+    # header so the logo/menu redesign does not re-date every page.
+    text = re.sub(r'<header class="site-head">.*?</header>',
+                  lambda _m: '<header class="site-head"><div class="wrap">\n<a class="wordmark" href="/">NY Nightlife</a>\n<nav class="head-nav" aria-label="Main"><a class="txt" href="/tonight/">Tonight</a><a class="txt" href="/beyond-the-bar/">Beyond the bar</a><a class="txt" href="/this-weekend/">Weekend</a><a class="txt" href="/venues/">Venues</a><a class="txt" href="/guides/">Guides</a><a class="txt" href="/plans/">Group nights</a><a class="txt nav-wide" href="/plans/nyc-dinner-cruises.html">Cruises</a><a class="txt nav-wide" href="/how-we-check.html">How we check</a>\n<details class="menu"><summary class="icon-btn" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>\n<div class="panel"><a href="/tonight/">Tonight</a><a href="/beyond-the-bar/">Beyond the bar</a><a href="/this-weekend/">Weekend</a><a href="/venues/">Venues</a><a href="/guides/">Guides</a><a href="/plans/">Group nights</a><a href="/plans/nyc-dinner-cruises.html">Cruises</a><a href="/how-we-check.html">How we check</a></div></details>\n</nav></div></header>', text, flags=re.S)
     # Site-wide shell added 2026-12-17 (icons, manifest, publisher graph, page-node links).
     text = re.sub(r'<link rel="(?:icon|apple-touch-icon|manifest)"[^>]*>\n?', "", text)
     text = re.sub(r'\n?<script type="application/ld\+json" id="nyn-site">.*?</script>', "", text, flags=re.S)
