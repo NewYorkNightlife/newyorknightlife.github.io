@@ -4,6 +4,49 @@
   'use strict';
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   markRoute();
+
+  /* Header (2026-12-17): scrolled elevation, and the mobile menu closes on
+     Escape, outside tap, or choosing a link. The menu itself is <details>, so it
+     still opens and closes with no script. */
+  var head = document.querySelector('.site-head');
+  if (head) {
+    var onScroll = function () { head.classList.toggle('is-scrolled', window.scrollY > 8); };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+  var menu = document.querySelector('details.menu');
+  if (menu) {
+    var scrim = null;
+    var closeMenu = function (focus) {
+      if (!menu.open) return;
+      menu.open = false;
+      if (focus) menu.querySelector('summary').focus();
+    };
+    menu.addEventListener('toggle', function () {
+      if (menu.open && !scrim) {
+        scrim = document.createElement('div');
+        scrim.className = 'menu-scrim';
+        scrim.setAttribute('aria-hidden', 'true');
+        scrim.addEventListener('click', function () { closeMenu(false); });
+        document.body.appendChild(scrim);
+      } else if (!menu.open && scrim) {
+        scrim.remove();
+        scrim = null;
+      }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeMenu(true);
+    });
+    document.addEventListener('pointerdown', function (e) {
+      if (menu.open && !menu.contains(e.target) && !(scrim && scrim.contains(e.target))) closeMenu(false);
+    });
+    menu.addEventListener('click', function (e) {
+      if (e.target.closest && e.target.closest('.panel a')) closeMenu(false);
+    });
+    var wide = window.matchMedia('(min-width: 860px)');
+    var onWide = function (m) { if (m.matches) closeMenu(false); };
+    if (wide.addEventListener) wide.addEventListener('change', onWide);
+  }
   if (reduce) return;
   document.documentElement.classList.add('js');
   var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
