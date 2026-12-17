@@ -309,7 +309,7 @@ def home(page, write, u, vs, H):
     ]
     schema += [s for s in (present.event_schema(ev) for ev in shown) if s]
     write("/index.html", page("Tonight in NYC: bars, events, door facts | NY Nightlife",
-                              "What's on in NYC tonight and this week, plus dress code, age, and cover for checked bars and clubs.",
+                              "What's on in NYC tonight and this week: comedy, music, cruises and late bars, plus dress code, age and cover for checked NYC bars and clubs.",
                               "/", body, schema, "no-bar", image="/img/og/site.jpg",
                               img_alt="Tonight in New York",
                               updated=events.refresh_stamp(fetched_at) or fetched,
@@ -327,6 +327,7 @@ def organization():
         "email": "hello@nynightlife.com",
         "founder": {"@type": "Person", "name": "Dan Herlehy", "url": f"{SITE}/about.html"},
         "publishingPrinciples": f"{SITE}/how-we-check.html",
+        "logo": {"@type": "ImageObject", "url": f"{SITE}/assets/logo-square.png", "width": 512, "height": 512},
         "sameAs": ["https://github.com/NewYorkNightlife/newyorknightlife.github.io"],
     }
 
@@ -401,8 +402,8 @@ def trust_pages(page, write, u):
 <p>Booking links to Klook are affiliate links (account AID 145278). They are marked sponsored. You pay the price Klook shows; we don't add a fee.</p>
 <p>Affiliate links are labeled where they appear. Commissions never decide what a page says: dress codes, ages and prices are reported as the sources show them, including when that's bad news for a venue.</p>
 <p>We don't accept payment for reviews or rankings. If we ever sell a sponsored placement, it will be labeled "Sponsored".</p>""")
-    simple(page, write, "/privacy.html", "Privacy | NY Nightlife",
-           "NY Nightlife counts visits without cookies, runs no ad trackers, and keeps the chat helper in your browser.",
+    simple(page, write, "/privacy.html", "Privacy policy: cookieless visit counts | NY Nightlife",
+           "NY Nightlife counts visits without cookies, runs no ad trackers, and keeps the chat helper in your browser. Opt out of counting with ?notrack=1.",
            "Privacy",
            present.answer_box("We count page visits without cookies and without identifying you. We don't run ad trackers. Nyla, the chat helper, runs in your browser and does not save what you type.")
            + """<p class="lede">We keep this simple.</p>
@@ -418,7 +419,7 @@ def trust_pages(page, write, u):
 <li>If you email us, we use your email only to reply.</li></ul>
 <p>Questions: <a href="mailto:privacy@nynightlife.com">privacy@nynightlife.com</a>.</p>""")
     simple(page, write, "/contact.html", "Contact NY Nightlife | door reports",
-           "Corrections, door reports, and venue fixes: email hello@nynightlife.com and include a link to the source.",
+           "Corrections, door reports and venue fixes for NY Nightlife's NYC bar and club pages: email hello@nynightlife.com with a link to the source.",
            "Contact",
            present.answer_box("Corrections, door reports, and everything else go to hello@nynightlife.com. Venues should include a link to where the fact is stated.")
            + """<p class="lede">Corrections, door reports and everything else: <a href="mailto:hello@nynightlife.com">hello@nynightlife.com</a>.</p>
@@ -657,8 +658,8 @@ def image_credits(page, write):
 <h2>Map data</h2>
 <p>Borough outlines on the homepage night map are simplified from the Department of City Planning borough boundaries on <a href="https://data.cityofnewyork.us/" rel="noopener">NYC Open Data</a>. The city publishes that file as public data. A room is placed only when the house number, street, borough, and ZIP on its page match an address point from <a href="https://geosearch.planninglabs.nyc/" rel="noopener">NYC Planning Labs GeoSearch</a>, which reads the Department of City Planning PAD. Rooms that do not match are left off the map.</p>
 <ul class="clean">{items}</ul>"""
-    write("/image-credits.html", page("Image credits | NY Nightlife",
-                                     "Photograph credits and licenses for images stored on NY Nightlife.",
+    write("/image-credits.html", page("Image credits and photo licenses | NY Nightlife",
+                                     "Photograph credits and Creative Commons licenses for every image stored on NY Nightlife, plus the NYC Open Data sources behind the night map.",
                                      "/image-credits.html", body, None, "no-bar", updated="2026-11-21"))
 
 

@@ -174,7 +174,7 @@ def tonight_page(H, vs):
 <script defer src="{u('/js/live.js')}?v={H['LIVE_V']}"></script>
 <script defer src="{H['tonight_js']}"></script>"""
     H["write"]("/tonight/index.html", H["page"]("Tonight in NYC: what's on | NY Nightlife",
-                                                "What's on in NYC tonight and this week from NYC Open Data and Ticketmaster, plus which checked bars are open.",
+                                                "What's on in NYC tonight and this week, from NYC Open Data and Ticketmaster, plus which checked NYC bars and clubs are open tonight.",
                                                 "/tonight/", body, schemas, "no-bar",
                                                 updated=events.refresh_stamp(fetched_at) or fetched,
                                                 updated_iso=fetched_at or fetched))

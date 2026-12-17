@@ -25,7 +25,7 @@
     return { name: name, body: R('assets/mascots/' + slug + '.png'), head: R('assets/mascots/' + slug + '-head.png') };
   }
   var MASCOTS = {
-    'nyla':              { name: 'Nyla', body: R('assets/nyla-full-welcome.png'), head: R('assets/nyla-head.png') },
+    'nyla':              { name: 'Nyla', body: R('assets/nyla-full-welcome.webp'), head: R('assets/nyla-head.png') },
     'bushwick':          mascot('bushwick', 'Nika'),
     'williamsburg':      mascot('williamsburg', 'Frankie'),
     'meatpacking':       mascot('meatpacking', 'Simone'),
@@ -136,6 +136,7 @@
   var bubbleImg = new Image();
   bubbleImg.src = POSES[0];
   bubbleImg.alt = '';
+  bubbleImg.width = 260; bubbleImg.height = 631; bubbleImg.decoding = 'async';
   bubbleImg.onerror = function () { bubble.innerHTML = AVATAR_SVG; bubbleImg = null; };
   bubble.appendChild(bubbleImg);
 

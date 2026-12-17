@@ -1,0 +1,20 @@
+{
+ "name": "NY Nightlife",
+ "short_name": "NY Nightlife",
+ "start_url": "/",
+ "display": "browser",
+ "background_color": "#05070C",
+ "theme_color": "#05070C",
+ "icons": [
+  {
+   "src": "/assets/apple-touch-icon.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  },
+  {
+   "src": "/assets/logo-square.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

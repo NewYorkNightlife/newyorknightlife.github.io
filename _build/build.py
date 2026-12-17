@@ -68,10 +68,45 @@ def fmt_date(iso):
 
 # ---------------------------------------------------------------- shell
 
+# Every page names its publisher and site. The home page carries the full
+# Organization; other pages get this compact graph, so a page node's isPartOf and
+# publisher @ids resolve on that page. freshness.content_hash ignores the block.
+SITE_GRAPH_ID = "nyn-site"
+PAGE_NODE_TYPES = ("WebPage", "AboutPage", "CollectionPage", "Article", "FAQPage")
+
+
+def site_graph():
+    return {"@context": "https://schema.org", "@graph": [
+        {"@type": "Organization", "@id": SITE + "/#organization", "name": "NY Nightlife",
+         "url": SITE + "/", "email": "hello@nynightlife.com",
+         "logo": {"@type": "ImageObject", "url": SITE + "/assets/logo-square.png", "width": 512, "height": 512}},
+        {"@type": "WebSite", "@id": SITE + "/#website", "name": "NY Nightlife", "url": SITE + "/",
+         "inLanguage": "en-US", "publisher": {"@id": SITE + "/#organization"}},
+    ]}
+
+
+def link_page_nodes(items, path):
+    """url, isPartOf and publisher on the page's own node, in that order (freshness strips them)."""
+    for s in items:
+        if isinstance(s, dict) and s.get("@type") in PAGE_NODE_TYPES and s.get("@type") != "FAQPage":
+            s.setdefault("url", SITE + path)
+            s.setdefault("isPartOf", {"@id": SITE + "/#website"})
+            s.setdefault("publisher", {"@id": SITE + "/#organization"})
+    return items
+
+
 def head(title, desc, path, schema=None, robots="index,follow", image=None, img_alt=None):
     items = [s for s in (schema if isinstance(schema, list) else [schema]) if s] if schema else []
+    if "noindex" not in robots:
+        link_page_nodes(items, path)
     ld = "\n".join(
         f'<script type="application/ld+json">{json.dumps(s, ensure_ascii=False)}</script>' for s in items)
+    have = {s.get("@id") for s in items if isinstance(s, dict)}
+    graph = [n for n in site_graph()["@graph"] if n["@id"] not in have]
+    if "noindex" not in robots and graph:
+        ld += ("\n" if ld else "") + (f'<script type="application/ld+json" id="{SITE_GRAPH_ID}">'
+                                     + json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)
+                                     + '</script>')
     img = SITE + (image or OG_DEFAULT)
     img_alt = img_alt or "NY Nightlife \u2014 know before you go"
     return f"""<!doctype html>
@@ -99,6 +134,10 @@ def head(title, desc, path, schema=None, robots="index,follow", image=None, img_
 <meta name="twitter:image" content="{e(img)}">
 <meta name="twitter:image:alt" content="{e(img_alt)}">
 <meta name="theme-color" content="#05070C">
+<link rel="icon" href="{u('/favicon.ico')}" sizes="32x32">
+<link rel="icon" type="image/png" href="{u('/assets/favicon-32.png')}">
+<link rel="apple-touch-icon" href="{u('/assets/apple-touch-icon.png')}">
+<link rel="manifest" href="{u('/site.webmanifest')}">
 <meta name='impact-site-verification' value='59f0bf98-cda3-4aaf-9bd2-b750205147c8'>
 <link rel="preload" as="font" type="font/woff2" crossorigin href="{u('/fonts/instrument-sans-normal-400_700-latin.woff2')}">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="{u('/fonts/fraunces-normal-600-latin.woff2')}">
@@ -399,6 +438,26 @@ def _chip(label, value, late=False):
     klass = "door-chip is-late" if late else "door-chip"
     return (f'<li class="{klass}"><span class="door-k">{e(label)}</span>'
             f'<span class="door-v">{e(value)}</span></li>')
+
+
+def venue_desc(v, name, hood, checked):
+    """Meta description that answers first: whole checked values only, never cut
+    mid-fact, 110 to 160 characters. Unconfirmed facts stay out of the snippet."""
+    def fact(key, field):
+        f = v.get(key) or {}
+        val = (f.get(field) or "").strip().rstrip(".")
+        return val if val and f.get("status") not in ("unconfirmed", "unknown") else ""
+    age, dress, cover = fact("age", "value"), fact("dress", "answer"), fact("cover", "value")
+    parts = [p for p in (age and f"Age: {age}", dress and f"Dress: {dress}", cover and f"Cover: {cover}") if p]
+    tail = f" How to get in, checked {checked} with sources."
+    for n in range(len(parts), 0, -1):
+        for combo in ([parts[:n]] if n == len(parts) else [parts[:n], parts[:1] + parts[2:3]]):
+            text = f"{name} ({hood}). " + ". ".join(combo) + "." + tail
+            if 110 <= len(text) <= 160:
+                return text
+    boro = (v.get("borough") or "").strip()
+    text = f"{name} ({hood}{', ' + boro if boro else ''}): dress code, age policy, cover and how to get in, checked {checked} with sources."
+    return text if len(text) <= 160 else f"{name} ({hood}): dress code, age, cover and how to get in, checked {checked}."
 
 
 def door_chips(v, now):
@@ -750,11 +809,15 @@ def venue_page(v, vs=None):
              node]
     schema += [s for s in (present.event_schema(ev) for ev in mine) if s]
     if closed:
-        desc = f"{name} ({hood}) has closed. {v.get('status_note', '')[:110]}".strip()
+        lead_in, note = f"{name} ({hood}) has closed. ", (v.get("status_note") or "").strip()
+        if len(lead_in + note) > 160:   # cut at a word, never mid-word
+            note = note[:159 - len(lead_in)].rsplit(" ", 1)[0].rstrip(",;:(") + "…"
+        desc = (lead_in + note).strip()
     elif v.get("status") == "unclear":
-        desc = f"{name} ({hood}): we could not confirm this venue is still operating. Checked {checked}."
+        boro = (v.get("borough") or "").strip()
+        desc = f"{name} ({hood}{', ' + boro if boro else ''}): we could not confirm this venue is still operating. Checked {checked}."
     else:
-        desc = f"{name} ({hood}): dress code, age policy, cover and how to get in, checked {checked} with sources."
+        desc = venue_desc(v, name, hood, checked)
     # Keep the descriptive title, then drop clauses until it is 60 characters or under.
     title = next(t for t in (
         f"{name} dress code, age & cover | NY Nightlife",
@@ -796,7 +859,7 @@ def venues_index(vs):
               {"@context": "https://schema.org", "@type": "CollectionPage",
                "name": "NYC bars and clubs", "dateModified": max(v.get("checked", "2026-10-18") for v in vs)}]
     write("/venues/index.html", page("NYC bars & clubs: dress code, age, cover | NY Nightlife",
-                                     "Checked, sourced door facts for NYC bars and clubs: dress code, age, cover and how to get in.",
+                                     f"Checked, sourced door facts for {len(open_vs)} NYC bars and clubs: dress code, age, cover and how to get in, each with the date we checked it.",
                                      "/venues/", body, schema, body_class="no-bar",
                                      updated=max(v.get("checked", "2026-10-18") for v in vs)))
 
@@ -851,7 +914,7 @@ def dress_hub(vs):
         present.faq_schema(faqs),
     ]
     write("/guides/nyc-dress-codes.html", page("NYC bar & club dress codes (checked) | NY Nightlife",
-                                                "Dress code, age and cover for NYC bars and clubs in one table, with sources and the date checked.",
+                                                f"Dress code, age and cover for {len(vs)} NYC bars and clubs in one table, with the source for each fact and the date we checked it.",
                                                 "/guides/nyc-dress-codes.html", body, schema, "no-bar"))
 
 
@@ -859,7 +922,7 @@ def dress_hub(vs):
 
 # Files the pages need that live outside the generator: the Ledger CSS and photos
 # from _build, and Nyla's chatbot files from the site root (kept byte-for-byte).
-CHATBOT = ["css/concierge.css", "assets/nyla-full-welcome.png", "assets/nyla-head.png"]
+CHATBOT = ["css/concierge.css", "assets/nyla-full-welcome.webp", "assets/nyla-full-welcome.png", "assets/nyla-head.png"]
 
 
 def sitemap(vs, pbs, extra=()):
@@ -985,17 +1048,35 @@ def check_output():
     return audit_urls(OUT)
 
 
+# Search and AI crawlers named explicitly, so a later blanket rule cannot shut them out by accident.
+AI_CRAWLERS = ("Googlebot", "Bingbot", "GPTBot", "OAI-SearchBot", "ChatGPT-User",
+               "PerplexityBot", "Perplexity-User", "ClaudeBot", "Claude-SearchBot", "Claude-User",
+               "Google-Extended", "Applebot", "Applebot-Extended", "DuckDuckBot")
+# IndexNow (Bing, Yandex, Seznam, Naver): the key file proves we own the host.
+INDEXNOW_KEY = "40baafd86b39bcff5ee06b570a9016c3"
+
+
+def write_icons():
+    """favicon.ico for browsers that ask for it by name, the web manifest, and the IndexNow key file."""
+    manifest = {"name": "NY Nightlife", "short_name": "NY Nightlife", "start_url": "/",
+                "display": "browser", "background_color": "#05070C", "theme_color": "#05070C",
+                "icons": [{"src": "/assets/apple-touch-icon.png", "sizes": "180x180", "type": "image/png"},
+                          {"src": "/assets/logo-square.png", "sizes": "512x512", "type": "image/png"}]}
+    (OUT / "site.webmanifest").write_text(json.dumps(manifest, indent=1) + "\n", encoding="utf-8", newline="\n")
+    (OUT / f"{INDEXNOW_KEY}.txt").write_text(INDEXNOW_KEY, encoding="utf-8", newline="\n")
+    ico = OUT / "favicon.ico"
+    if not ico.exists():
+        from PIL import Image
+        Image.open(OUT / "assets" / "favicon-32.png").save(ico, sizes=[(16, 16), (32, 32)])
+
+
 def write_meta(live_day):
     (OUT / "robots.txt").write_text(
         "User-agent: *\nAllow: /\n\n"
-        "User-agent: GPTBot\nAllow: /\n\n"
-        "User-agent: OAI-SearchBot\nAllow: /\n\n"
-        "User-agent: PerplexityBot\nAllow: /\n\n"
-        "User-agent: ClaudeBot\nAllow: /\n\n"
-        "User-agent: Google-Extended\nAllow: /\n\n"
-        "User-agent: Bingbot\nAllow: /\n\n"
-        "Sitemap: https://nynightlife.com/sitemap.xml\n",
+        + "".join(f"User-agent: {bot}\nAllow: /\n\n" for bot in AI_CRAWLERS)
+        + "Sitemap: https://nynightlife.com/sitemap.xml\n",
         encoding="utf-8", newline="\n")
+    write_icons()
     (OUT / "llms.txt").write_text(
         "# NY Nightlife\n\n"
         "> Know before you go for New York bars and clubs: dress code, age, cover, hours, and what is on tonight. "

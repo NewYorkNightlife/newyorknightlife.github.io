@@ -806,6 +806,7 @@ def main():
         n = len(html.unescape(desc.group(1))) if desc else 0
         if n < 70 or n > 160:
             fail(f"{rel} description length {n}")
+    seo_checks()
     import build
     try:
         build.audit_urls(ROOT)
@@ -816,6 +817,81 @@ def main():
         return 1
     print("ok")
     return 0
+
+
+def seo_checks():
+    """Search and AI-answer basics for every sitemap URL (2026-12-17 audit).
+    A page that loses its snippet, icon, publisher graph or crawler access fails the build."""
+    import build
+    sm = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
+    titles, descs = {}, {}
+    for loc in re.findall(r"<loc>(.*?)</loc>", sm):
+        rel = loc.replace("https://nynightlife.com/", "")
+        rel = (rel + "index.html") if (not rel or rel.endswith("/")) else rel
+        text = (ROOT / rel).read_text(encoding="utf-8")
+        head_html = text.split("</head>", 1)[0]
+        m = re.search(r"<title>(.*?)</title>", head_html)
+        title = html.unescape(m.group(1)) if m else ""
+        if not 30 <= len(title) <= 65:
+            fail(f"{rel} title length {len(title)}: {title!r}")
+        if title in titles:
+            fail(f"{rel} duplicate title with {titles[title]}")
+        titles[title] = rel
+        m = re.search(r'<meta name="description" content="([^"]*)"', head_html)
+        desc = html.unescape(m.group(1)) if m else ""
+        if not 105 <= len(desc) <= 165:
+            fail(f"{rel} meta description length {len(desc)}")
+        if desc and desc[-1] not in ".!?…)":
+            fail(f"{rel} meta description ends mid-sentence: {desc[-20:]!r}")
+        if desc in descs:
+            fail(f"{rel} duplicate description with {descs[desc]}")
+        descs[desc] = rel
+        if len(re.findall(r"<h1[\s>]", text)) != 1:
+            fail(f"{rel} needs exactly one h1")
+        if f'<link rel="canonical" href="{loc}">' not in head_html:
+            fail(f"{rel} canonical is not its sitemap URL")
+        for needle in ('<html lang="en">', 'name="viewport"', 'property="og:image"', 'name="twitter:card"',
+                       'rel="icon"', 'rel="apple-touch-icon"', 'rel="manifest"'):
+            if needle not in text[:len(head_html) + 40]:
+                fail(f"{rel} head is missing {needle}")
+        og = re.search(r'<meta property="og:image" content="https://nynightlife\.com(/[^"]+)"', head_html)
+        if not og or not (ROOT / og.group(1).lstrip("/")).is_file():
+            fail(f"{rel} og:image file is missing")
+        nodes, ids = [], set()
+        for raw in re.findall(r'<script type="application/ld\+json"[^>]*>(.*?)</script>', head_html, re.S):
+            data = json.loads(raw)
+            for item in (data.get("@graph") if isinstance(data, dict) and "@graph" in data else
+                         data if isinstance(data, list) else [data]):
+                if isinstance(item, dict):
+                    nodes.append(item)
+                    if item.get("@id"):
+                        ids.add(item["@id"])
+        if "https://nynightlife.com/#organization" not in ids or "https://nynightlife.com/#website" not in ids:
+            fail(f"{rel} JSON-LD lacks the site Organization and WebSite")
+        page_nodes = [n for n in nodes if n.get("@type") in ("WebPage", "AboutPage", "CollectionPage", "Article")]
+        for n in page_nodes:
+            for key in ("isPartOf", "publisher"):
+                ref = (n.get(key) or {}).get("@id")
+                if ref not in ids:
+                    fail(f"{rel} {n.get('@type')} {key} does not resolve on the page")
+        for img in re.findall(r"<img\b[^>]*>", text):
+            if " alt=" not in img or " width=" not in img or " height=" not in img:
+                fail(f"{rel} image without alt, width or height: {img[:90]}")
+    robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
+    for bot in build.AI_CRAWLERS + ("*",):
+        if f"User-agent: {bot}\nAllow: /\n" not in robots:
+            fail(f"robots.txt does not allow {bot}")
+    if "Disallow: /\n" in robots or "Sitemap: https://nynightlife.com/sitemap.xml" not in robots:
+        fail("robots.txt blocks the site or drops the sitemap")
+    if not (ROOT / "favicon.ico").is_file():
+        fail("favicon.ico is missing")
+    manifest = json.loads((ROOT / "site.webmanifest").read_text(encoding="utf-8"))
+    for icon in manifest.get("icons", []):
+        if not (ROOT / icon["src"].lstrip("/")).is_file():
+            fail(f"manifest icon missing {icon['src']}")
+    key_file = ROOT / f"{build.INDEXNOW_KEY}.txt"
+    if not key_file.is_file() or key_file.read_text(encoding="utf-8").strip() != build.INDEXNOW_KEY:
+        fail("IndexNow key file is missing or wrong")
 
 
 if __name__ == "__main__":

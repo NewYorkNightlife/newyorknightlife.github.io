@@ -318,6 +318,12 @@ def git_date(path: str) -> str:
 def content_hash(html: str) -> str:
     text = html
     text = re.sub(r"\?v=[0-9a-fA-F]+", "", text)
+    # Site-wide shell added 2026-12-17 (icons, manifest, publisher graph, page-node links).
+    text = re.sub(r'<link rel="(?:icon|apple-touch-icon|manifest)"[^>]*>\n?', "", text)
+    text = re.sub(r'\n?<script type="application/ld\+json" id="nyn-site">.*?</script>', "", text, flags=re.S)
+    text = re.sub(r'(?:, "url": "https://nynightlife\.com[^"]*")?, "isPartOf": \{"@id": "https://nynightlife\.com/#website"\}'
+                  r'(?:, "publisher": \{"@id": "https://nynightlife\.com/#organization"\})?', "", text)
+    text = re.sub(r', "logo": \{"@type": "ImageObject", "url": "https://nynightlife\.com/assets/logo-square\.png", "width": 512, "height": 512\}', "", text)
     text = re.sub(r'"dateModified"\s*:\s*"[^"]*"', '"dateModified":""', text)
     # A WebPage node that exists only to carry dateModified is not content.
     text = re.sub(
@@ -443,6 +449,7 @@ def patch_html(html: str, path: str, lastmod: str) -> str:
             + json.dumps({
                 "@context": "https://schema.org", "@type": "WebPage",
                 "url": SITE + path, "dateModified": lastmod,
+                "isPartOf": {"@id": SITE + "/#website"}, "publisher": {"@id": SITE + "/#organization"},
             }, ensure_ascii=False)
             + "</script>\n"
         )
