@@ -287,13 +287,6 @@ def weekend_page(H, vs):
         crumb_label="This weekend"))
 
 
-def home_box(H):
-    u = H["u"]
-    return f"""<div id="tonight-box" class="card live" aria-live="polite"><h2>Tonight in NYC</h2>
-<p><a href="{u('/tonight/')}">See what's open tonight →</a></p></div>
-<script defer src="{u('/js/live.js')}?v={H['LIVE_V']}"></script>"""
-
-
 # ---------------------------------------------------------------- guides
 
 def _vlink(H, v):

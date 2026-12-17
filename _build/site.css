@@ -131,9 +131,9 @@ img { max-width: 100%; display: block; }
 
 /* Header */
 .site-head .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 68px; gap: 12px; }
-.wordmark { font-family: var(--display); font-style: italic; font-size: 23px; color: var(--cream); text-decoration: none; }
+.wordmark { font-family: var(--display); font-style: italic; font-size: 23px; color: var(--cream); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
 .head-nav { display: flex; gap: 6px; align-items: center; }
-.head-nav a.txt { display: none; color: var(--text-2); text-decoration: none; font-size: 15px; padding: 10px 12px; border-radius: 22px; white-space: nowrap; }
+.head-nav a.txt { display: none; align-items: center; min-height: 44px; color: var(--text-2); text-decoration: none; font-size: 15px; padding: 10px 12px; border-radius: 22px; white-space: nowrap; }
 .head-nav a.txt:hover { background: var(--ink-2); color: var(--cream); }
 /* Cruises joins the text nav only once the column is wide enough to hold it. */
 .head-nav a.txt.nav-wide { display: none; }
@@ -142,10 +142,10 @@ details.menu { position: relative; }
 details.menu summary { list-style: none; cursor: pointer; }
 details.menu summary::-webkit-details-marker { display: none; }
 details.menu .panel { position: absolute; right: 0; top: 52px; width: 240px; background: var(--ink-2); border: 1px solid var(--rule); border-radius: var(--r-md); padding: 8px; z-index: 20; }
-details.menu .panel a { display: block; padding: 12px; border-radius: 10px; color: var(--cream); text-decoration: none; }
+details.menu .panel a { display: flex; align-items: center; min-height: 44px; padding: 10px 12px; border-radius: 10px; color: var(--cream); text-decoration: none; }
 details.menu .panel a:hover { background: var(--ink-3); }
-@media (min-width: 860px) { .head-nav a.txt { display: inline-block; } .head-nav a.txt.nav-wide { display: none; } details.menu { display: none; } }
-@media (min-width: 1040px) { .head-nav a.txt.nav-wide { display: inline-block; } }
+@media (min-width: 860px) { .head-nav a.txt { display: inline-flex; } .head-nav a.txt.nav-wide { display: none; } details.menu { display: none; } }
+@media (min-width: 1040px) { .head-nav a.txt.nav-wide { display: inline-flex; } }
 
 /* Type */
 .eyebrow { font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--bronze-lt); margin: 0; }
@@ -241,6 +241,12 @@ p { margin: 10px 0 0; }
 .pat6::before { background: repeating-linear-gradient(0deg, rgba(110, 168, 255, 0) 0 15px, rgba(110, 168, 255, 0.12) 15px 16px); }
 
 .credit { font-size: 12px; color: var(--muted); margin-top: 6px; }
+.credit a, .aff-note a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 2px;
+}
 
 /* Answer card + source stamp */
 .answer { margin-top: 14px; padding: 16px; border-radius: var(--r-lg); background: var(--cream); color: var(--ink); }
@@ -378,7 +384,8 @@ table.compare th { color: var(--muted); font-weight: 600; font-size: 13px; }
 /* Footer */
 .site-foot { border-top: 1px solid var(--rule); margin-top: 48px; padding: 28px 0 32px; font-size: 14px; color: var(--muted); }
 .site-foot a { color: var(--text-2); }
-.site-foot nav { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 10px 0; }
+.site-foot nav { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 10px 0; }
+.site-foot nav a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding: 0 8px; }
 
 /* A short viewport (a 400%-zoomed desktop, or a phone in landscape) cannot
    spare 77-137px of fixed bar, so there the bar simply ends the page. */
@@ -496,7 +503,6 @@ table.compare th { color: var(--muted); font-weight: 600; font-size: 13px; }
 
 /* ---- Oct 2026 "alive" pass: Tonight box/page, hours table, changes log, signup ---- */
 .live { margin-top: 18px; }
-#tonight-box { min-height: 420px; }  /* room for the list, so the page doesn't jump when it loads */
 .live h2 { margin-top: 0; }
 .live .weather { margin: 6px 0 12px; }
 .live .weather .small { display: block; margin-top: 2px; }
@@ -515,7 +521,7 @@ table.compare th { color: var(--muted); font-weight: 600; font-size: 13px; }
 
 /* ------------------------------------------------- Night Signal, 2026-11-11
    Light field, poster cards, route line. Motion stays short and optional. */
-.wordmark { font-style: normal; letter-spacing: -0.03em; }
+.wordmark { font-style: normal; letter-spacing: -0.03em; display: inline-flex; align-items: center; min-height: 44px; }
 a { color: var(--cool); }
 .btn.primary { background: var(--warm); color: var(--ink); }
 .btn.ghost { border-color: var(--cool); }
@@ -684,6 +690,7 @@ p.eyebrow:has(.line-mark) {
   display: flex;
   list-style: none;
   width: 100%;
+  max-width: 100%;
   min-width: 0;
   margin: 18px 0 0;
   padding: 64px 0 6px;
@@ -802,10 +809,14 @@ p.eyebrow:has(.line-mark) {
 @media (max-width: 700px) {
   body { background-attachment: scroll; }
   .lamp { display: none; }
+  .hero { min-height: 440px; }
   .hero-copy { padding-left: 12px; padding-right: 12px; }
-  .route li { flex: 1 1 0; min-width: 0; font-size: 10px; letter-spacing: 0; }
-  .route time { font-size: 10px; letter-spacing: .02em; }
-  .route b { width: 20px; height: 20px; font-size: 10px; top: -38px; }
+  .hero .inline-actions .btn { flex: 1 1 100%; min-height: 48px; }
+  .route li { flex: 1 1 0; min-width: 0; font-size: 12px; letter-spacing: 0; }
+  .route time { font-size: 11px; letter-spacing: .02em; }
+  .route b { width: 22px; height: 22px; font-size: 11px; top: -39px; }
+  .sig-tile { height: 300px; }
+  .sig-t { font-size: 22px; }
 }
 /* Door route on the speakeasy guide. Labels stay readable and the line scrolls. */
 .route.is-doors li { flex: 1 0 104px; min-width: 104px; }
@@ -1473,6 +1484,8 @@ body.guide-page .vlist.posters .poster-t { font-size: clamp(18px, 2vw, 26px); -w
 .boro-switch {
   display: flex;
   gap: 8px;
+  max-width: 100%;
+  min-width: 0;
   overflow-x: auto;
   padding-bottom: 2px;
   scrollbar-width: none;
@@ -1502,7 +1515,7 @@ body.guide-page .vlist.posters .poster-t { font-size: clamp(18px, 2vw, 26px); -w
   gap: 8px 14px;
   margin-top: 10px;
 }
-.night-map-guides a { color: var(--cool); font-size: 14px; }
+.night-map-guides a { display: inline-flex; align-items: center; min-height: 44px; color: var(--cool); font-size: 14px; }
 .night-map-list { margin-top: 8px; }
 .night-map-list summary {
   min-height: 44px;
@@ -1517,7 +1530,7 @@ body.guide-page .vlist.posters .poster-t { font-size: clamp(18px, 2vw, 26px); -w
   margin: 14px 0 0;
   font-size: 20px;
 }
-.night-map-groups h3 a { color: var(--cream); text-decoration: none; }
+.night-map-groups h3 a { display: inline-flex; align-items: center; min-height: 44px; color: var(--cream); text-decoration: none; }
 .night-map-groups ul { list-style: none; margin: 0; padding: 0; }
 .night-map-groups li a {
   display: flex;
@@ -2266,7 +2279,7 @@ body.beyond-page #questions {
 body.beyond-page .tip { margin-top: 14px; }
 @media (min-width: 860px) and (max-width: 1199px) {
   .head-nav { gap: 2px; }
-  .head-nav a.txt { padding: 10px 8px; font-size: 14px; }
+  .head-nav a.txt { padding: 10px 8px; font-size: 14px; min-height: 44px; }
 }
 @media (min-width: 1040px) {
   body.beyond-page .guide-hero.has-photo { min-height: 300px; }
@@ -2286,7 +2299,20 @@ body.beyond-page .tip { margin-top: 14px; }
    Image tiles for Beyond the bar and Group nights. Phone: a snap rail with a
    peek of the next poster. Desktop: an asymmetric bento. The route line sweeps
    on hover. No new font, no new script. */
-.signal-posters { margin-top: 36px; }
+.signal-posters { margin-top: 32px; }
+.home-guides .related { margin-top: 12px; }
+.home-book { margin-top: 32px; }
+.home-book > h2 { margin-top: 0; }
+.home-book h2.as-h3 { margin-top: 22px; }
+.home-book > h2::after {
+  content: "";
+  display: block;
+  width: 72px;
+  height: 2px;
+  margin-top: 10px;
+  background: linear-gradient(90deg, #6EA8FF, #FFB86B);
+  box-shadow: 0 0 10px rgba(110, 168, 255, .45);
+}
 .signal-posters .eyebrow { margin: 0; }
 .signal-posters h2 { margin-top: 8px; }
 .signal-posters h2::after {
@@ -2305,6 +2331,8 @@ body.beyond-page .tip { margin-top: 14px; }
   grid-auto-columns: 78%;
   gap: 12px;
   margin-top: 14px;
+  max-width: 100%;
+  min-width: 0;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scroll-padding-inline: 2px;
@@ -2457,14 +2485,11 @@ body.beyond-page .tip { margin-top: 14px; }
   }
   .sig-tile { height: auto; scroll-snap-align: none; }
   .signal-rail.is-beyond {
-    grid-template-columns: 1.45fr 1fr 1fr;
-    grid-template-rows: 268px 236px 210px 196px 196px;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    grid-template-rows: 300px 240px;
     grid-template-areas:
-      "hub comedy speak"
-      "hub roofs cruise"
-      "holiday holiday nye"
-      "weekend dress close"
-      "tours tours tours";
+      "hub comedy cruise"
+      "hub tours tours";
   }
   .signal-rail.is-group {
     grid-template-columns: 1.35fr 1fr 1fr;
@@ -2475,14 +2500,7 @@ body.beyond-page .tip { margin-top: 14px; }
   }
   .is-beyond .t-hub { grid-area: hub; }
   .is-beyond .t-comedy { grid-area: comedy; }
-  .is-beyond .t-speak { grid-area: speak; }
-  .is-beyond .t-roofs { grid-area: roofs; }
   .is-beyond .t-cruise { grid-area: cruise; }
-  .is-beyond .t-holiday { grid-area: holiday; }
-  .is-beyond .t-nye { grid-area: nye; }
-  .is-beyond .t-weekend { grid-area: weekend; }
-  .is-beyond .t-dress { grid-area: dress; }
-  .is-beyond .t-close { grid-area: close; }
   .is-beyond .t-tours { grid-area: tours; }
   .is-group .t-hub { grid-area: hub; }
   .is-group .t-birthday { grid-area: birthday; }
@@ -2506,6 +2524,7 @@ body.beyond-page .tip { margin-top: 14px; }
 @media (prefers-reduced-motion: reduce) {
   .sig-shot img { transition: none; transform: none; }
   .signal-posters h2::after,
+  .home-book > h2::after,
   .sig-chip::before { box-shadow: none; }
   .sig-tile:hover .route-sweep i,
   .sig-tile:focus-visible .route-sweep i {
@@ -2518,7 +2537,8 @@ body.beyond-page .tip { margin-top: 14px; }
   .sig-shot::before,
   .sig-shot::after,
   .route-sweep,
-  .signal-posters h2::after { display: none; }
+  .signal-posters h2::after,
+  .home-book > h2::after { display: none; }
   .sig-shot img { filter: none; }
   .sig-tile { border: 1px solid CanvasText; background: Canvas; }
   .sig-copy { background: Canvas; }

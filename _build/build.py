@@ -1169,7 +1169,7 @@ def main():
     XH = {"u": u, "page": page, "write": write, "fmt_date": fmt_date, "OUT": OUT, "LIVE_V": LIVE_V,
           "tonight_js": tonight_js, "night_js": f"{u('/js/night-map.js')}?v={NIGHT_V}"}
     plan_rows = pages.build(page, write, u, actions, fmt_date, vs,
-                            {"plate": plate, "vcard": vcard, "poster": poster_card, "picture": picture, "home_box": lambda: extras.home_box(XH),
+                            {"plate": plate, "vcard": vcard, "poster": poster_card, "picture": picture,
                              "newsletter": lambda: extras.newsletter_block(XH), "tonight_js": tonight_js,
                              "night_js": XH["night_js"], "OUT": OUT})
     extras.tonight_page(XH, vs)
