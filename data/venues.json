@@ -1,6 +1,6 @@
 {
  "schema": 3,
- "generated": "2026-12-16T12:46:25-05:00",
+ "generated": "2026-12-17T05:11:49-05:00",
  "feed_fetched_at": "2026-11-10T21:40:29-05:00",
  "venues": [
   {
@@ -1413,7 +1413,7 @@
    "slug": "nyc-dress-codes",
    "title": "NYC bar & club dress codes (checked)",
    "url": "guides/nyc-dress-codes.html",
-   "blurb": "Dress code, age and cover for NYC bars and clubs in one table, with sources and the date checked.",
+   "blurb": "Dress code, age and cover for 30 NYC bars and clubs in one table, with the source for each fact and the date we checked it.",
    "aliases": [
     "dress code",
     "dress codes",
