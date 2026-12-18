@@ -371,6 +371,23 @@ table.compare { width: 100%; border-collapse: collapse; font-size: 15px; }
 table.compare th, table.compare td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--rule); vertical-align: top; }
 table.compare th { color: var(--muted); font-weight: 600; font-size: 13px; }
 .scroll-x { overflow-x: auto; }
+/* Closed by default so the 21+ list does not own the phone screen. */
+.checked-rest {
+  margin: 8px 0 16px;
+  border: 1px solid var(--edge);
+  border-radius: var(--r-lg);
+  background: rgba(255, 255, 255, .055);
+  padding: 2px 14px 6px;
+}
+.checked-rest summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  color: var(--warm);
+  font-weight: 700;
+}
+.checked-rest .scroll-x { margin-bottom: 8px; }
 @media (max-width: 640px) {
   table.compare thead { display: none; }
   table.compare, table.compare tbody, table.compare tr, table.compare td { display: block; width: 100%; }
@@ -1973,6 +1990,7 @@ body.plan-night main.wrap > .short-answer {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     overflow: visible;
   }
+  .aff-row.is-eight { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 @media (max-width: 799px) {
   /* The fixed action bar owns the bottom of a phone. Keep the short answer

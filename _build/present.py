@@ -1210,11 +1210,12 @@ def vibe_row(cards):
     )
 
 
-def poster_row(cards, heading, note, disclosure_href, heading_id=None):
+def poster_row(cards, heading, note, disclosure_href, heading_id=None, row_class=""):
     hid = f' id="{e(heading_id)}"' if heading_id else ""
     h = f"<h2{hid}>{e(heading)}</h2>" if heading else ""
+    cls = "aff-row" + (f" {e(row_class)}" if row_class else "")
     return (
-        f'{h}<div class="aff-row">{cards}</div>'
+        f'{h}<div class="{cls}">{cards}</div>'
         f'<p class="aff-note">{e(note)} <a href="{e(disclosure_href)}">Affiliate disclosure.</a></p>'
     )
 

@@ -8,6 +8,7 @@ replacement stay absent so the branded 404.html can answer them.
 import html
 import json
 import pathlib
+import re
 
 SITE = "https://nynightlife.com"
 
@@ -106,15 +107,31 @@ REDIRECTS = {
     "blog/getting-into-exclusive-clubs.html": "/guides/nyc-dress-codes.html",
     "blog/labor-day-weekend-2026-nyc-nightlife.html": "/this-weekend/",
     "things-to-do/nyc-night-cruises-and-ferry-experiences.html": "/plans/nyc-dinner-cruises.html",
+    # Legacy URLs that still receive organic traffic (PostHog, Dec 2026).
+    # The night-map target keeps its hash for the visitor. Canonical strips it.
+    "things-to-do/nyc-helicopter-tours-guide.html": "/plans/nyc-night-tours.html",
+    "tools/nyc-nightlife-map.html": "/#night-map",
+    "plan/uber-lyft-vs-subway-nyc-night.html": "/guides/",
 }
 
 
 def redirect_html(target):
-    """noindex refresh page. Canonical points at the successor, not this URL."""
+    """noindex refresh page. Canonical points at the successor, not this URL.
+
+    A fragment is only where the visitor should land. Canonical drops it, so
+    /#night-map canonicalizes to https://nynightlife.com/ while the meta
+    refresh and location.replace still open /#night-map.
+    """
     if not target.startswith("/") or target.startswith("//"):
         raise SystemExit(f"redirect target must be a site path: {target}")
+    path, sep, frag = target.partition("#")
+    if not path.startswith("/") or path.startswith("//") or "?" in path:
+        raise SystemExit(f"redirect target must be a site path: {target}")
+    if sep and not re.fullmatch(r"[A-Za-z0-9_-]+", frag):
+        raise SystemExit(f"redirect fragment must be a page anchor: {target}")
     quoted = html.escape(target, quote=True)
-    canon = SITE + target
+    canon = SITE + path
+    shown = SITE + target
     js = json.dumps(target)
     return f"""<!doctype html>
 <html lang="en">
@@ -130,7 +147,7 @@ def redirect_html(target):
 <script>location.replace({js});</script>
 </head>
 <body>
-<p>This page has moved: <a href="{quoted}">{html.escape(canon)}</a></p>
+<p>This page has moved: <a href="{quoted}">{html.escape(shown)}</a></p>
 </body>
 </html>
 """
