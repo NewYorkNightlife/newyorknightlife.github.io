@@ -237,7 +237,7 @@ def svg_markup(features=None, box=None) -> str:
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" '
         f'class="night-map-svg" role="img" aria-labelledby="night-map-svg-title">'
         f'<title id="night-map-svg-title">New York City, five boroughs</title>'
-        f'<g class="night-map-land" fill="#141b2b" stroke="#8eb6ff" stroke-width="1.35" '
+        f'<g class="night-map-land" fill="#2b3c5c" stroke="#a9cbff" stroke-width="1.5" '
         f'stroke-linejoin="round">{body}</g>'
         f'<path id="night-route-glow" class="night-route-glow" fill="none" stroke="#ffb86b" '
         f'stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="0.28"/>'

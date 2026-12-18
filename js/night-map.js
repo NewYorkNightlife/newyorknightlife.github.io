@@ -248,7 +248,7 @@
     layout();
   }
   function homeBox() {
-    return activeBoro === 'all' || !svg ? baseView : boroughBox(activeBoro);
+    return baseView;
   }
   function boroughBox(slug) {
     var path = svg.querySelector('[data-boro="' + slug + '"]');
@@ -275,7 +275,11 @@
     closeCard();
     if (!svg) return;
     paintBoroughs();
-    animateTo(activeBoro === 'all' ? baseView : boroughBox(activeBoro));
+    // Keep all five boroughs in view. Zooming into one borough pushed the
+    // other borough labels off the map, so the next borough tap missed.
+    var full = zoomLevel() <= MIN_ZOOM + 0.02 && !goal;
+    if (!full || view.x !== baseView.x || view.y !== baseView.y) animateTo(baseView);
+    else { laid = ''; layout(); }
   }
 
   function screenPoint(vx, vy) {
@@ -371,10 +375,17 @@
     return group.items.map(function (item) { return item.slug; }).sort().join('+');
   }
 
+  function markOpenPin() {
+    var all = pinLayer.querySelectorAll('.nmap-pin');
+    for (var i = 0; i < all.length; i++) {
+      all[i].classList.toggle('is-open', !!openKey && !card.hidden && all[i].getAttribute('data-key') === openKey);
+    }
+  }
   function closeCard(restore) {
     openKey = '';
     card.hidden = true;
     card.textContent = '';
+    markOpenPin();
     closedAt = Date.now();
     var target = restore && restore.isConnected && restore.focus ? restore : stage;
     if (!target || !target.focus) return;
@@ -422,6 +433,7 @@
     if (!venues.length) return;
     openKey = key;
     card.hidden = false;
+    markOpenPin();
     card.textContent = '';
     card.classList.toggle('is-stack', venues.length > 1);
     var close = document.createElement('button');
@@ -507,12 +519,7 @@
           btn.appendChild(count);
         }
         btn.addEventListener('click', function (event) {
-          if (swallowClick || Date.now() - closedAt < 400) return;
-          var spread = groupSpan(group);
-          if (group.items.length > 1 && (spread.w > 28 || spread.h > 28) && zoomLevel() < MAX_ZOOM - 0.05) {
-            zoomToGroup(group);
-            return;
-          }
+          if (swallowClick) return;
           openCard(group, btn);
           if (event.detail === 0) {
             var link = card.querySelector('a');
@@ -521,12 +528,11 @@
         });
         btn.addEventListener('focus', function () {
           if (skipOpenOnFocus || Date.now() - closedAt < 400) return;
-          var spread = groupSpan(group);
-          if (group.items.length > 1 && (spread.w > 28 || spread.h > 28) && zoomLevel() < MAX_ZOOM - 0.05) return;
           openCard(group, btn);
         });
         pinLayer.appendChild(btn);
       });
+      markOpenPin();
       if (focusSlug) {
         var again = pinLayer.querySelector('[data-slug="' + focusSlug + '"]');
         if (again) again.focus();
@@ -666,6 +672,13 @@
         suppressClick = false;
         return;
       }
+      var land = event.target && event.target.closest ? event.target.closest('.night-map-land path[data-boro]') : null;
+      if (land) {
+        var slug = land.getAttribute('data-boro');
+        if (slug !== activeBoro) showBorough(slug);
+        else if (!card.hidden) closeCard(stage);
+        return;
+      }
       if (!card.hidden && !isControl(event.target)) closeCard(stage);
     }, true);
 
@@ -684,7 +697,7 @@
       if (!mouse || event.pointerId !== mouse.id) return;
       var dx = event.clientX - mouse.x;
       var dy = event.clientY - mouse.y;
-      if (!mouse.moved && Math.hypot(dx, dy) < 4) return;
+      if (!mouse.moved && Math.hypot(dx, dy) < 8) return;
       if (!mouse.moved) {
         mouse.moved = true;
         cancelAnim();
@@ -866,6 +879,16 @@
     baseView = { x: box[0], y: box[1], w: box[2], h: box[3] };
     view = baseView;
     svg.setAttribute('focusable', 'false');
+    // Mark borough shapes as clickable so a phone tap on land is not
+    // retargeted by the browser to a nearby pin or label.
+    var lands = svg.querySelectorAll('.night-map-land path');
+    for (var li = 0; li < lands.length; li++) {
+      if (!lands[li].onclick) lands[li].onclick = function () {};
+    }
+    if (card.parentNode === stage && stage.parentNode) {
+      stage.parentNode.insertBefore(card, stage.nextSibling);
+      card.classList.add('is-below');
+    }
     rememberLabels();
     bindFilters();
     bindGestures();
