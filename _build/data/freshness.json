@@ -2,8 +2,8 @@
  "version": 1,
  "pages": {
   "/": {
-   "hash": "b99cb6e3bae37e9489f02f84ddadc2f9e88bf0379181f12a8642d3e07d29da3e",
-   "lastmod": "2026-12-17"
+   "hash": "94beceb7e992fbd0782caf6f73f458eba0863049f32a165e7f33ac2f164bfea3",
+   "lastmod": "2026-12-18"
   },
   "/about.html": {
    "hash": "435836361a7a93dedf160cfd0e1ee01494d1cf8101fa23d560ed60dbf4bfe0b8",
@@ -62,8 +62,8 @@
    "lastmod": "2026-12-14"
   },
   "/guides/under-21-nyc-bars-clubs.html": {
-   "hash": "cf5068fcad060a3c950535b96402458d784890310188a5cb1b8b3255ff395570",
-   "lastmod": "2026-12-14"
+   "hash": "8efc48fc432709a3aa64cf7d5f84794301a55951eea5b4ac904867f87ed9c29e",
+   "lastmod": "2026-12-18"
   },
   "/how-we-check.html": {
    "hash": "ebe98efc095c3997335ad17b2caf590cde7f1a58109a864a90d225f1be8c5cf8",
@@ -110,52 +110,52 @@
    "lastmod": "2026-12-17"
   },
   "/tonight/": {
-   "hash": "df5972707f1ca225cb88c25d2c1fd60fb2b74fe9e9555f7560a4fdf62e5ec6dc",
-   "lastmod": "2026-12-17"
+   "hash": "e7dd2822703b50bee77f0400bed6b75b0b73078b488a9463fede0d705a888a32",
+   "lastmod": "2026-12-18"
   },
   "/venues/": {
    "hash": "6b00a9e5ad73a7eeba196c5775d241505967cdfa2400a506506aee9cda024469",
    "lastmod": "2026-12-17"
   },
   "/venues/230-fifth-rooftop.html": {
-   "hash": "5a18f23605d8be49ed3a5f7b04ec899755f30a37e06c527f50b40a5f81268c68",
-   "lastmod": "2026-12-17"
+   "hash": "403041bd3856134d173e60799f650244876bcc2792c7b7f396d6219848ab405f",
+   "lastmod": "2026-12-18"
   },
   "/venues/attaboy.html": {
-   "hash": "d059573aa37481eb37c162fec51b7e27448267c5535e03a18cbbdd0f9556c658",
-   "lastmod": "2026-12-17"
+   "hash": "ab9bc9ea782fffe0825ec29dc744f7cbb6c76c85ed91fdc11b8798d800450829",
+   "lastmod": "2026-12-18"
   },
   "/venues/beauty-and-essex.html": {
-   "hash": "6db6c1c22ec355afd2bda0cd8b9ec5b90e34027e32840c31360109d05b3dfcb7",
-   "lastmod": "2026-12-17"
+   "hash": "2430c5255fe5c96548001343fd739323385738a92e6a39693b1a58991d6df1ad",
+   "lastmod": "2026-12-18"
   },
   "/venues/bossa-nova-civic-club.html": {
-   "hash": "f398284185efa133234f449e3f6443855ba5724fb22d457b355a9243086ae1d0",
-   "lastmod": "2026-12-17"
+   "hash": "ee1ec1be80b38f4e8aba4d0671053a11591043b3d62473cc6bf25e46202ee488",
+   "lastmod": "2026-12-18"
   },
   "/venues/brooklyn-mirage.html": {
    "hash": "b3a7956fc417e49a06888db5adc14fdd32e8ad7d3169e38f98612b8824c40ec3",
    "lastmod": "2026-12-17"
   },
   "/venues/death-and-co.html": {
-   "hash": "013ce38e364e1627bed5e953150cf18aeba4260791202eb6a07af2b72ee0109f",
-   "lastmod": "2026-12-17"
+   "hash": "75681ea160197530e337043a25d8d8df1f77caec8aa550c9f2b6914856b7fa90",
+   "lastmod": "2026-12-18"
   },
   "/venues/elsewhere.html": {
    "hash": "74016552d5ee7430c2c3ac09dea3e73db43b40b0219b3432f92875e5ed31c220",
    "lastmod": "2026-12-17"
   },
   "/venues/employees-only.html": {
-   "hash": "0f3fe8402e4668e1fcbc7f463a5f292ab8b66886ceeeae738d65be818ee298c9",
-   "lastmod": "2026-12-17"
+   "hash": "33396d82aba93c75943d073a6ee84d0d3fa785d81fcf5346382947154b6dbf69",
+   "lastmod": "2026-12-18"
   },
   "/venues/good-room.html": {
    "hash": "c1b699b2eeeb7f90fe0419c9f85160c5ea43e3238c205df0218f4dc838b588af",
    "lastmod": "2026-12-17"
   },
   "/venues/harriets-rooftop.html": {
-   "hash": "7163ca1dfe782a9edfe10c1899ee94f2bda825ca8c536d7fccbbd12931a8942a",
-   "lastmod": "2026-12-17"
+   "hash": "293200966333351ff1dfcbf97f555552e817641269ae2c41d607f1ac01f0f270",
+   "lastmod": "2026-12-18"
   },
   "/venues/house-of-yes.html": {
    "hash": "71cf1074982e53fb89b2dc94137108066aa1aabcbfd23820c83a55be916d2667",
@@ -166,36 +166,36 @@
    "lastmod": "2026-12-17"
   },
   "/venues/le-bain.html": {
-   "hash": "a0069aafe7ea2ae23201baae1f4b223a458334ecac2f10ad5a824990edf6aa80",
-   "lastmod": "2026-12-17"
+   "hash": "f949ee851d81780ba654f667c5aaf507e4c9afc73e0938fc61fcc340d3fed28e",
+   "lastmod": "2026-12-18"
   },
   "/venues/magic-hour-rooftop.html": {
-   "hash": "9ebed308c886cdd6eaf50b7a5c4e3791397967cfa1926f3247c75c85bda87639",
-   "lastmod": "2026-12-17"
+   "hash": "fbd1dc74850b754f946c5a3b24e2f8bcdb1c2fe672c5277ebf83878fd0b8fb8a",
+   "lastmod": "2026-12-18"
   },
   "/venues/marquee-new-york.html": {
-   "hash": "a69a4a494fa4b6f496d1917bdab3ea3506e14cf61b395fc78d792d6b0a32648a",
-   "lastmod": "2026-12-17"
+   "hash": "424036a5aec4b85c956ca651fe2436048fa148aac5b2c328af5dce4e24c1c071",
+   "lastmod": "2026-12-18"
   },
   "/venues/mr-purple.html": {
-   "hash": "b6e6679b2ed34d06a3677b4a26143bbbfd356d679381cecb2d77d3aaa1005e7b",
-   "lastmod": "2026-12-17"
+   "hash": "23eac89f6d5b4de9417307e11b70fac4c770d0702ac311ff851c4016d12f1917",
+   "lastmod": "2026-12-18"
   },
   "/venues/musica-club.html": {
    "hash": "a9df7c40be50ff02daeb49409776a77d66703492153a5b7c000d52e05dffe938",
    "lastmod": "2026-12-17"
   },
   "/venues/nebula.html": {
-   "hash": "c7bcc51d0849548aa7c1357f759399105cb87fe2e4837be47aa948639926105d",
-   "lastmod": "2026-12-17"
+   "hash": "85585d4320b940e6e50fa81c6172af91e46ac2b8a6138b1cbf8ca4b07e3f5288",
+   "lastmod": "2026-12-18"
   },
   "/venues/nowadays.html": {
-   "hash": "d767d422c59ef7bcb267006e917b4619decb87d30bcc72c5e59269f074e503c5",
-   "lastmod": "2026-12-17"
+   "hash": "bf9592d45050d1f1a89e2c414c86cc5c355da90367b16abd537de917441c6030",
+   "lastmod": "2026-12-18"
   },
   "/venues/ophelia-lounge.html": {
-   "hash": "5f85268dfdc0a93f078a3833cba744915d6a4b143d1fd230be72b17a3de11fbb",
-   "lastmod": "2026-12-17"
+   "hash": "675b73b8a78181d2f922d3766f6795f2c8c481c2857a509062a075b7c4cf1b0d",
+   "lastmod": "2026-12-18"
   },
   "/venues/pacha-new-york.html": {
    "hash": "2dc2b41dd8cf7e1851a80e92a3f1ace36c06ec81810317639c968ef166b2572d",
@@ -206,36 +206,36 @@
    "lastmod": "2026-12-17"
   },
   "/venues/phd-rooftop-lounge.html": {
-   "hash": "14263d29a9ee65e2281e71635f5bc769c446643412934309e670c1aeff782cb1",
-   "lastmod": "2026-12-17"
+   "hash": "61fd0a8044a062a64868e94377a79c9f32b0e22d248418089a2361af77359b8b",
+   "lastmod": "2026-12-18"
   },
   "/venues/please-dont-tell.html": {
-   "hash": "b5d359835fcb4e48df346903dd8e86ab6b6aae8cb66a0785d35cca17f7d0ebe7",
-   "lastmod": "2026-12-17"
+   "hash": "61c6cbe9575fccf0b6d8147a0bd6cb3d5e3c51ef1e9824fb0da4b7461d6935e4",
+   "lastmod": "2026-12-18"
   },
   "/venues/public-records.html": {
-   "hash": "e908adf5a436599c3f3858fb1579b59a5ab319dcf3ed38b2f40739497bc81c1e",
-   "lastmod": "2026-12-17"
+   "hash": "8df89ad541d579b353a8e9f8ad24ce5e5b1bfe32d04289dbee9c0dc059bda623",
+   "lastmod": "2026-12-18"
   },
   "/venues/somewhere-nowhere.html": {
-   "hash": "f0bf6f8570ce0c6ed97234af981f835c7f9982e13299d614a3cdf948e82edd05",
-   "lastmod": "2026-12-17"
+   "hash": "dfa95edfdc6bf5ec99f1ef27826e2ab6061134e0de8c06a057b300938d4b1e74",
+   "lastmod": "2026-12-18"
   },
   "/venues/the-back-room.html": {
-   "hash": "7b7326e7d5736db4ff20fdf3e11ccf5b95b07ad30a04ac6abd9520c6ddb174a2",
-   "lastmod": "2026-12-17"
+   "hash": "4dca9bcaed550e7d25a8e41fdb3f9827722bbdb55b089a75880674107204da55",
+   "lastmod": "2026-12-18"
   },
   "/venues/the-box.html": {
-   "hash": "3f939e8e08e49e482b6ec04c514223293a19efc673c37834acdf779711104159",
-   "lastmod": "2026-12-17"
+   "hash": "2fadb853992b5fbd6833cd8be59ab07bb052f9ee457238f141d98129cf1b5485",
+   "lastmod": "2026-12-18"
   },
   "/venues/the-dead-rabbit.html": {
-   "hash": "0bc1e3c39098e11cf77333e8f16a318a4f545ffeb914a516c4c8df4655132f33",
-   "lastmod": "2026-12-17"
+   "hash": "8b9ffb249d41b8f529b9e41ecf2925ac523eec58850811f84a5e2af3942dc4f7",
+   "lastmod": "2026-12-18"
   },
   "/venues/westlight.html": {
-   "hash": "a7364158bceaa4a17c27319259820dc59b0d2cc9b173e92020e0f90b1d51af93",
-   "lastmod": "2026-12-17"
+   "hash": "960e47bb8c045598f454d7d0141ed8015844783af2b2fa1b7af220725ec4451d",
+   "lastmod": "2026-12-18"
   }
  }
 }

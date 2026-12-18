@@ -639,6 +639,36 @@ def main():
         fail("friday-night redirect is not a noindex refresh to /tonight/")
     if "noindex" not in moved:
         fail("friday-night redirect is indexable")
+    sys.path.insert(0, str(ROOT / "_build"))
+    import redirects
+    legacy = {
+        "things-to-do/nyc-helicopter-tours-guide.html": "/plans/nyc-night-tours.html",
+        "tools/nyc-nightlife-map.html": "/#night-map",
+        "plan/uber-lyft-vs-subway-nyc-night.html": "/guides/",
+    }
+    for rel, target in legacy.items():
+        if redirects.REDIRECTS.get(rel) != target:
+            fail(f"{rel} is not registered to {target}")
+        page = ROOT / rel
+        if not page.is_file():
+            fail(f"missing redirect file {rel}")
+            continue
+        text = page.read_text(encoding="utf-8")
+        if text != redirects.redirect_html(target):
+            fail(f"{rel} is not the generated redirect to {target}")
+        path_only = target.split("#", 1)[0]
+        canon = "https://nynightlife.com" + path_only
+        if f'rel="canonical" href="{canon}"' not in text:
+            fail(f"{rel} canonical is not {canon}")
+        if f'content="0; url={target}"' not in text or f'location.replace("{target}")' not in text:
+            fail(f"{rel} does not send visitors to {target}")
+        if "noindex" not in text or "59f0bf98-cda3-4aaf-9bd2-b750205147c8" not in text:
+            fail(f"{rel} dropped noindex or the impact verification tag")
+        if f"https://nynightlife.com/{rel}" in sitemap:
+            fail(f"sitemap lists redirect {rel}")
+    map_redirect = (ROOT / "tools" / "nyc-nightlife-map.html").read_text(encoding="utf-8")
+    if 'rel="canonical" href="https://nynightlife.com/#night-map"' in map_redirect:
+        fail("night-map redirect kept the hash on the canonical URL")
     nye_old = (ROOT / "seasonal" / "new-years-eve-nyc-nightlife.html").read_text(encoding="utf-8")
     if "/guides/nyc-new-years-eve.html" not in nye_old:
         fail("old NYE URL does not point at the new guide")
@@ -788,10 +818,18 @@ def main():
     matched = [a for q, a in visible_faq if q.startswith("Can you go to bars or clubs in NYC under 21?")]
     if not matched or matched[0] != short_text:
         fail("under-21 short answer does not match the FAQ answer")
-    if article_dates != ["2026-12-14"]:
+    if article_dates != ["2026-12-18"]:
         fail(f"under-21 dateModified {article_dates}")
-    if 'datetime="2026-12-14"' not in under:
-        fail("under-21 visible Updated date is not 2026-12-14")
+    if 'datetime="2026-12-18"' not in under:
+        fail("under-21 visible Updated date is not 2026-12-18")
+    if under.find('id="admit"') > under.find('id="book"') or under.find('id="book"') > under.find('id="rest"'):
+        fail("under-21 bookable nights are not between who-gets-in and the other-venues list")
+    if '<details class="checked-rest"' not in under or " checked venues</summary>" not in under:
+        fail("under-21 21+ list is not a closed disclosure")
+    if '<details class="checked-rest" open' in under:
+        fail("under-21 21+ list should start closed")
+    if under.count('data-partner="viator"') != 4 or under.count('data-partner="klook"') != 4:
+        fail("under-21 page lost a Viator or Klook sponsored link")
     for vp in sorted((ROOT / "venues").glob("*.html")):
         if vp.name == "index.html":
             continue

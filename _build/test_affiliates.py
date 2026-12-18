@@ -223,13 +223,35 @@ def main():
         errors += _fail("dress-code posters invented a price")
     under = (root / "guides" / "under-21-nyc-bars-clubs.html").read_text(encoding="utf-8")
     under_book = under.split('id="book"', 1)[-1].split('id="questions"', 1)[0]
-    if under_book.count('class="aff-poster"') != 4 or "Not a bar" not in under:
-        errors += _fail("under-21 page should be four Klook posters")
+    if under.find('id="admit"') > under.find('id="book"') or under.find('id="book"') > under.find('id="rest"'):
+        errors += _fail("under-21 bookable nights should sit after who-gets-in and before the 21+ list")
+    if under_book.count('class="aff-poster"') != 8 or "Not a bar" not in under:
+        errors += _fail("under-21 page should be four Viator posters and four Klook posters")
+    if under_book.count('data-partner="viator"') != 4 or under_book.count('data-partner="klook"') != 4:
+        errors += _fail("under-21 posters should be four Viator and four Klook")
+    if under_book.count('data-partner="viator" data-placement="under-21"') != 4:
+        errors += _fail("under-21 Viator placement")
+    if under_book.count('data-placement="klook:under-21"') != 4:
+        errors += _fail("under-21 Klook placement")
+    if under_book.count("campaign=nynightlife-under-21") != 4 or "pid=P00330813" not in under_book:
+        errors += _fail("under-21 Viator campaign")
+    if 'rel="sponsored nofollow noopener"' not in under_book or "Affiliate disclosure." not in under_book:
+        errors += _fail("under-21 posters missing sponsored rel or disclosure")
+    for needle in (
+        "text=New+York+City+night+tours",
+        "text=New+York+City+sunset+cruise",
+        "text=New+York+City+comedy+show+tickets",
+        "/New-York-City-Holiday-Lights-Tour/",
+    ):
+        if needle not in under_book:
+            errors += _fail(f"under-21 page missing Viator link {needle}")
     for adid in ("1599974", "1599975", "1599976", "1599977"):
         if f"aff_adid={adid}" not in under_book:
             errors += _fail(f"under-21 page missing Klook ad {adid}")
     if "1599978" in under_book or "1599979" in under_book or re.search(r"\$\d", under_book):
         errors += _fail("under-21 posters added Go City, the destination link, or a price")
+    if "bar+crawl" in under_book or "Fabulous-Drag" in under_book:
+        errors += _fail("under-21 posters added a bar crawl or the drag night")
     for slug in ("the-box", "mr-purple", "nebula"):
         page = (root / "venues" / f"{slug}.html").read_text(encoding="utf-8")
         if "Make a night of it" not in page or page.count('class="aff-poster"') != 3:
