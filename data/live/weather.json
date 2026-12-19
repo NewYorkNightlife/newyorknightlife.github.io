@@ -1,12 +1,12 @@
 {
- "end": "2026-12-19T06:00:00-05:00",
- "fetched": "2026-12-19T09:09:56+00:00",
+ "end": "2026-12-20T06:00:00-05:00",
+ "fetched": "2026-12-19T18:23:29+00:00",
  "issued": "2026-12-19T06:20:17+00:00",
- "period": "Overnight",
+ "period": "Tonight",
  "rain_pct": 0,
- "short": "Mostly Cloudy",
+ "short": "Partly Cloudy",
  "source": "National Weather Service (weather.gov)",
- "start": "2026-12-19T01:00:00-05:00",
- "temp_f": 35,
- "wind": "6 mph NW"
+ "start": "2026-12-19T18:00:00-05:00",
+ "temp_f": 29,
+ "wind": "5 to 8 mph NW"
 }
