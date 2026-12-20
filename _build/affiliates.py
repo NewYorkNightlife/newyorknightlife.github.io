@@ -222,6 +222,8 @@ KLOOK_AHEAD = ("top-of-the-rock", "harbor-lights", "lion-king", "citypass", "goc
 KLOOK_VISITOR = KLOOK_AHEAD + ("ny-destination",)
 KLOOK_HARBOR = ("harbor-lights",)
 KLOOK_SHOW = ("lion-king",)
+# Tonight: evening cruise, night deck, Broadway. Search-free portal links only.
+KLOOK_TONIGHT = ("harbor-lights", "top-of-the-rock", "lion-king")
 
 
 def href(offer, campaign):

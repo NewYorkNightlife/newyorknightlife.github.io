@@ -107,10 +107,16 @@
      mentions viator.com on some other site stays an outbound click.
      Longest match wins: affiliate.klook.com is not reported as klook.com.
      www. is stripped. Config AFFILIATE stays in the list so a host added there
-     is tracked too. Fever's site host is feverup.com; fever.com is the same partner. */
-  var AFFILIATE_HOSTS = ["affiliate.klook.com", "viator.com", "klook.com", "getyourguide.com", "ticketmaster.com", "feverup.com", "fever.com"];
+     is tracked too.
+     affiliate_click is only for currently commissionable partners (Viator, Klook).
+     Unmonetized ticket hosts fire ticket_click. Other outbound hosts, including
+     GetYourGuide and Fever until those programs are live, stay outbound_click.
+     universe.com is on TICKET_HOSTS because Ticketmaster Discovery returns those
+     event URLs on the live feed. */
+  var AFFILIATE_HOSTS = ["affiliate.klook.com", "viator.com", "klook.com"];
+  var TICKET_HOSTS = ["ticketmaster.com", "universe.com"];
 
-  function affiliatePartner(el, href) {
+  function linkHost(el, href) {
     var host = "";
     try {
       if (el && el.hostname) host = String(el.hostname);
@@ -118,11 +124,10 @@
     } catch (_) { host = ""; }
     host = host.toLowerCase();
     if (host.slice(0, 4) === "www.") host = host.slice(4);
-    var bases = AFFILIATE_HOSTS.slice();
-    for (var n = 0; n < AFFILIATE.length; n++) {
-      var configured = String(AFFILIATE[n] || "").toLowerCase().replace(/^www\./, "");
-      if (configured && configured.indexOf(".") !== -1 && bases.indexOf(configured) === -1) bases.push(configured);
-    }
+    return host;
+  }
+
+  function matchHost(host, bases) {
     var best = "";
     for (var i = 0; i < bases.length; i++) {
       var base = bases[i];
@@ -131,6 +136,19 @@
       }
     }
     return best;
+  }
+
+  function affiliatePartner(el, href) {
+    var bases = AFFILIATE_HOSTS.slice();
+    for (var n = 0; n < AFFILIATE.length; n++) {
+      var configured = String(AFFILIATE[n] || "").toLowerCase().replace(/^www\./, "");
+      if (configured && configured.indexOf(".") !== -1 && bases.indexOf(configured) === -1) bases.push(configured);
+    }
+    return matchHost(linkHost(el, href), bases);
+  }
+
+  function ticketPartner(el, href) {
+    return matchHost(linkHost(el, href), TICKET_HOSTS);
   }
 
   /* document capture, not a per-link bind: cards injected later (Tonight's
@@ -154,6 +172,16 @@
       affiliate.$pathname = window.location.pathname || "";
       if (el.dataset && el.dataset.placement) affiliate.placement = String(el.dataset.placement).slice(0, 80);
       return window.siteTrack('affiliate_click', affiliate, {beforeLeaving: true});
+    }
+    var ticket = href ? ticketPartner(el, href) : "";
+    if (ticket) {
+      var ticketHit = {};
+      ticketHit.partner = ticket;
+      ticketHit.href = String((el.href || href)).slice(0, 500);
+      ticketHit.link_text = inPrivate ? "(private area)" : (el.textContent || "").replace(/\s+/g, " ").trim().slice(0, 120);
+      ticketHit.$pathname = window.location.pathname || "";
+      if (el.dataset && el.dataset.placement) ticketHit.placement = String(el.dataset.placement).slice(0, 80);
+      return window.siteTrack('ticket_click', ticketHit, {beforeLeaving: true});
     }
     if (el.hostname && LIVE_HOSTS.indexOf(el.hostname) === -1 && el.hostname !== window.location.hostname && /^https?:/i.test(href)) {
       return window.siteTrack('outbound_click', {event_label: label, link_host: el.hostname}, {beforeLeaving: true});

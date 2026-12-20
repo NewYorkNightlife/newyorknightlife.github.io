@@ -380,6 +380,25 @@ def main():
             fail("events.json contains a key")
     if "pid=P00330813" not in tonight or "mcid=42383" not in tonight:
         fail("tonight page lost the viator affiliate")
+    tonight_sec = tonight.find('data-night-page="tonight"')
+    book = tonight.find("<h2>Book a night out</h2>")
+    week = tonight.find("data-week-events")
+    questions = tonight.find('id="questions"')
+    open_now = tonight.find("Open now, from checked hours")
+    good = tonight.find("<h2>Good to know</h2>")
+    if min(tonight_sec, book, week, questions, open_now, good) < 0 or not (tonight_sec < book < week < questions < open_now < good):
+        fail("tonight booking block is not directly after Tonight and before This week")
+    book_html = tonight[book:week]
+    if book_html.count('data-partner="viator"') != 3 or book_html.count('data-partner="klook"') != 3:
+        fail("tonight booking block should be three Viator cards and three Klook cards")
+    if book_html.count('data-placement="tonight"') != 3 or book_html.count('data-placement="klook:tonight"') != 3:
+        fail("tonight booking placement")
+    if book_html.count('rel="sponsored nofollow noopener"') != 6 or "Affiliate disclosure." not in book_html:
+        fail("tonight booking block missing sponsored rel or disclosure")
+    if "affiliate.klook.com" not in book_html or "campaign=nynightlife-tonight" not in book_html:
+        fail("tonight booking block lost a Klook portal link or the Viator campaign")
+    if tonight.find("<h2>Book a night out</h2>", book + 1) != -1:
+        fail("tonight page repeated the booking block")
     for label, text in (("home", home), ("tonight", tonight)):
         if re.search(r"\b(list|lists) 0\b", text) or re.search(r"\b0 events\b", text) or re.search(r"\b0 tonight\b", text):
             fail(f"{label} shows a bare zero count")
