@@ -1,12 +1,12 @@
 {
  "end": "2026-12-20T06:00:00-05:00",
- "fetched": "2026-12-19T22:05:38+00:00",
- "issued": "2026-12-19T18:42:51+00:00",
+ "fetched": "2026-12-20T01:54:45+00:00",
+ "issued": "2026-12-20T00:34:28+00:00",
  "period": "Tonight",
  "rain_pct": 0,
  "short": "Partly Cloudy",
  "source": "National Weather Service (weather.gov)",
- "start": "2026-12-19T18:00:00-05:00",
+ "start": "2026-12-19T20:00:00-05:00",
  "temp_f": 30,
  "wind": "3 to 7 mph NW"
 }
