@@ -139,7 +139,7 @@ def tonight_page(H, vs):
         ("Where do these event listings come from?",
          "NYC Parks public events and NYC permitted events, both from NYC Open Data, plus Ticketmaster Discovery when the site's build has a key. We do not scrape Resident Advisor or SeatGeek."),
         ("Are Ticketmaster links affiliate links?",
-         "No. The button goes to the event URL Ticketmaster returned. Viator booking links elsewhere on the page are the affiliate links, and they are labeled."),
+         "No. The button goes to the event URL Ticketmaster returned. Viator links are affiliate links (partner ID P00330813) and Klook links are affiliate links (account AID 145278). Both are marked sponsored."),
         ("Why is a show missing?",
          "The parks feed is mostly daytime programs, and we keep concerts, festivals, theater, and dance performances. Ticketmaster is limited to the next seven days in New York City. Anything outside those feeds is not listed."),
     ]
@@ -155,6 +155,8 @@ def tonight_page(H, vs):
 {present.answer_box(short, "tonight")}
 {present.route_html()}
 {tonight_html}
+{affiliates.block(affiliates.TONIGHT, "nynightlife-tonight", "tonight", u, "Book a night out", "Viator listings for a night out, separate from tonight's event feed. " + affiliates.NOTE)}
+{affiliates.klook_block(affiliates.KLOOK_TONIGHT, "klook:tonight", u, "On Klook", "Klook listings for an evening cruise, Top of the Rock, and Broadway, separate from the Viator links above. " + affiliates.NOTE)}
 {present.events_html(later[:24], later_heading, week_note, "No later listings in this feed.", "data-week-events")}
 {present.faq_html(faqs)}
 <h2>Open now, from checked hours</h2>
@@ -169,7 +171,6 @@ def tonight_page(H, vs):
 <li>Comedy tonight: <a href="{u('/guides/nyc-comedy-clubs.html')}">clubs we could verify</a>, plus any comedy row in the feed above.</li>
 <li>Lights, winter villages, and Christmas Eve hours we could verify: <a href="{u('/guides/nyc-holiday-nights.html')}">holiday nights 2026</a>.</li>
 <li>Free after 5pm: the ferry, the lights walk, Bryant Park skating, and free rows in this feed. <a href="{u('/guides/free-things-to-do-nyc-at-night.html')}">Free things to do in NYC at night</a>.</li></ul>
-{affiliates.block(affiliates.TONIGHT, "nynightlife-tonight", "tonight", u, "Book a night out")}
 {newsletter_block(H)}
 <script defer src="{u('/js/live.js')}?v={H['LIVE_V']}"></script>
 <script defer src="{H['tonight_js']}"></script>"""

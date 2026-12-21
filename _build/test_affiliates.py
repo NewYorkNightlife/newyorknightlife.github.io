@@ -124,6 +124,7 @@ def main():
         ("ahead", affiliates.KLOOK_AHEAD),
         ("harbor", affiliates.KLOOK_HARBOR),
         ("show", affiliates.KLOOK_SHOW),
+        ("tonight", affiliates.KLOOK_TONIGHT),
     )
     for name, ids in groups:
         card = affiliates.klook_block(ids, "klook:test", u, "Book ahead")
@@ -164,6 +165,7 @@ def main():
         "venues/the-box.html": affiliates.KLOOK_HARBOR,
         "venues/mr-purple.html": affiliates.KLOOK_HARBOR,
         "venues/nebula.html": affiliates.KLOOK_HARBOR,
+        "tonight/index.html": affiliates.KLOOK_TONIGHT,
     }
     seen = []
     for path in sorted(root.rglob("*.html")):
@@ -203,7 +205,8 @@ def main():
         errors += _fail("analytics.js does not record viator and klook partner and placement")
     for needle in (
         "affiliate.href", "affiliate.link_text", "affiliate.$pathname",
-        "transport: 'sendBeacon'", "getyourguide.com", "ticketmaster.com", "feverup.com", "klook.com",
+        "transport: 'sendBeacon'", "ticketmaster.com", "universe.com", "klook.com",
+        "ticket_click", "TICKET_HOSTS",
         "document.addEventListener('click'",
     ):
         if needle not in js:
