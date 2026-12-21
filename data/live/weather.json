@@ -1,12 +1,12 @@
 {
  "end": "2026-12-21T06:00:00-05:00",
- "fetched": "2026-12-20T22:20:34+00:00",
- "issued": "2026-12-20T18:31:39+00:00",
- "period": "Tonight",
- "rain_pct": 12,
- "short": "Mostly Cloudy",
+ "fetched": "2026-12-21T10:30:00+00:00",
+ "issued": "2026-12-21T06:24:08+00:00",
+ "period": "Overnight",
+ "rain_pct": 16,
+ "short": "Slight Chance Light Rain",
  "source": "National Weather Service (weather.gov)",
- "start": "2026-12-20T18:00:00-05:00",
+ "start": "2026-12-21T03:00:00-05:00",
  "temp_f": 40,
- "wind": "7 to 13 mph SW"
+ "wind": "10 mph SW"
 }
