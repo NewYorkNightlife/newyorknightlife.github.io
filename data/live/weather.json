@@ -1,12 +1,12 @@
 {
- "end": "2026-12-22T06:00:00-05:00",
- "fetched": "2026-12-21T22:03:34+00:00",
- "issued": "2026-12-21T18:37:44+00:00",
+ "end": "2026-12-23T06:00:00-05:00",
+ "fetched": "2026-12-22T20:24:55+00:00",
+ "issued": "2026-12-22T19:11:53+00:00",
  "period": "Tonight",
  "rain_pct": 0,
- "short": "Clear",
+ "short": "Mostly Clear",
  "source": "National Weather Service (weather.gov)",
- "start": "2026-12-21T18:00:00-05:00",
- "temp_f": 36,
- "wind": "6 to 10 mph W"
+ "start": "2026-12-22T18:00:00-05:00",
+ "temp_f": 40,
+ "wind": "5 mph SE"
 }

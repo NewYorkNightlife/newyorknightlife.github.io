@@ -1,23 +1,14 @@
 {
- "fetched": "2026-12-22T03:55:28+00:00",
+ "fetched": "2026-12-22T20:24:55+00:00",
  "items": [
   {
-   "address": "9406 3rd Ave",
+   "address": "5118 7th Ave",
    "borough": "Brooklyn",
-   "id": "0240-26-162887",
+   "id": "0240-26-162889",
    "issued": "2026-12-21",
-   "name": "Common 3rd Ave Inc.",
+   "name": "ICERA LLC",
    "type": "Wine and beer (restaurant/bar)",
-   "zip": "11209"
-  },
-  {
-   "address": "132 7th Ave",
-   "borough": "Manhattan",
-   "id": "0340-26-162930",
-   "issued": "2026-12-21",
-   "name": "132 7th Ave Mgmt, LLC",
-   "type": "Full liquor (restaurant/bar)",
-   "zip": "10011"
+   "zip": "11220"
   },
   {
    "address": "417 Nostrand Ave",
@@ -29,13 +20,13 @@
    "zip": "11216"
   },
   {
-   "address": "5118 7th Ave",
-   "borough": "Brooklyn",
-   "id": "0240-26-162889",
+   "address": "132 7th Ave",
+   "borough": "Manhattan",
+   "id": "0340-26-162930",
    "issued": "2026-12-21",
-   "name": "ICERA LLC",
-   "type": "Wine and beer (restaurant/bar)",
-   "zip": "11220"
+   "name": "132 7th Ave Mgmt, LLC",
+   "type": "Full liquor (restaurant/bar)",
+   "zip": "10011"
   },
   {
    "address": "2351 86th St",
@@ -47,13 +38,13 @@
    "zip": "11214"
   },
   {
-   "address": "109 W 38th St",
-   "borough": "Manhattan",
-   "id": "0340-26-162840",
-   "issued": "2026-12-18",
-   "name": "Eastern Feast LLC",
-   "type": "Full liquor (restaurant/bar)",
-   "zip": "10018"
+   "address": "9406 3rd Ave",
+   "borough": "Brooklyn",
+   "id": "0240-26-162887",
+   "issued": "2026-12-21",
+   "name": "Common 3rd Ave Inc.",
+   "type": "Wine and beer (restaurant/bar)",
+   "zip": "11209"
   },
   {
    "address": "152-22 Northern Blvd",
@@ -74,31 +65,13 @@
    "zip": "11231"
   },
   {
-   "address": "444 446 Columbus Ave",
+   "address": "109 W 38th St",
    "borough": "Manhattan",
-   "id": "0340-26-162755",
-   "issued": "2026-12-17",
-   "name": "Boucherie Upper West LLC",
+   "id": "0340-26-162840",
+   "issued": "2026-12-18",
+   "name": "Eastern Feast LLC",
    "type": "Full liquor (restaurant/bar)",
-   "zip": "10024"
-  },
-  {
-   "address": "1614 3rd Ave",
-   "borough": "Manhattan",
-   "id": "0340-26-162748",
-   "issued": "2026-12-17",
-   "name": "Top Table LLC",
-   "type": "Full liquor (restaurant/bar)",
-   "zip": "10128"
-  },
-  {
-   "address": "1579 Saint Nicholas Ave",
-   "borough": "Manhattan",
-   "id": "0340-26-162731",
-   "issued": "2026-12-17",
-   "name": "Tu Cocina Latina Restaurant Inc.",
-   "type": "Full liquor (restaurant/bar)",
-   "zip": "10040"
+   "zip": "10018"
   },
   {
    "address": "928 2nd Ave",
@@ -110,13 +83,13 @@
    "zip": "10022"
   },
   {
-   "address": "101-06 Northern Blvd",
-   "borough": "Queens",
-   "id": "0240-26-162729",
+   "address": "444 446 Columbus Ave",
+   "borough": "Manhattan",
+   "id": "0340-26-162755",
    "issued": "2026-12-17",
-   "name": "Antojitos EL Mijin Corp",
-   "type": "Wine and beer (restaurant/bar)",
-   "zip": "11368"
+   "name": "Boucherie Upper West LLC",
+   "type": "Full liquor (restaurant/bar)",
+   "zip": "10024"
   },
   {
    "address": "JFK International Airport",
@@ -128,13 +101,31 @@
    "zip": "11430"
   },
   {
-   "address": "44-25 Douglaston Pkwy",
-   "borough": "Queens",
-   "id": "0240-26-162726",
+   "address": "1614 3rd Ave",
+   "borough": "Manhattan",
+   "id": "0340-26-162748",
    "issued": "2026-12-17",
-   "name": "Golden Terra Group Inc",
+   "name": "Top Table LLC",
+   "type": "Full liquor (restaurant/bar)",
+   "zip": "10128"
+  },
+  {
+   "address": "101-06 Northern Blvd",
+   "borough": "Queens",
+   "id": "0240-26-162729",
+   "issued": "2026-12-17",
+   "name": "Antojitos EL Mijin Corp",
    "type": "Wine and beer (restaurant/bar)",
-   "zip": "11363"
+   "zip": "11368"
+  },
+  {
+   "address": "1579 Saint Nicholas Ave",
+   "borough": "Manhattan",
+   "id": "0340-26-162731",
+   "issued": "2026-12-17",
+   "name": "Tu Cocina Latina Restaurant Inc.",
+   "type": "Full liquor (restaurant/bar)",
+   "zip": "10040"
   },
   {
    "address": "1903 & 1905 Utopia Pkwy",
@@ -146,6 +137,15 @@
    "zip": "11357"
   },
   {
+   "address": "44-25 Douglaston Pkwy",
+   "borough": "Queens",
+   "id": "0240-26-162726",
+   "issued": "2026-12-17",
+   "name": "Golden Terra Group Inc",
+   "type": "Wine and beer (restaurant/bar)",
+   "zip": "11363"
+  },
+  {
    "address": "109-32 Ascan Ave",
    "borough": "Queens",
    "id": "0340-26-162725",
@@ -153,6 +153,15 @@
    "name": "Portofino MZ, LLC",
    "type": "Full liquor (restaurant/bar)",
    "zip": "11375"
+  },
+  {
+   "address": "2812 Ocean Ave",
+   "borough": "Brooklyn",
+   "id": "0340-26-162594",
+   "issued": "2026-12-16",
+   "name": "MTSKHETA USA INC",
+   "type": "Full liquor (restaurant/bar)",
+   "zip": "11229"
   },
   {
    "address": "163-08 Northern Boulevard",
@@ -180,15 +189,6 @@
    "name": "HINOMARU ASTORIA LLC",
    "type": "Full liquor (restaurant/bar)",
    "zip": "11105"
-  },
-  {
-   "address": "2812 Ocean Ave",
-   "borough": "Brooklyn",
-   "id": "0340-26-162594",
-   "issued": "2026-12-16",
-   "name": "MTSKHETA USA INC",
-   "type": "Full liquor (restaurant/bar)",
-   "zip": "11229"
   },
   {
    "address": "60 W 57th St",
@@ -236,33 +236,6 @@
    "zip": "11235"
   },
   {
-   "address": "1827 2nd Ave",
-   "borough": "Manhattan",
-   "id": "0340-26-162377",
-   "issued": "2026-12-11",
-   "name": "Caffetteria LLC",
-   "type": "Full liquor (restaurant/bar)",
-   "zip": "10128"
-  },
-  {
-   "address": "626 Sheepshead Bay Rd Ste 1",
-   "borough": "Brooklyn",
-   "id": "0240-26-162400",
-   "issued": "2026-12-11",
-   "name": "Georgian Corner Inc.",
-   "type": "Wine and beer (restaurant/bar)",
-   "zip": "11224"
-  },
-  {
-   "address": "37-11 30th Ave",
-   "borough": "Queens",
-   "id": "0340-26-162381",
-   "issued": "2026-12-11",
-   "name": "Tongma LLC",
-   "type": "Full liquor (restaurant/bar)",
-   "zip": "11103"
-  },
-  {
    "address": "324 328 Church Ave",
    "borough": "Brooklyn",
    "id": "0240-26-162354",
@@ -281,6 +254,33 @@
    "zip": "11234"
   },
   {
+   "address": "626 Sheepshead Bay Rd Ste 1",
+   "borough": "Brooklyn",
+   "id": "0240-26-162400",
+   "issued": "2026-12-11",
+   "name": "Georgian Corner Inc.",
+   "type": "Wine and beer (restaurant/bar)",
+   "zip": "11224"
+  },
+  {
+   "address": "1827 2nd Ave",
+   "borough": "Manhattan",
+   "id": "0340-26-162377",
+   "issued": "2026-12-11",
+   "name": "Caffetteria LLC",
+   "type": "Full liquor (restaurant/bar)",
+   "zip": "10128"
+  },
+  {
+   "address": "37-11 30th Ave",
+   "borough": "Queens",
+   "id": "0340-26-162381",
+   "issued": "2026-12-11",
+   "name": "Tongma LLC",
+   "type": "Full liquor (restaurant/bar)",
+   "zip": "11103"
+  },
+  {
    "address": "404 Church Ave",
    "borough": "Brooklyn",
    "id": "0340-26-162333",
@@ -288,51 +288,6 @@
    "name": "Asia Harbor Asian Cuisine Inc",
    "type": "Full liquor (restaurant/bar)",
    "zip": "11218"
-  },
-  {
-   "address": "783 9th Ave",
-   "borough": "Manhattan",
-   "id": "0340-26-162322",
-   "issued": "2026-12-10",
-   "name": "Wrap Saap LLC",
-   "type": "Full liquor (restaurant/bar)",
-   "zip": "10019"
-  },
-  {
-   "address": "445 E 78th St",
-   "borough": "Manhattan",
-   "id": "0240-26-162270",
-   "issued": "2026-12-10",
-   "name": "Sushi Genkai Inc.",
-   "type": "Wine and beer (restaurant/bar)",
-   "zip": "10075"
-  },
-  {
-   "address": "201 W 106th St, Storefronts 1 & 2",
-   "borough": "Manhattan",
-   "id": "0340-26-162283",
-   "issued": "2026-12-10",
-   "name": "Ghemo Inc.",
-   "type": "Full liquor (restaurant/bar)",
-   "zip": "10025"
-  },
-  {
-   "address": "7609 5th Ave",
-   "borough": "Brooklyn",
-   "id": "0240-26-162278",
-   "issued": "2026-12-10",
-   "name": "Vounaros Restaurant Corp.",
-   "type": "Wine and beer (restaurant/bar)",
-   "zip": "11209"
-  },
-  {
-   "address": "302 Broome St",
-   "borough": "Manhattan",
-   "id": "0340-26-162323",
-   "issued": "2026-12-10",
-   "name": "Turi Inspiration LLC",
-   "type": "Full liquor (restaurant/bar)",
-   "zip": "10002"
   },
   {
    "address": "40-09 Bell Blvd",
@@ -344,6 +299,24 @@
    "zip": "11361"
   },
   {
+   "address": "7609 5th Ave",
+   "borough": "Brooklyn",
+   "id": "0240-26-162278",
+   "issued": "2026-12-10",
+   "name": "Vounaros Restaurant Corp.",
+   "type": "Wine and beer (restaurant/bar)",
+   "zip": "11209"
+  },
+  {
+   "address": "445 E 78th St",
+   "borough": "Manhattan",
+   "id": "0240-26-162270",
+   "issued": "2026-12-10",
+   "name": "Sushi Genkai Inc.",
+   "type": "Wine and beer (restaurant/bar)",
+   "zip": "10075"
+  },
+  {
    "address": "103 W 70th St",
    "borough": "Manhattan",
    "id": "0240-26-162267",
@@ -351,6 +324,33 @@
    "name": "Toro Seven Inc",
    "type": "Wine and beer (restaurant/bar)",
    "zip": "10023"
+  },
+  {
+   "address": "302 Broome St",
+   "borough": "Manhattan",
+   "id": "0340-26-162323",
+   "issued": "2026-12-10",
+   "name": "Turi Inspiration LLC",
+   "type": "Full liquor (restaurant/bar)",
+   "zip": "10002"
+  },
+  {
+   "address": "201 W 106th St, Storefronts 1 & 2",
+   "borough": "Manhattan",
+   "id": "0340-26-162283",
+   "issued": "2026-12-10",
+   "name": "Ghemo Inc.",
+   "type": "Full liquor (restaurant/bar)",
+   "zip": "10025"
+  },
+  {
+   "address": "783 9th Ave",
+   "borough": "Manhattan",
+   "id": "0340-26-162322",
+   "issued": "2026-12-10",
+   "name": "Wrap Saap LLC",
+   "type": "Full liquor (restaurant/bar)",
+   "zip": "10019"
   },
   {
    "address": "200 5TH AVENUE",
@@ -362,22 +362,13 @@
    "zip": "10010"
   },
   {
-   "address": "552 Columbus Ave",
+   "address": "79 Audubon Ave",
    "borough": "Manhattan",
-   "id": "0240-26-162117",
+   "id": "0340-26-162108",
    "issued": "2026-12-08",
-   "name": "552 Columbus Cafe, Corp.",
-   "type": "Wine and beer (restaurant/bar)",
-   "zip": "10024"
-  },
-  {
-   "address": "John F. Kennedy International Airport Terminal 8",
-   "borough": "Queens",
-   "id": "0340-26-162192",
-   "issued": "2026-12-08",
-   "name": "JFK T8 F&B LLC",
+   "name": "Jaya Cafe Restaurant Corp",
    "type": "Full liquor (restaurant/bar)",
-   "zip": "11430"
+   "zip": "10032"
   },
   {
    "address": "158 8th Ave",
@@ -389,15 +380,6 @@
    "zip": "10011"
   },
   {
-   "address": "79 Audubon Ave",
-   "borough": "Manhattan",
-   "id": "0340-26-162108",
-   "issued": "2026-12-08",
-   "name": "Jaya Cafe Restaurant Corp",
-   "type": "Full liquor (restaurant/bar)",
-   "zip": "10032"
-  },
-  {
    "address": "589 11th Ave",
    "borough": "Manhattan",
    "id": "0340-26-162177",
@@ -405,6 +387,24 @@
    "name": "Lumen Restaurant NYC Inc",
    "type": "Full liquor (restaurant/bar)",
    "zip": "10036"
+  },
+  {
+   "address": "John F. Kennedy International Airport Terminal 8",
+   "borough": "Queens",
+   "id": "0340-26-162192",
+   "issued": "2026-12-08",
+   "name": "JFK T8 F&B LLC",
+   "type": "Full liquor (restaurant/bar)",
+   "zip": "11430"
+  },
+  {
+   "address": "552 Columbus Ave",
+   "borough": "Manhattan",
+   "id": "0240-26-162117",
+   "issued": "2026-12-08",
+   "name": "552 Columbus Cafe, Corp.",
+   "type": "Wine and beer (restaurant/bar)",
+   "zip": "10024"
   },
   {
    "address": "33-15 56th Street",
@@ -416,15 +416,6 @@
    "zip": "11377"
   },
   {
-   "address": "137 Eldridge St",
-   "borough": "Manhattan",
-   "id": "0340-26-132915",
-   "issued": "2026-12-07",
-   "name": "SUPER DAC BIET LLC",
-   "type": "Full liquor (restaurant/bar)",
-   "zip": "10002"
-  },
-  {
    "address": "32-50 Francis Lewis Blvd",
    "borough": "Queens",
    "id": "0240-26-161957",
@@ -432,6 +423,15 @@
    "name": "New Sushi Village Inc",
    "type": "Wine and beer (restaurant/bar)",
    "zip": "11358"
+  },
+  {
+   "address": "137 Eldridge St",
+   "borough": "Manhattan",
+   "id": "0340-26-132915",
+   "issued": "2026-12-07",
+   "name": "SUPER DAC BIET LLC",
+   "type": "Full liquor (restaurant/bar)",
+   "zip": "10002"
   },
   {
    "address": "235 Bowery",
@@ -443,24 +443,6 @@
    "zip": "10002"
   },
   {
-   "address": "98-51 63rd Rd",
-   "borough": "Queens",
-   "id": "0240-26-161830",
-   "issued": "2026-12-04",
-   "name": "J&D Pizza Restaurant Inc.",
-   "type": "Wine and beer (restaurant/bar)",
-   "zip": "11374"
-  },
-  {
-   "address": "57-42 Myrtle Avenue",
-   "borough": "Queens",
-   "id": "0340-26-161876",
-   "issued": "2026-12-04",
-   "name": "Mestizos Legacy Restaurant Corp.",
-   "type": "Full liquor (restaurant/bar)",
-   "zip": "11385"
-  },
-  {
    "address": "409 3rd Ave",
    "borough": "Manhattan",
    "id": "0340-26-161871",
@@ -468,6 +450,15 @@
    "name": "555 Vidhi Restaurant Corp.",
    "type": "Full liquor (restaurant/bar)",
    "zip": "10016"
+  },
+  {
+   "address": "98-51 63rd Rd",
+   "borough": "Queens",
+   "id": "0240-26-161830",
+   "issued": "2026-12-04",
+   "name": "J&D Pizza Restaurant Inc.",
+   "type": "Wine and beer (restaurant/bar)",
+   "zip": "11374"
   },
   {
    "address": "979 3rd Ave",
@@ -479,6 +470,15 @@
    "zip": "10022"
   },
   {
+   "address": "57-42 Myrtle Avenue",
+   "borough": "Queens",
+   "id": "0340-26-161876",
+   "issued": "2026-12-04",
+   "name": "Mestizos Legacy Restaurant Corp.",
+   "type": "Full liquor (restaurant/bar)",
+   "zip": "11385"
+  },
+  {
    "address": "95-34 Queens Blvd",
    "borough": "Queens",
    "id": "0240-26-161847",
@@ -486,15 +486,6 @@
    "name": "OMAKASE RAMEN CUISINE INC.",
    "type": "Wine and beer (restaurant/bar)",
    "zip": "11374"
-  },
-  {
-   "address": "140 Charles St",
-   "borough": "Manhattan",
-   "id": "0340-26-161742",
-   "issued": "2026-12-03",
-   "name": "Legion Hospitality LLC",
-   "type": "Full liquor (restaurant/bar)",
-   "zip": "10014"
   },
   {
    "address": "420 West 13th St",
@@ -506,6 +497,15 @@
    "zip": "10014"
   },
   {
+   "address": "1012 Amsterdam Ave",
+   "borough": "Manhattan",
+   "id": "0340-26-149117",
+   "issued": "2026-12-03",
+   "name": "Two Guys Catering LLC",
+   "type": "Full liquor (restaurant/bar)",
+   "zip": "10025"
+  },
+  {
    "address": "154 Carlton Ave",
    "borough": "Brooklyn",
    "id": "0340-26-161705",
@@ -515,13 +515,13 @@
    "zip": "11205"
   },
   {
-   "address": "1012 Amsterdam Ave",
+   "address": "140 Charles St",
    "borough": "Manhattan",
-   "id": "0340-26-149117",
+   "id": "0340-26-161742",
    "issued": "2026-12-03",
-   "name": "Two Guys Catering LLC",
+   "name": "Legion Hospitality LLC",
    "type": "Full liquor (restaurant/bar)",
-   "zip": "10025"
+   "zip": "10014"
   },
   {
    "address": "432 Columbus Ave",
@@ -533,13 +533,13 @@
    "zip": "10024"
   },
   {
-   "address": "19-23 St Saint Marks Pl",
-   "borough": "Manhattan",
-   "id": "0240-26-161608",
+   "address": "2006 Coney Island Ave",
+   "borough": "Brooklyn",
+   "id": "0240-26-161593",
    "issued": "2026-12-02",
-   "name": "Blue Dimsum NY LLC",
+   "name": "RONDEL INC",
    "type": "Wine and beer (restaurant/bar)",
-   "zip": "10003"
+   "zip": "11223"
   },
   {
    "address": "524 86th St",
@@ -551,13 +551,13 @@
    "zip": "11209"
   },
   {
-   "address": "2006 Coney Island Ave",
-   "borough": "Brooklyn",
-   "id": "0240-26-161593",
+   "address": "19-23 St Saint Marks Pl",
+   "borough": "Manhattan",
+   "id": "0240-26-161608",
    "issued": "2026-12-02",
-   "name": "RONDEL INC",
+   "name": "Blue Dimsum NY LLC",
    "type": "Wine and beer (restaurant/bar)",
-   "zip": "11223"
+   "zip": "10003"
   },
   {
    "address": "62 Thomas St",
@@ -587,13 +587,13 @@
    "zip": "10009"
   },
   {
-   "address": "577 Lorimer St",
-   "borough": "Brooklyn",
-   "id": "0340-26-161439",
+   "address": "462 Columbus Ave",
+   "borough": "Manhattan",
+   "id": "0240-26-161455",
    "issued": "2026-11-30",
-   "name": "Brown Eyed Hen Group LLC",
-   "type": "Full liquor (restaurant/bar)",
-   "zip": "11211"
+   "name": "RIANA INC.",
+   "type": "Wine and beer (restaurant/bar)",
+   "zip": "10024"
   },
   {
    "address": "197-15 Jamaica Avenue",
@@ -605,13 +605,13 @@
    "zip": "11423"
   },
   {
-   "address": "462 Columbus Ave",
-   "borough": "Manhattan",
-   "id": "0240-26-161455",
+   "address": "577 Lorimer St",
+   "borough": "Brooklyn",
+   "id": "0340-26-161439",
    "issued": "2026-11-30",
-   "name": "RIANA INC.",
-   "type": "Wine and beer (restaurant/bar)",
-   "zip": "10024"
+   "name": "Brown Eyed Hen Group LLC",
+   "type": "Full liquor (restaurant/bar)",
+   "zip": "11211"
   },
   {
    "address": "1890 Adam Clayton Powell Jr Blvd",
@@ -668,15 +668,6 @@
    "zip": "10003"
   },
   {
-   "address": "3175 Fulton St",
-   "borough": "Brooklyn",
-   "id": "0340-26-160939",
-   "issued": "2026-11-23",
-   "name": "Mr. Fire Bar & Restaurant Corp.",
-   "type": "Full liquor (restaurant/bar)",
-   "zip": "11208"
-  },
-  {
    "address": "107 N 12th St",
    "borough": "Brooklyn",
    "id": "0340-26-160950",
@@ -684,6 +675,15 @@
    "name": "WVH RESTAURANT LLC",
    "type": "Full liquor (restaurant/bar)",
    "zip": "11249"
+  },
+  {
+   "address": "3175 Fulton St",
+   "borough": "Brooklyn",
+   "id": "0340-26-160939",
+   "issued": "2026-11-23",
+   "name": "Mr. Fire Bar & Restaurant Corp.",
+   "type": "Full liquor (restaurant/bar)",
+   "zip": "11208"
   },
   {
    "address": "2858 W 5th St",
@@ -713,15 +713,6 @@
    "zip": "10017"
   },
   {
-   "address": "95-13 Roosevelt Ave",
-   "borough": "Queens",
-   "id": "0340-26-160748",
-   "issued": "2026-11-19",
-   "name": "SABOR PERUANO II CORP",
-   "type": "Full liquor (restaurant/bar)",
-   "zip": "11372"
-  },
-  {
    "address": "97-05 Rockaway Blvd",
    "borough": "Queens",
    "id": "0240-26-160780",
@@ -729,6 +720,15 @@
    "name": "La Cocina de Nonita Corp.",
    "type": "Wine and beer (restaurant/bar)",
    "zip": "11417"
+  },
+  {
+   "address": "95-13 Roosevelt Ave",
+   "borough": "Queens",
+   "id": "0340-26-160748",
+   "issued": "2026-11-19",
+   "name": "SABOR PERUANO II CORP",
+   "type": "Full liquor (restaurant/bar)",
+   "zip": "11372"
   },
   {
    "address": "263 Flatbush Ave",
@@ -740,6 +740,15 @@
    "zip": "11217"
   },
   {
+   "address": "181 E 73rd St",
+   "borough": "Manhattan",
+   "id": "0340-26-160588",
+   "issued": "2026-11-17",
+   "name": "UES Tavern LLC",
+   "type": "Full liquor (restaurant/bar)",
+   "zip": "10021"
+  },
+  {
    "address": "162 Orchard St",
    "borough": "Manhattan",
    "id": "0340-26-160609",
@@ -749,13 +758,22 @@
    "zip": "10002"
   },
   {
-   "address": "181 E 73rd St",
+   "address": "205 E 42nd St",
    "borough": "Manhattan",
-   "id": "0340-26-160588",
+   "id": "0340-26-160581",
    "issued": "2026-11-17",
-   "name": "UES Tavern LLC",
+   "name": "TABLE FOR THREE PLEASE LLC",
    "type": "Full liquor (restaurant/bar)",
-   "zip": "10021"
+   "zip": "10017"
+  },
+  {
+   "address": "1391 Coney Island Ave",
+   "borough": "Brooklyn",
+   "id": "0340-26-160579",
+   "issued": "2026-11-17",
+   "name": "GRILL ON CONEY LLC",
+   "type": "Full liquor (restaurant/bar)",
+   "zip": "11230"
   },
   {
    "address": "84-21 Jamaica Ave",
@@ -776,22 +794,13 @@
    "zip": "11368"
   },
   {
-   "address": "1391 Coney Island Ave",
+   "address": "238 Court St",
    "borough": "Brooklyn",
-   "id": "0340-26-160579",
+   "id": "0340-26-160614",
    "issued": "2026-11-17",
-   "name": "GRILL ON CONEY LLC",
+   "name": "Ziti & Associates LLC",
    "type": "Full liquor (restaurant/bar)",
-   "zip": "11230"
-  },
-  {
-   "address": "205 E 42nd St",
-   "borough": "Manhattan",
-   "id": "0340-26-160581",
-   "issued": "2026-11-17",
-   "name": "TABLE FOR THREE PLEASE LLC",
-   "type": "Full liquor (restaurant/bar)",
-   "zip": "10017"
+   "zip": "11201"
   },
   {
    "address": "88 9th Ave",
@@ -801,15 +810,6 @@
    "name": "Sparrow Italia New York LLC",
    "type": "Full liquor (restaurant/bar)",
    "zip": "10011"
-  },
-  {
-   "address": "238 Court St",
-   "borough": "Brooklyn",
-   "id": "0340-26-160614",
-   "issued": "2026-11-17",
-   "name": "Ziti & Associates LLC",
-   "type": "Full liquor (restaurant/bar)",
-   "zip": "11201"
   }
  ],
  "source": "NYS Liquor Authority via data.ny.gov (Active Licenses, 9s3h-dpkz)",
