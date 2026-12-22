@@ -878,13 +878,27 @@ def venues_index(vs):
             body += vcard(v, f'{v.get("neighborhood", "")} · {v.get("type", "")}',
                           answer + (f" · Age: {e(age)}" if age else ""))
         body += "</div>"
+    body += (
+        '<style>'
+        '@media (min-width:768px){body.venues-index .venues-book{padding-right:150px}}'
+        '@media (min-width:1041px){body.venues-index .venues-book{padding-right:280px}}'
+        '</style>'
+        '<section class="venues-book">'
+        '<h2>Book a night out</h2>'
+        '<p class="small">Check each listing\'s age policy on the booking page. '
+        'Rooftop and speakeasy tours are typically 21+; observation decks and cruises are all-ages options.</p>'
+        + affiliates.mixed_block(
+            affiliates.VENUES, affiliates.KLOOK_VENUES,
+            "nynightlife-venues", "venues-strip", u)
+        + '</section>'
+    )
     pairs = [(v["name"], f"/venues/{v['slug']}.html") for v in open_vs]
     schema = [present.item_list("NYC bars and clubs", pairs),
               {"@context": "https://schema.org", "@type": "CollectionPage",
                "name": "NYC bars and clubs", "dateModified": max(v.get("checked", "2026-10-18") for v in vs)}]
     write("/venues/index.html", page("NYC bars & clubs: dress code, age, cover | NY Nightlife",
                                      f"Checked, sourced door facts for {len(open_vs)} NYC bars and clubs: dress code, age, cover and how to get in, each with the date we checked it.",
-                                     "/venues/", body, schema, body_class="no-bar",
+                                     "/venues/", body, schema, body_class="no-bar venues-index",
                                      updated=max(v.get("checked", "2026-10-18") for v in vs)))
 
 

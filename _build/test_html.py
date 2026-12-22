@@ -91,6 +91,22 @@ def main():
     for path in MONEY:
         if f"https://nynightlife.com{path}" not in sitemap:
             fail(f"sitemap missing {path}")
+    venues_index = (ROOT / "venues" / "index.html").read_text(encoding="utf-8")
+    if venues_index.count('data-partner="viator"') != 2 or venues_index.count('data-partner="klook"') != 2:
+        fail("venues index should have exactly 2 Viator and 2 Klook links")
+    if venues_index.count('data-placement="venues-strip"') != 4:
+        fail("venues index affiliate placement")
+    strip_links = re.findall(r'<a class="card-link"[^>]*>', venues_index)
+    if len(strip_links) != 4 or any('rel="sponsored nofollow noopener"' not in tag for tag in strip_links):
+        fail("venues index affiliate links missing sponsored rel")
+    if "Affiliate disclosure." not in venues_index or 'href="/affiliate-disclosure.html"' not in venues_index:
+        fail("venues index missing the visible affiliate disclosure")
+    last_borough = max(venues_index.rfind(f'id="{b}"') for b in ("brooklyn", "manhattan", "queens"))
+    strip_at = venues_index.find("Book a night out")
+    if last_borough < 0 or strip_at < 0 or last_borough > strip_at:
+        fail("venues index borough lists should appear before the affiliate strip")
+    if 'class="venues-book"' not in venues_index or "venues-index" not in venues_index:
+        fail("venues index booking strip is missing its layout wrapper")
     bach = (ROOT / "plans/bachelorette-night.html").read_text(encoding="utf-8")
     if "with 6 people" not in bach.lower() and "With 6 people" not in bach:
         fail("bachelorette page missing stable 'With 6 people' sentence")

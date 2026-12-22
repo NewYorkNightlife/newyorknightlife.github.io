@@ -125,6 +125,7 @@ def main():
         ("harbor", affiliates.KLOOK_HARBOR),
         ("show", affiliates.KLOOK_SHOW),
         ("tonight", affiliates.KLOOK_TONIGHT),
+        ("venues", affiliates.KLOOK_VENUES),
     )
     for name, ids in groups:
         card = affiliates.klook_block(ids, "klook:test", u, "Book ahead")
@@ -166,6 +167,7 @@ def main():
         "venues/mr-purple.html": affiliates.KLOOK_HARBOR,
         "venues/nebula.html": affiliates.KLOOK_HARBOR,
         "tonight/index.html": affiliates.KLOOK_TONIGHT,
+        "venues/index.html": affiliates.KLOOK_VENUES,
     }
     seen = []
     for path in sorted(root.rglob("*.html")):
@@ -211,6 +213,47 @@ def main():
     ):
         if needle not in js:
             errors += _fail(f"analytics.js missing {needle}")
+    if affiliates.VENUES != ("rooftop-speakeasy", "night-tours"):
+        errors += _fail("VENUES is not the two agreed Viator searches")
+    if affiliates.KLOOK_VENUES != ("harbor-lights", "top-of-the-rock"):
+        errors += _fail("KLOOK_VENUES is not Harbor Lights then Top of the Rock")
+    mixed = affiliates.mixed_block(
+        affiliates.VENUES, affiliates.KLOOK_VENUES,
+        "nynightlife-venues", "venues-strip", u, "Book a night out")
+    if mixed.count('class="card-link"') != 4 or mixed.count('data-partner="viator"') != 2 or mixed.count('data-partner="klook"') != 2:
+        errors += _fail("venues mixed block should be 2 Viator and 2 Klook cards")
+    if mixed.count('data-placement="venues-strip"') != 4 or mixed.count(REL) != 4:
+        errors += _fail("venues mixed block placement or rel")
+    if mixed.count('href="/affiliate-disclosure.html"') != 1 or "Affiliate disclosure." not in mixed:
+        errors += _fail("venues mixed block should have one disclosure")
+    if "campaign=nynightlife-venues" not in mixed or "pid=P00330813" not in mixed:
+        errors += _fail("venues mixed block lost the Viator campaign")
+    if re.search(r"\$\d|4\.\d", mixed):
+        errors += _fail("venues mixed block invented a rating or price")
+    venues_page = (root / "venues" / "index.html").read_text(encoding="utf-8")
+    if venues_page.count('data-partner="viator"') != 2 or venues_page.count('data-partner="klook"') != 2:
+        errors += _fail("venues index should have exactly 2 Viator and 2 Klook links")
+    if venues_page.count('data-placement="venues-strip"') != 4:
+        errors += _fail("venues index placement is not venues-strip on every affiliate link")
+    strip_links = re.findall(r'<a class="card-link"[^>]*>', venues_page)
+    if len(strip_links) != 4:
+        errors += _fail(f"venues index has {len(strip_links)} affiliate cards, want 4")
+    for tag in strip_links:
+        if REL not in tag or 'data-placement="venues-strip"' not in tag or "data-track=" not in tag or "data-partner=" not in tag:
+            errors += _fail(f"venues strip link missing rel, placement, partner, or track: {tag}")
+    if "Affiliate disclosure." not in venues_page or 'href="/affiliate-disclosure.html"' not in venues_page:
+        errors += _fail("venues index missing the visible affiliate disclosure")
+    if "campaign=nynightlife-venues" not in venues_page:
+        errors += _fail("venues index lost the Viator campaign")
+    if "Check each listing's age policy on the booking page" not in venues_page:
+        errors += _fail("venues index missing the age-policy note")
+    last_borough = max(venues_page.rfind(f'id="{b}"') for b in ("brooklyn", "manhattan", "queens"))
+    strip_at = venues_page.find("Book a night out")
+    first_strip = venues_page.find('data-placement="venues-strip"')
+    if last_borough < 0 or strip_at < 0 or first_strip < 0 or not (last_borough < strip_at < first_strip):
+        errors += _fail("borough venue lists should appear before the affiliate strip")
+    if venues_page.find('class="vlist two posters"', last_borough) > strip_at:
+        errors += _fail("a borough venue list sits after the affiliate strip")
     if "href.indexOf(AFFILIATE" in js:
         errors += _fail("analytics.js still matches affiliate links by substring")
     probe = subprocess.run(["node", str(root / "_build" / "test_analytics.js")], capture_output=True, text=True)
