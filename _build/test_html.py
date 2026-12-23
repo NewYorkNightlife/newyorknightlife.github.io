@@ -718,6 +718,8 @@ def main():
         fail("sitemap lists a redirect")
     # Real photos, not posters: every venue page leads with a licensed photo
     # and no built page draws the Night Signal poster for a venue or place.
+    sys.path.insert(0, str(ROOT / "_build"))
+    import build
     for vp in sorted((ROOT / "venues").glob("*.html")):
         if vp.name == "index.html":
             continue
@@ -766,6 +768,47 @@ def main():
             fail(f"{vp.name} missing BarOrPub, NightClub, or Place JSON-LD")
         if "FAQPage" not in text:
             fail(f"{vp.name} missing FAQ JSON-LD")
+        slug = vp.stem
+        venue_json = ROOT / "_build" / "data" / "venues" / f"{slug}.json"
+        if venue_json.is_file():
+            venue = json.loads(venue_json.read_text(encoding="utf-8"))
+            closed = venue.get("status") == "closed"
+            if closed:
+                if "Make a night of it" in text or 'id="make-a-night"' in text:
+                    fail(f"{vp.name} closed page should not include the night strip")
+            elif venue.get("status") == "open":
+                if "Make a night of it" not in text or 'id="make-a-night"' not in text:
+                    fail(f"{vp.name} missing the Make a night of it strip")
+                else:
+                    strip = text.split('id="make-a-night"', 1)[1]
+                    for stop in ("Skip it if", 'id="questions"', 'id="sources"'):
+                        if stop in strip:
+                            strip = strip.split(stop, 1)[0]
+                            break
+                    if 'data-partner="viator"' not in strip or 'data-partner="klook"' not in strip:
+                        fail(f"{vp.name} night strip missing Viator or Klook")
+                    if f'data-placement="make:{slug}"' not in strip or f'data-placement="klook:make:{slug}"' not in strip:
+                        fail(f"{vp.name} night strip placement")
+                    posters = re.findall(r'<a class="aff-poster"[^>]*>', strip)
+                    if not posters or any('rel="sponsored nofollow noopener"' not in tag or "data-track=" not in tag for tag in posters):
+                        fail(f"{vp.name} night strip missing sponsored rel or data-track")
+                    if "Affiliate disclosure." not in strip or 'href="/affiliate-disclosure.html"' not in strip:
+                        fail(f"{vp.name} night strip missing disclosure")
+                    if re.search(r"\$\d|4\.\d", strip):
+                        fail(f"{vp.name} night strip invented a rating or price")
+                    if build.admits_under_21(venue) and ("bar+crawl" in strip or "NYC bar crawls" in strip):
+                        fail(f"{vp.name} admits under-21s and night strip still links a bar crawl")
+                    if build.admits_under_21(venue) and ("night+tours" not in strip or "comedy+show" not in strip):
+                        fail(f"{vp.name} under-21 night strip missing night-tours or comedy")
+                    if strip.count('class="aff-poster"') != 3:
+                        fail(f"{vp.name} night strip should have 3 posters")
+                    facts = text.find('class="facts"')
+                    strip_at = text.find('id="make-a-night"')
+                    skip_at = text.find("Skip it if")
+                    if facts < 0 or strip_at < 0 or facts > strip_at:
+                        fail(f"{vp.name} night strip is not below the venue facts")
+                    if skip_at >= 0 and strip_at > skip_at:
+                        fail(f"{vp.name} night strip is not above Skip it if")
     for hp in ROOT.rglob("*.html"):
         if "_build" in hp.parts or ".git" in hp.parts:
             continue
