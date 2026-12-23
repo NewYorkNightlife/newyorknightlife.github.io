@@ -138,6 +138,8 @@ NYE_GUIDE = ("nye", "night-tours")
 # Product pages, not searches. The dinner card is Bateaux's dinner cruise.
 # A holiday-only menu was not on a product page we could verify.
 HOLIDAY_GUIDE = ("dyker-lights", "holiday-lights-bus", "bateaux-dinner")
+# /venues/ directory strip. Search links only: no copied price.
+VENUES = ("rooftop-speakeasy", "night-tours")
 
 # Open venues that had no affiliate card. One existing search link each.
 # (offer id, placement prefix). Campaign is nynightlife-<slug>.
@@ -224,6 +226,8 @@ KLOOK_HARBOR = ("harbor-lights",)
 KLOOK_SHOW = ("lion-king",)
 # Tonight: evening cruise, night deck, Broadway. Search-free portal links only.
 KLOOK_TONIGHT = ("harbor-lights", "top-of-the-rock", "lion-king")
+# /venues/ directory strip: evening cruise and the night observation deck.
+KLOOK_VENUES = ("harbor-lights", "top-of-the-rock")
 
 
 def href(offer, campaign):
@@ -292,6 +296,13 @@ def klook_block(ids, placement, u, heading=None, note=None, heading_id=None):
     """Text-only Klook cards. The href is the portal URL, with nothing added."""
     links = "".join(_kcard(KLOOK_BY_ID[i], placement) for i in ids)
     return _group(links, len(ids), u, heading, note, heading_id)
+
+
+def mixed_block(viator_ids, klook_ids, campaign, placement, u, heading=None, note=None, heading_id=None):
+    """One compact Viator + Klook grid, plus a single FTC line."""
+    links = "".join(_card(BY_ID[i], campaign, placement) for i in viator_ids)
+    links += "".join(_kcard(KLOOK_BY_ID[i], placement) for i in klook_ids)
+    return _group(links, len(viator_ids) + len(klook_ids), u, heading, note, heading_id)
 
 
 def venue_block(v, u):
