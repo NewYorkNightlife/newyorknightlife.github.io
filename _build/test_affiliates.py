@@ -4,6 +4,7 @@ Run after build.py (the Daily build does). The page scan reads the HTML that
 build just wrote.
 """
 import html
+import json
 import pathlib
 import re
 import subprocess
@@ -11,6 +12,7 @@ import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import affiliates  # noqa: E402
+import build  # noqa: E402
 
 REL = 'rel="sponsored nofollow noopener"'
 PRICED = {"sunset-yacht": ("4.9", "105", "$86"), "drag": ("4.9", "22", "$49")}
@@ -163,12 +165,15 @@ def main():
         "guides/under-21-nyc-bars-clubs.html": ("top-of-the-rock", "harbor-lights", "lion-king", "citypass"),
         "guides/index.html": ("top-of-the-rock", "harbor-lights"),
         "beyond-the-bar/index.html": ("top-of-the-rock", "harbor-lights", "lion-king", "citypass"),
-        "venues/the-box.html": affiliates.KLOOK_HARBOR,
-        "venues/mr-purple.html": affiliates.KLOOK_HARBOR,
-        "venues/nebula.html": affiliates.KLOOK_HARBOR,
         "tonight/index.html": affiliates.KLOOK_TONIGHT,
         "venues/index.html": affiliates.KLOOK_VENUES,
     }
+    venue_dir = pathlib.Path(__file__).resolve().parent / "data" / "venues"
+    for vp in sorted(venue_dir.glob("*.json")):
+        venue = json.loads(vp.read_text(encoding="utf-8"))
+        if venue.get("status") != "open":
+            continue
+        placed[f"venues/{venue['slug']}.html"] = affiliates.KLOOK_HARBOR
     seen = []
     for path in sorted(root.rglob("*.html")):
         if "_build" in path.parts or ".git" in path.parts:
@@ -298,14 +303,64 @@ def main():
         errors += _fail("under-21 posters added Go City, the destination link, or a price")
     if "bar+crawl" in under_book or "Fabulous-Drag" in under_book:
         errors += _fail("under-21 posters added a bar crawl or the drag night")
-    for slug in ("the-box", "mr-purple", "nebula"):
+    venue_dir = pathlib.Path(__file__).resolve().parent / "data" / "venues"
+    for vp in sorted(venue_dir.glob("*.json")):
+        venue = json.loads(vp.read_text(encoding="utf-8"))
+        slug = venue["slug"]
         page = (root / "venues" / f"{slug}.html").read_text(encoding="utf-8")
-        if "Make a night of it" not in page or page.count('class="aff-poster"') != 3:
+        closed = venue.get("status") == "closed"
+        open_venue = venue.get("status") == "open"
+        if closed:
+            if "Make a night of it" in page or 'id="make-a-night"' in page or f'data-placement="make:{slug}"' in page:
+                errors += _fail(f"{slug} closed page should not include the night strip")
+            continue
+        if not open_venue:
+            continue
+        if "Make a night of it" not in page or 'id="make-a-night"' not in page:
             errors += _fail(f"{slug} missing the night strip")
-        if "aff_adid=1599975" not in page or "pid=P00330813" not in page:
+            continue
+        strip = page.split('id="make-a-night"', 1)[1]
+        for stop in ("Skip it if", 'id="questions"', 'id="sources"'):
+            if stop in strip:
+                strip = strip.split(stop, 1)[0]
+                break
+        under_21 = build.admits_under_21(venue)
+        want_posters = 3
+        if strip.count('class="aff-poster"') != want_posters:
+            errors += _fail(f"{slug} night strip has {strip.count('class=\"aff-poster\"')} posters, want {want_posters}")
+        if strip.count('data-partner="viator"') < 2 or strip.count('data-partner="klook"') < 1:
+            errors += _fail(f"{slug} night strip missing Viator or Klook posters")
+        if f'data-placement="make:{slug}"' not in strip or f'data-placement="klook:make:{slug}"' not in strip:
+            errors += _fail(f"{slug} night strip placement")
+        if "aff_adid=1599975" not in strip or "pid=P00330813" not in strip:
             errors += _fail(f"{slug} strip lost Harbor Lights or the Viator tag")
-        if 'rel="sponsored nofollow noopener"' not in page or "Affiliate disclosure." not in page:
-            errors += _fail(f"{slug} strip missing rel or disclosure")
+        posters = re.findall(r'<a class="aff-poster"[^>]*>', strip)
+        if len(posters) != want_posters:
+            errors += _fail(f"{slug} night strip poster tags {len(posters)}")
+        for tag in posters:
+            if REL not in tag or "data-track=" not in tag or "data-partner=" not in tag:
+                errors += _fail(f"{slug} night strip link missing rel, partner, or track: {tag}")
+            if f'data-placement="make:{slug}"' not in tag and f'data-placement="klook:make:{slug}"' not in tag:
+                errors += _fail(f"{slug} night strip link missing placement: {tag}")
+        if "Affiliate disclosure." not in strip or 'href="/affiliate-disclosure.html"' not in strip:
+            errors += _fail(f"{slug} strip missing disclosure")
+        if re.search(r"\$\d|4\.\d", strip):
+            errors += _fail(f"{slug} night strip invented a rating or price")
+        if under_21:
+            if "bar+crawl" in strip or "NYC bar crawls" in strip or "bar-crawl" in strip:
+                errors += _fail(f"{slug} admits under-21s and night strip still links a bar crawl")
+            if "text=New+York+City+night+tours" not in strip or "text=New+York+City+comedy+show+tickets" not in strip:
+                errors += _fail(f"{slug} under-21 night strip missing night-tours or comedy")
+        facts = page.find('class="facts"')
+        strip_at = page.find('id="make-a-night"')
+        skip_at = page.find("Skip it if")
+        if facts < 0 or strip_at < 0 or facts > strip_at:
+            errors += _fail(f"{slug} night strip is not below the venue facts")
+        if skip_at >= 0 and strip_at > skip_at:
+            errors += _fail(f"{slug} night strip is not above Skip it if")
+        venue_card = page.find('class="book-one"')
+        if venue_card >= 0 and venue_card > strip_at:
+            errors += _fail(f"{slug} night strip is not below the venue affiliate card")
     missing_js = []
     for path in sorted(root.rglob("*.html")):
         if "_build" in path.parts or ".git" in path.parts:

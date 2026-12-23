@@ -721,23 +721,64 @@ def business_node(v, path, answer, shot, geo=None):
     return node, about
 
 
-def night_strip(slug, url_for):
-    """Poster row on the three venue pages that had only a single text card."""
+def admits_under_21(v):
+    """True unless the checked age line requires 21+ with no under-21 exception.
+
+    Empty age, all-ages, 16+/18+, and mixed policies all count as admitting
+    under-21s, so the night strip stays off 21+ bar-crawl searches.
+    """
+    age = ((v.get("age") or {}).get("value") or "").strip().lower()
+    if not age:
+        return True
+    for token in ("under-21", "under 21", "all ages", "all-ages", "18+", "16+",
+                  "minimum age not stated"):
+        if token in age:
+            return True
+    return "21+" not in age
+
+
+def night_strip(v, url_for):
+    """Viator + Klook poster row on an open venue page."""
     import pages
-    photos = {
-        "comedy": ("comedy-cellar", "Comedy Cellar"),
-        "bar-crawls": ("employees-only", "Employees Only"),
-    }
-    cruise = {"harbor-lights": ("circle-line-pier-83", "The Circle Line terminal at Pier 83.")}
-    cards = pages._offer_posters(
-        ("comedy", "bar-crawls"), f"nynightlife-{slug}-night", f"make:{slug}", photos)
-    cards += pages._offer_posters(
-        ("harbor-lights",), f"nynightlife-{slug}-night", f"klook:make:{slug}", cruise, partner="klook")
+    slug = v["slug"]
+    campaign = f"nynightlife-{slug}-night"
+    if admits_under_21(v):
+        photos = {
+            "night-tours": ("home", "An East Village sidewalk at night. Not a tour."),
+            "comedy": ("comedy-cellar", "The Comedy Cellar building"),
+        }
+        klook_photos = {
+            "harbor-lights": ("circle-line-pier-83", "The Circle Line terminal at Pier 83."),
+        }
+        cards = pages._offer_posters(
+            ("night-tours", "comedy"), campaign, f"make:{slug}", photos)
+        cards += pages._offer_posters(
+            ("harbor-lights",), campaign, f"klook:make:{slug}",
+            klook_photos, partner="klook")
+        note = (
+            "A night-tour search, a comedy search, and Circle Line Harbor Lights. "
+            "Separate from this venue. The sidewalk photo is not a tour. "
+            "The comedy photo is the Comedy Cellar building. "
+            "The pier photo is Pier 83. This page does not copy a price from these listings. "
+            + affiliates.NOTE
+        )
+    else:
+        photos = {
+            "comedy": ("comedy-cellar", "Comedy Cellar"),
+            "bar-crawls": ("employees-only", "Employees Only"),
+        }
+        cruise = {"harbor-lights": ("circle-line-pier-83", "The Circle Line terminal at Pier 83.")}
+        cards = pages._offer_posters(
+            ("comedy", "bar-crawls"), campaign, f"make:{slug}", photos)
+        cards += pages._offer_posters(
+            ("harbor-lights",), campaign, f"klook:make:{slug}", cruise, partner="klook")
+        note = (
+            "A comedy search, a bar-crawl search, and Circle Line Harbor Lights. Separate from this venue. "
+            "The comedy photo is the Comedy Cellar building. The bar photo is Employees Only. The pier photo is Pier 83. "
+            "This page does not copy a price from these listings. " + affiliates.NOTE
+        )
     return present.poster_row(
-        cards, "Make a night of it",
-        "A comedy search, a bar-crawl search, and Circle Line Harbor Lights. Separate from this venue. "
-        "The comedy photo is the Comedy Cellar building. The bar photo is Employees Only. The pier photo is Pier 83. "
-        "This page does not copy a price from these listings. " + affiliates.NOTE,
+        cards, "Make a night of it", note,
         url_for("/affiliate-disclosure.html"), "make-a-night")
 
 
@@ -788,8 +829,8 @@ def venue_page(v, vs=None):
         #     body += f'<a class="card-link" href="#" data-affiliate="stay22" rel="sponsored nofollow noopener">' \
         #             f'<span>Stay upstairs or nearby<span class="sub">Hotels within a short walk (affiliate link)</span></span><span class="go">See rates →</span></a>'
         body += affiliates.venue_block(v, u)
-        if slug in ("the-box", "mr-purple", "nebula"):
-            body += night_strip(slug, u)
+        if v.get("status") == "open":
+            body += night_strip(v, u)
         skip = [s for s in (v.get("skip_if") or []) if s]
         if skip:
             body += "<h2>Skip it if</h2><ul class=\"clean skip\">" + "".join(f"<li>{e(s)}</li>" for s in skip) + "</ul>"
