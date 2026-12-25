@@ -327,10 +327,11 @@ def main():
     if "js/tonight.js" not in home or "data-events=" not in home or "data-night-line" not in home:
         fail("home missing the tonight client")
     whats = home.find('class="whats-on"')
+    home_book = home.find('id="book"')
     night = home.find('id="night-map"')
     beyond = home.find("<h2>Beyond the bar</h2>")
-    if whats < 0 or night < 0 or beyond < 0 or not (whats < night < beyond):
-        fail("night map is not directly after Tonight")
+    if whats < 0 or home_book < 0 or night < 0 or beyond < 0 or not (whats < home_book < night < beyond):
+        fail("homepage affiliate strip is not after Tonight / this week and before Night map")
     if "is-poster" in home[night:beyond]:
         fail("night map drew a poster")
     if 'id="night-map-pins"' not in home or "/img/night-map.svg" not in home:
@@ -598,19 +599,42 @@ def main():
         fail("home signal rails missing")
     group = home.find("<h2>Group nights</h2>")
     guides = home.find("<h2>Guides</h2>")
-    book = home.find('id="book"')
-    if not (beyond < group < guides < book):
+    if not (beyond < group < guides):
         fail("home sections are out of order")
     if home.count('class="sig-tile') != 9:
         fail(f"home signal tiles {home.count('class=\"sig-tile')}")
     if 'id="tonight-box"' in home or "<h2>Most asked about</h2>" in home or "<h2>Why trust this</h2>" in home:
         fail("removed homepage section came back")
-    if "<h2>Book ahead</h2>" in home or home.count("<h2>Book a night out</h2>") != 1:
-        fail("homepage affiliate strips were not merged")
-    if "campaign=nynightlife-home" not in home or 'data-placement="home"' not in home or 'data-partner="viator"' not in home:
+    if "<h2>Book ahead</h2>" in home or "<h2>Book a night out</h2>" in home or ">On Klook</h2>" in home:
+        fail("old homepage Book a night out / On Klook blocks are still present")
+    if home.count('class="card-link"') != 4:
+        fail(f"homepage should have exactly 4 sponsored cards, got {home.count('class=\"card-link\"')}")
+    if home.count('data-partner="viator"') != 2 or home.count('data-placement="home"') != 2:
+        fail("homepage should have exactly 2 Viator cards with data-placement=home")
+    if home.count('data-partner="klook"') != 2 or home.count('data-placement="klook:home"') != 2:
+        fail("homepage should have exactly 2 Klook cards with data-placement=klook:home")
+    home_links = re.findall(r'<a class="card-link"[^>]*>', home)
+    if len(home_links) != 4 or any('rel="sponsored nofollow noopener"' not in tag for tag in home_links):
+        fail("homepage affiliate links missing sponsored rel")
+    if home.count('rel="sponsored nofollow noopener"') != 4:
+        fail("homepage sponsored rel count is not 4")
+    if "Affiliate disclosure." not in home or 'href="/affiliate-disclosure.html"' not in home:
+        fail("homepage missing the visible affiliate disclosure")
+    if home.count('class="aff-note"') != 1:
+        fail("homepage should have one visible affiliate disclosure")
+    if "campaign=nynightlife-home" not in home or 'data-partner="viator"' not in home:
         fail("home lost the Viator block")
     if 'data-placement="klook:home"' not in home or "affiliate.klook.com" not in home or 'data-partner="klook"' not in home:
         fail("home lost the Klook block")
+    strip = home[home_book:night]
+    if "bar+crawl" in strip or "NYC bar crawls" in strip or "open+bar" in strip or "Fabulous-Drag" in strip:
+        fail("homepage strip still links a bar crawl or open-bar offer")
+    if "$" in home or "4.9" in home or "reviews" in home:
+        fail("homepage still shows a price, rating, or review count")
+    if "text=New+York+City+night+tours" not in home or "text=New+York+City+comedy+show+tickets" not in home:
+        fail("homepage strip missing NYC night tours or Comedy shows")
+    if "aff_adid=1599975" not in home or "aff_adid=1599974" not in home:
+        fail("homepage strip missing Harbor Lights or Top of the Rock")
     posters = home[beyond:guides]
     if posters.count('loading="lazy"') < 9 or posters.count('width="') < 9:
         fail("signal tiles missing lazy images with dimensions")
