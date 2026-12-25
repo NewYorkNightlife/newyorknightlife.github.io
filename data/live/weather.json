@@ -1,12 +1,12 @@
 {
  "end": "2026-12-25T06:00:00-05:00",
- "fetched": "2026-12-25T03:03:11+00:00",
- "issued": "2026-12-24T23:14:18+00:00",
- "period": "Tonight",
+ "fetched": "2026-12-25T10:27:00+00:00",
+ "issued": "2026-12-25T07:07:26+00:00",
+ "period": "Overnight",
  "rain_pct": 100,
  "short": "Light Rain",
  "source": "National Weather Service (weather.gov)",
- "start": "2026-12-24T21:00:00-05:00",
+ "start": "2026-12-25T02:00:00-05:00",
  "temp_f": 38,
- "wind": "10 to 14 mph W"
+ "wind": "13 mph NW"
 }
