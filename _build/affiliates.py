@@ -125,7 +125,8 @@ OFFERS = (
 )
 BY_ID = {o["id"]: o for o in OFFERS}
 
-HOME = ("sunset-yacht", "sunset-dinner", "night-tours", "bar-crawls", "comedy", "rooftop-speakeasy", "drag", "nye")
+# Homepage strip: all-ages evergreen searches only. No bar-crawl, drag, or open-bar cards.
+HOME = ("night-tours", "comedy")
 TONIGHT = ("night-tours", "bar-crawls", "comedy")
 BACH = ("sunset-yacht", "sunset-dinner")
 # Search links only. The priced yacht product stays on home and the bachelorette page.
@@ -228,6 +229,8 @@ KLOOK_SHOW = ("lion-king",)
 KLOOK_TONIGHT = ("harbor-lights", "top-of-the-rock", "lion-king")
 # /venues/ directory strip: evening cruise and the night observation deck.
 KLOOK_VENUES = ("harbor-lights", "top-of-the-rock")
+# Homepage strip: same two all-ages Klook offers, Harbor Lights then Top of the Rock.
+KLOOK_HOME = ("harbor-lights", "top-of-the-rock")
 
 
 def href(offer, campaign):
@@ -298,10 +301,11 @@ def klook_block(ids, placement, u, heading=None, note=None, heading_id=None):
     return _group(links, len(ids), u, heading, note, heading_id)
 
 
-def mixed_block(viator_ids, klook_ids, campaign, placement, u, heading=None, note=None, heading_id=None):
+def mixed_block(viator_ids, klook_ids, campaign, placement, u, heading=None, note=None, heading_id=None, klook_placement=None):
     """One compact Viator + Klook grid, plus a single FTC line."""
+    kplace = placement if klook_placement is None else klook_placement
     links = "".join(_card(BY_ID[i], campaign, placement) for i in viator_ids)
-    links += "".join(_kcard(KLOOK_BY_ID[i], placement) for i in klook_ids)
+    links += "".join(_kcard(KLOOK_BY_ID[i], kplace) for i in klook_ids)
     return _group(links, len(viator_ids) + len(klook_ids), u, heading, note, heading_id)
 
 

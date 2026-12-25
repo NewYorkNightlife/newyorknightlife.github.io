@@ -273,16 +273,13 @@ def home(page, write, u, vs, H):
 <p class="credit">Photo: {credit}</p>
 {present.answer_box(short, "home", n)}
 {events_block}
+<section class="home-book" id="book">
+{affiliates.mixed_block(affiliates.HOME, affiliates.KLOOK_HOME, "nynightlife-home", "home", u, heading="Tickets and tours", note="Viator and Klook listings, separate from the checked pages above. " + affiliates.NOTE, klook_placement="klook:home")}
+</section>
 {night}
 {present.signal_section_beyond(u)}
 {present.signal_section_group(u)}
 {present.signal_section_guides(u)}
-<section class="home-book" id="book">
-<h2>Book a night out</h2>
-{affiliates.block(affiliates.HOME, "nynightlife-home", "home", u, note="Viator listings, separate from the checked pages above. " + affiliates.NOTE)}
-<h2 class="as-h3">On Klook</h2>
-{affiliates.klook_block(affiliates.KLOOK_VISITOR, "klook:home", u, note="Klook listings for a New York visit, separate from the Viator links above. " + affiliates.NOTE)}
-</section>
 <script defer src="{H['tonight_js']}"></script>"""
     schema = [
         organization(),
