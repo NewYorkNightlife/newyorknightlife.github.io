@@ -26,11 +26,30 @@ def _fail(msg):
 def main():
     errors = 0
     u = lambda p: p
-    home = affiliates.block(affiliates.HOME, "nynightlife-home", "home", u, "Book a night out")
-    if home.count("<a ") != 9:
-        errors += _fail(f"home block has {home.count('<a ')} anchors, want 8 offers + disclosure link")
-    if home.count('class="card-link"') != 8 or home.count('href="/affiliate-disclosure.html"') != 1:
+    if affiliates.HOME != ("night-tours", "comedy"):
+        errors += _fail("HOME is not NYC night tours then Comedy shows")
+    if affiliates.KLOOK_HOME != ("harbor-lights", "top-of-the-rock"):
+        errors += _fail("KLOOK_HOME is not Harbor Lights then Top of the Rock")
+    home = affiliates.mixed_block(
+        affiliates.HOME, affiliates.KLOOK_HOME,
+        "nynightlife-home", "home", u, "Tickets and tours",
+        klook_placement="klook:home")
+    if home.count("<a ") != 5:
+        errors += _fail(f"home block has {home.count('<a ')} anchors, want 4 offers + disclosure link")
+    if home.count('class="card-link"') != 4 or home.count('href="/affiliate-disclosure.html"') != 1:
         errors += _fail("home block shape")
+    if home.count('data-partner="viator"') != 2 or home.count('data-partner="klook"') != 2:
+        errors += _fail("home mixed block should be 2 Viator and 2 Klook cards")
+    if home.count('data-placement="home"') != 2 or home.count('data-placement="klook:home"') != 2:
+        errors += _fail("home mixed block placement")
+    if home.count(REL) != 4:
+        errors += _fail("home mixed block missing sponsored rel")
+    if "campaign=nynightlife-home" not in home or "pid=P00330813" not in home or "mcid=42383" not in home:
+        errors += _fail("home mixed block lost the Viator campaign")
+    if re.search(r"\$\d|4\.\d", home):
+        errors += _fail("home mixed block invented a rating or price")
+    if "bar+crawl" in home or "open+bar" in home or "Fabulous-Drag" in home:
+        errors += _fail("home mixed block added a bar-crawl or open-bar link")
     for offer in affiliates.OFFERS:
         url = affiliates.href(offer, "nynightlife-home")
         for key, val in (("pid", "P00330813"), ("mcid", "42383"), ("medium", "link"), ("campaign", "nynightlife-home")):
@@ -128,6 +147,7 @@ def main():
         ("show", affiliates.KLOOK_SHOW),
         ("tonight", affiliates.KLOOK_TONIGHT),
         ("venues", affiliates.KLOOK_VENUES),
+        ("home", affiliates.KLOOK_HOME),
     )
     for name, ids in groups:
         card = affiliates.klook_block(ids, "klook:test", u, "Book ahead")
@@ -150,7 +170,7 @@ def main():
             errors += _fail(f"{name} mixed in Viator or an image")
     root = pathlib.Path(__file__).resolve().parent.parent
     placed = {
-        "index.html": affiliates.KLOOK_VISITOR,
+        "index.html": affiliates.KLOOK_HOME,
         "this-weekend/index.html": affiliates.KLOOK_AHEAD,
         "plans/index.html": affiliates.KLOOK_AHEAD,
         "guides/nyc-holiday-nights.html": affiliates.KLOOK_AHEAD,
@@ -259,6 +279,39 @@ def main():
         errors += _fail("borough venue lists should appear before the affiliate strip")
     if venues_page.find('class="vlist two posters"', last_borough) > strip_at:
         errors += _fail("a borough venue list sits after the affiliate strip")
+    home_page = (root / "index.html").read_text(encoding="utf-8")
+    if home_page.count('data-partner="viator"') != 2 or home_page.count('data-partner="klook"') != 2:
+        errors += _fail("homepage should have exactly 2 Viator and 2 Klook links")
+    if home_page.count('data-placement="home"') != 2 or home_page.count('data-placement="klook:home"') != 2:
+        errors += _fail("homepage placement is not home / klook:home on every affiliate link")
+    home_links = re.findall(r'<a class="card-link"[^>]*>', home_page)
+    if len(home_links) != 4:
+        errors += _fail(f"homepage has {len(home_links)} affiliate cards, want 4")
+    for tag in home_links:
+        if REL not in tag or "data-track=" not in tag or "data-partner=" not in tag:
+            errors += _fail(f"homepage strip link missing rel, partner, or track: {tag}")
+        if 'data-placement="home"' not in tag and 'data-placement="klook:home"' not in tag:
+            errors += _fail(f"homepage strip link missing placement: {tag}")
+    if home_page.count(REL) != 4:
+        errors += _fail("homepage sponsored rel count is not 4")
+    if "Affiliate disclosure." not in home_page or 'href="/affiliate-disclosure.html"' not in home_page:
+        errors += _fail("homepage missing the visible affiliate disclosure")
+    if home_page.count('href="/affiliate-disclosure.html"') < 1 or home_page.count('class="aff-note"') != 1:
+        errors += _fail("homepage should have one visible affiliate disclosure")
+    if "campaign=nynightlife-home" not in home_page or "pid=P00330813" not in home_page:
+        errors += _fail("homepage lost the Viator campaign")
+    whats = home_page.find('class="whats-on"')
+    book = home_page.find('id="book"')
+    night = home_page.find('id="night-map"')
+    if whats < 0 or book < 0 or night < 0 or not (whats < book < night):
+        errors += _fail("homepage affiliate strip is not after Tonight / this week and before Night map")
+    if "<h2>Book a night out</h2>" in home_page or "<h2 class=\"as-h3\">On Klook</h2>" in home_page or ">On Klook</h2>" in home_page:
+        errors += _fail("old homepage Book a night out / On Klook blocks are still present")
+    strip = home_page[book:night] if book >= 0 and night > book else ""
+    if "bar+crawl" in strip or "NYC bar crawls" in strip or "open+bar" in strip or "Fabulous-Drag" in strip:
+        errors += _fail("homepage strip still links a bar crawl or open-bar offer")
+    if "$" in home_page or "4.9" in home_page or "reviews" in home_page:
+        errors += _fail("homepage still shows a price, rating, or review count")
     if "href.indexOf(AFFILIATE" in js:
         errors += _fail("analytics.js still matches affiliate links by substring")
     probe = subprocess.run(["node", str(root / "_build" / "test_analytics.js")], capture_output=True, text=True)

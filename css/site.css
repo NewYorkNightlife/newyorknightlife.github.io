@@ -2350,6 +2350,7 @@ body.beyond-page .tip { margin-top: 14px; }
 .home-book { margin-top: 32px; }
 .home-book > h2 { margin-top: 0; }
 .home-book h2.as-h3 { margin-top: 22px; }
+.home-book .aff-note { max-width: none; }
 .home-book > h2::after {
   content: "";
   display: block;
