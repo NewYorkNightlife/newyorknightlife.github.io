@@ -2,7 +2,7 @@
  "version": 1,
  "pages": {
   "/": {
-   "hash": "c4dd10ecb0574ba84902f9ccea5f8daa1a1389eb0bfa4ff2a1350b42c53f1ca8",
+   "hash": "f917c2b39621a5597ed9117c64106a60bd24b2e34ad057022397396252b5515c",
    "lastmod": "2026-12-28"
   },
   "/about.html": {
@@ -11,14 +11,14 @@
   },
   "/affiliate-disclosure.html": {
    "hash": "9ce72c4c999735c43815c2fa9d95877fbbe60e17138ac1907bce5f6827a808c7",
-   "lastmod": "2026-12-26"
+   "lastmod": "2026-12-28"
   },
   "/beyond-the-bar/": {
    "hash": "9f7927dd54bd9073565659bf5bde3b31b1f6bd7d10fc5e97e12e417ff136630b",
    "lastmod": "2026-12-28"
   },
   "/changes/": {
-   "hash": "a61512894554fad9f0223da50e2d1a7ea5687856f70864f9c04e01d0ce25b717",
+   "hash": "20ceb627c9bbe697ce0c41700a857ce8ada9dcf794a73337bd7952e67ef619bd",
    "lastmod": "2026-12-28"
   },
   "/contact.html": {
@@ -26,7 +26,7 @@
    "lastmod": "2026-12-17"
   },
   "/guides/": {
-   "hash": "b2b8dc1191bb20f8d2cc18a832be8f2a890ef79cd244e6326681f038fa8f01ca",
+   "hash": "61fc72722cfd937a8e30f99dad2edf0da77f05957f6c64435f186b8feb274264",
    "lastmod": "2026-12-28"
   },
   "/guides/free-things-to-do-nyc-at-night.html": {
@@ -34,7 +34,7 @@
    "lastmod": "2026-12-28"
   },
   "/guides/nyc-bar-closing-time.html": {
-   "hash": "fb05fa862f1a4a0d4a171499fc7b99e927a68667a4d6c45843d36ba314681574",
+   "hash": "8c2a35df8e0b746cc99a30cdfbbcb95ae55b545807bf382bd3b76da27242f088",
    "lastmod": "2026-12-28"
   },
   "/guides/nyc-comedy-clubs.html": {
@@ -42,7 +42,7 @@
    "lastmod": "2026-12-28"
   },
   "/guides/nyc-dress-codes.html": {
-   "hash": "00d0e099b02b9ca79b190a6558449367af4a23bef45c82a32aa1b98425908a88",
+   "hash": "4eefb2f49f278671c5fa7b2d176479550a09fba9956b4d7b2efc8f57939b6736",
    "lastmod": "2026-12-28"
   },
   "/guides/nyc-holiday-nights.html": {
@@ -62,7 +62,7 @@
    "lastmod": "2026-12-14"
   },
   "/guides/under-21-nyc-bars-clubs.html": {
-   "hash": "5b3156f9223cc8ee1645b65ca499d3e8ef97834ac087e679560fd1e558587734",
+   "hash": "a7e882731bb1578fcf5ab0ada9af7ff122788932f74147c0f3ca9c94d7293061",
    "lastmod": "2026-12-28"
   },
   "/how-we-check.html": {
@@ -70,7 +70,7 @@
    "lastmod": "2026-12-17"
   },
   "/image-credits.html": {
-   "hash": "e245fe983f11732902b3cf904f4be72b55f7c93cfda292f50db358287427dd1a",
+   "hash": "a3191e7b825b2e458233351ed187f90b2458b44c454f53c8a08b5cc5f690d2ed",
    "lastmod": "2026-12-28"
   },
   "/plans/": {
@@ -114,7 +114,7 @@
    "lastmod": "2026-12-28"
   },
   "/venues/": {
-   "hash": "5150017586a45812ccfab7df5c513cacfba9b1dcc1e5330c6f71bf537f7e4c03",
+   "hash": "09973672558baf67b562144c6601c084074c9dbaacccb15d19b6943d666c9a72",
    "lastmod": "2026-12-28"
   },
   "/venues/230-fifth-rooftop.html": {
@@ -135,6 +135,10 @@
   },
   "/venues/brooklyn-mirage.html": {
    "hash": "b3a7956fc417e49a06888db5adc14fdd32e8ad7d3169e38f98612b8824c40ec3",
+   "lastmod": "2026-12-28"
+  },
+  "/venues/core-club.html": {
+   "hash": "b77ff98a004aaedd00fa059d9adbd226e7f8d92e89369e5756bcc73298fedbe9",
    "lastmod": "2026-12-28"
   },
   "/venues/death-and-co.html": {
@@ -182,11 +186,11 @@
    "lastmod": "2026-12-28"
   },
   "/venues/musica-club.html": {
-   "hash": "a9df7c40be50ff02daeb49409776a77d66703492153a5b7c000d52e05dffe938",
+   "hash": "1dffdeb37bdfb8a6c60af6bd74e1f21469d8a140e10aee65d7cca2d8f76e7aee",
    "lastmod": "2026-12-28"
   },
   "/venues/nebula.html": {
-   "hash": "c7bcc51d0849548aa7c1357f759399105cb87fe2e4837be47aa948639926105d",
+   "hash": "173fc0c32d89596bda15470cb1fa4d539bbe061f752adccdcd5e57e6efba4be4",
    "lastmod": "2026-12-28"
   },
   "/venues/nowadays.html": {
@@ -194,7 +198,7 @@
    "lastmod": "2026-12-28"
   },
   "/venues/ophelia-lounge.html": {
-   "hash": "a58abb155d846282c10f48828cfa4498d9e953face16e5cd889ff11bdf139041",
+   "hash": "142f98f33a808f83f8ddefb4c381bc1bde3f43d0876f4973849a5626f1f9badf",
    "lastmod": "2026-12-28"
   },
   "/venues/pacha-new-york.html": {

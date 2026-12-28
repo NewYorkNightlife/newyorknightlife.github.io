@@ -38,6 +38,7 @@ Each venue page repeats only the facts checked for that place. Guides and plans 
 - [Beauty & Essex](https://nynightlife.com/venues/beauty-and-essex.html): lounge in Lower East Side, Manhattan. Checked 2026-10-18.
 - [Bossa Nova Civic Club](https://nynightlife.com/venues/bossa-nova-civic-club.html): club in Bushwick, Brooklyn. Checked 2026-10-18.
 - [Brooklyn Mirage](https://nynightlife.com/venues/brooklyn-mirage.html): club in East Williamsburg, Brooklyn. Checked 2026-10-18.
+- [CORE:](https://nynightlife.com/venues/core-club.html): club in Midtown East, Manhattan. Checked 2026-12-28.
 - [Death & Co](https://nynightlife.com/venues/death-and-co.html): cocktail bar in East Village, Manhattan. Checked 2026-10-18.
 - [Elsewhere](https://nynightlife.com/venues/elsewhere.html): venue in Bushwick, Brooklyn. Checked 2026-10-18.
 - [Employees Only](https://nynightlife.com/venues/employees-only.html): cocktail bar in West Village, Manhattan. Checked 2026-10-18.

@@ -53,6 +53,18 @@
    "source": "nycpad",
    "query": "1271 Myrtle Ave, Brooklyn, NY 11221"
   },
+  "core-club": {
+   "lat": 40.761729,
+   "lng": -73.974366,
+   "label": "711 FIFTH AVENUE, New York, NY, USA",
+   "housenumber": "711",
+   "street": "FIFTH AVENUE",
+   "borough": "Manhattan",
+   "postalcode": "10022",
+   "confidence": 0.8,
+   "source": "nycpad",
+   "query": "711 Fifth Avenue, Manhattan, NY 10022"
+  },
   "brooklyn-mirage": {
    "lat": 40.710631,
    "lng": -73.926183,
