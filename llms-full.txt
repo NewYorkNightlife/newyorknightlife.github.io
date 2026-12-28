@@ -58,6 +58,7 @@ Each venue page repeats only the facts checked for that place. Guides and plans 
 - [PHD Rooftop Lounge](https://nynightlife.com/venues/phd-rooftop-lounge.html): rooftop bar in Chelsea, Manhattan. Checked 2026-10-18.
 - [Please Don't Tell (PDT)](https://nynightlife.com/venues/please-dont-tell.html): cocktail bar in East Village, Manhattan. Checked 2026-10-18.
 - [Public Records](https://nynightlife.com/venues/public-records.html): venue in Gowanus, Brooklyn. Checked 2026-10-18.
+- [Slate](https://nynightlife.com/venues/slate.html): lounge in Flatiron / Chelsea, Manhattan. Checked 2026-12-27.
 - [Somewhere Nowhere](https://nynightlife.com/venues/somewhere-nowhere.html): rooftop bar in Chelsea, Manhattan. Checked 2026-10-18.
 - [The Back Room](https://nynightlife.com/venues/the-back-room.html): cocktail bar in Lower East Side, Manhattan. Checked 2026-10-18.
 - [The Box](https://nynightlife.com/venues/the-box.html): club in Lower East Side, Manhattan. Checked 2026-10-18.

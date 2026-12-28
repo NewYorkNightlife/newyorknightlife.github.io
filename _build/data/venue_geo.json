@@ -305,6 +305,18 @@
    "source": "nycpad",
    "query": "233 Butler St, Brooklyn, NY 11217"
   },
+  "slate": {
+   "lat": 40.741185,
+   "lng": -73.993219,
+   "label": "54 WEST 21 STREET, New York, NY, USA",
+   "housenumber": "54",
+   "street": "WEST 21 STREET",
+   "borough": "Manhattan",
+   "postalcode": "10010",
+   "confidence": 0.8,
+   "source": "nycpad",
+   "query": "54 W 21st St, Manhattan, NY 10010"
+  },
   "somewhere-nowhere": {
    "lat": 40.74431,
    "lng": -73.992745,

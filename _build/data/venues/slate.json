@@ -1,0 +1,146 @@
+{
+ "slug": "slate",
+ "name": "Slate",
+ "type": "lounge",
+ "neighborhood": "Flatiron / Chelsea",
+ "borough": "Manhattan",
+ "address": "54 W 21st St, New York, NY 10010",
+ "phone": "(212) 989-0096",
+ "website": "https://slate-ny.com/",
+ "instagram": "@slateny",
+ "status": "open",
+ "status_note": "Official site lists current hours, the dress-code popup, 21+ rule, address and phone (checked 2026-12-27). Weekend nightlife tickets are sold on TicketSauce. The official site calls the room Chelsea; Time Out and Yelp list Flatiron.",
+ "dress": {
+  "answer": "Dress to impress",
+  "detail": "The official dress-code popup says to avoid sweatpants, tracksuits, sportswear, jerseys, slippers, slides, or UGGs. Sandals need a heel strap. No shorts. Jeans and sneakers are acceptable. The door maintains discretion.",
+  "status": "confirmed",
+  "sources": [
+   {
+    "name": "Slate official site (dress-code popup)",
+    "url": "https://slate-ny.com/"
+   },
+   {
+    "name": "Slate official Halloween 2026 note",
+    "url": "https://slate-ny.com/halloween-2026-is-on-saturday-where-does-the-night-go-in-nyc/"
+   },
+   {
+    "name": "Slate TicketSauce dress-code terms",
+    "url": "https://slate.ticketsauce.com/e/slate-fridays-1-1/tickets"
+   }
+  ]
+ },
+ "age": {
+  "value": "21+ during normal operating hours",
+  "status": "confirmed",
+  "sources": [
+   {
+    "name": "Slate official site (dress-code popup)",
+    "url": "https://slate-ny.com/"
+   },
+   {
+    "name": "Slate official reservations",
+    "url": "https://slate-ny.com/reservations/"
+   },
+   {
+    "name": "Slate official Halloween 2026 note",
+    "url": "https://slate-ny.com/halloween-2026-is-on-saturday-where-does-the-night-go-in-nyc/"
+   }
+  ]
+ },
+ "cover": {
+  "value": "Friday and Saturday nightlife is ticketed; no cover listed for regular hours",
+  "status": "confirmed",
+  "sources": [
+   {
+    "name": "Slate official nightlife page",
+    "url": "https://slate-ny.com/nightlife/"
+   },
+   {
+    "name": "Slate TicketSauce events",
+    "url": "https://slate.ticketsauce.com/"
+   }
+  ]
+ },
+ "getting_in": {
+  "value": "Food and drink reservations are on the official reservations page. Weekend nightlife uses GA tickets and tables on TicketSauce. Games are first come, first served unless reserved.",
+  "status": "confirmed",
+  "sources": [
+   {
+    "name": "Slate official reservations",
+    "url": "https://slate-ny.com/reservations/"
+   },
+   {
+    "name": "Slate official nightlife page",
+    "url": "https://slate-ny.com/nightlife/"
+   },
+   {
+    "name": "Slate TicketSauce events",
+    "url": "https://slate.ticketsauce.com/"
+   }
+  ],
+  "booking_platform": "venue site",
+  "booking_url": "https://slate-ny.com/reservations/"
+ },
+ "hours": {
+  "value": "Sun–Thu 4pm–midnight; Fri–Sat 4pm–4am",
+  "status": "confirmed",
+  "sources": [
+   {
+    "name": "Slate official site hours",
+    "url": "https://slate-ny.com/"
+   }
+  ],
+  "kind": "fixed",
+  "week": {
+   "sun": "16:00-24:00",
+   "mon": "16:00-24:00",
+   "tue": "16:00-24:00",
+   "wed": "16:00-24:00",
+   "thu": "16:00-24:00",
+   "fri": "16:00-28:00",
+   "sat": "16:00-28:00"
+  }
+ },
+ "price": {
+  "value": "",
+  "status": "unknown",
+  "sources": []
+ },
+ "accessibility": {
+  "value": "",
+  "status": "unknown",
+  "sources": []
+ },
+ "subway": {
+  "value": "",
+  "status": "unknown",
+  "sources": []
+ },
+ "skip_if": [
+  "You are under 21: Slate requires all guests to be 21+ during normal operating hours.",
+  "You want to wear shorts, sportswear, slides or UGGs: the official dress code rules those out."
+ ],
+ "hotel_bar": false,
+ "photo": {
+  "url": "https://live.staticflickr.com/3180/2347650430_0c85a31e3d_b.jpg",
+  "page": "https://www.flickr.com/photos/toprankblog/2347650430/",
+  "license": "CC BY 2.0",
+  "credit": "TopRank Marketing / Flickr",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "kind": "venue",
+  "depicts": "Pool tables inside Slate during a 2008 event. The room has been renovated since."
+ },
+ "checked": "2026-12-27",
+ "chat": {
+  "tags": [
+   "club",
+   "ticketed",
+   "dress_rule"
+  ],
+  "aliases": [
+   "slate nyc",
+   "slate ny",
+   "slate billiards"
+  ]
+ }
+}

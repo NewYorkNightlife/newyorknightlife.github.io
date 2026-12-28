@@ -1,6 +1,6 @@
 {
  "schema": 3,
- "generated": "2026-12-25T12:35:34-05:00",
+ "generated": "2026-12-27T13:52:09-05:00",
  "feed_fetched_at": "2026-11-10T21:40:29-05:00",
  "venues": [
   {
@@ -1057,6 +1057,53 @@
    "lng": -73.98639
   },
   {
+   "slug": "slate",
+   "name": "Slate",
+   "hood": "Flatiron / Chelsea",
+   "borough": "Manhattan",
+   "type": "lounge",
+   "status": "open",
+   "status_note": "",
+   "url": "venues/slate.html",
+   "tags": [
+    "club",
+    "ticketed",
+    "dress_rule"
+   ],
+   "aliases": [
+    "slate nyc",
+    "slate ny",
+    "slate billiards"
+   ],
+   "cover": "Friday and Saturday nightlife is ticketed; no cover listed for regular hours",
+   "dress": "Dress to impress",
+   "age": "21+ during normal operating hours",
+   "hours": "Sun–Thu 4pm–midnight; Fri–Sat 4pm–4am",
+   "week": {
+    "sun": "16:00-24:00",
+    "mon": "16:00-24:00",
+    "tue": "16:00-24:00",
+    "wed": "16:00-24:00",
+    "thu": "16:00-24:00",
+    "fri": "16:00-28:00",
+    "sat": "16:00-28:00"
+   },
+   "hours_kind": "fixed",
+   "hours_status": "confirmed",
+   "hours_note": "",
+   "howto": "Food and drink reservations are on the official reservations page. Weekend nightlife uses GA tickets and tables on TicketSauce. Games are first come, first served unless reserved.",
+   "price": "Not found yet",
+   "subway": "Not found yet",
+   "skip": [
+    "You are under 21: Slate requires all guests to be 21+ during normal operating hours.",
+    "You want to wear shorts, sportswear, slides or UGGs: the official dress code rules those out."
+   ],
+   "verified": "Dec 27, 2026",
+   "photo": "img/slate-640.webp",
+   "lat": 40.741185,
+   "lng": -73.993219
+  },
+  {
    "slug": "somewhere-nowhere",
    "name": "Somewhere Nowhere",
    "hood": "Chelsea",
@@ -1413,7 +1460,7 @@
    "slug": "nyc-dress-codes",
    "title": "NYC bar & club dress codes (checked)",
    "url": "guides/nyc-dress-codes.html",
-   "blurb": "Dress code, age and cover for 30 NYC bars and clubs in one table, with the source for each fact and the date we checked it.",
+   "blurb": "Dress code, age and cover for 31 NYC bars and clubs in one table, with the source for each fact and the date we checked it.",
    "aliases": [
     "dress code",
     "dress codes",
@@ -1473,7 +1520,7 @@
    "slug": "under-21-nyc-bars-clubs",
    "title": "Under 21 in NYC bars and clubs",
    "url": "guides/under-21-nyc-bars-clubs.html",
-   "blurb": "Which NYC bars and clubs admit under-21s, with each venue's exact age policy and sources. Checked Oct 18, 2026.",
+   "blurb": "Which NYC bars and clubs admit under-21s, with each venue's exact age policy and sources. Checked Dec 27, 2026.",
    "aliases": [
     "under 21",
     "under-21",

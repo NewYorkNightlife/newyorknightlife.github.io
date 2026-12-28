@@ -674,6 +674,33 @@
   ],
   "status": "open"
  },
+ "slate": {
+  "age": [
+   "21+ during normal operating hours",
+   "confirmed"
+  ],
+  "cover": [
+   "Friday and Saturday nightlife is ticketed; no cover listed for regular hours",
+   "confirmed"
+  ],
+  "dress": [
+   "Dress to impress",
+   "confirmed"
+  ],
+  "getting_in": [
+   "Food and drink reservations are on the official reservations page. Weekend nightlife uses GA tickets and tables on TicketSauce. Games are first come, first served unless reserved.",
+   "confirmed"
+  ],
+  "hours": [
+   "Sun–Thu 4pm–midnight; Fri–Sat 4pm–4am",
+   "confirmed"
+  ],
+  "price": [
+   "",
+   "unknown"
+  ],
+  "status": "open"
+ },
  "somewhere-nowhere": {
   "age": [
    "21+ (government ID required)",
