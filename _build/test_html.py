@@ -398,23 +398,41 @@ def main():
     if "pid=P00330813" not in tonight or "mcid=42383" not in tonight:
         fail("tonight page lost the viator affiliate")
     tonight_sec = tonight.find('data-night-page="tonight"')
-    book = tonight.find("<h2>Book a night out</h2>")
+    route = tonight.find('id="line"')
+    book = tonight.find('id="book"')
     week = tonight.find("data-week-events")
     questions = tonight.find('id="questions"')
     open_now = tonight.find("Open now, from checked hours")
     good = tonight.find("<h2>Good to know</h2>")
-    if min(tonight_sec, book, week, questions, open_now, good) < 0 or not (tonight_sec < book < week < questions < open_now < good):
-        fail("tonight booking block is not directly after Tonight and before This week")
-    book_html = tonight[book:week]
-    if book_html.count('data-partner="viator"') != 3 or book_html.count('data-partner="klook"') != 3:
-        fail("tonight booking block should be three Viator cards and three Klook cards")
-    if book_html.count('data-placement="tonight"') != 3 or book_html.count('data-placement="klook:tonight"') != 3:
+    if min(route, book, tonight_sec, week, questions, open_now, good) < 0 or not (route < book < tonight_sec < week < questions < open_now < good):
+        fail("tonight affiliate strip is not after the route line and before the Tonight feed")
+    if "<h2>Book a night out</h2>" in tonight or ">On Klook</h2>" in tonight:
+        fail("old tonight Book a night out / On Klook blocks are still present")
+    if tonight.count("<h2>Tickets and tours</h2>") != 1:
+        fail("tonight page should have one Tickets and tours heading")
+    book_html = tonight[book:tonight_sec]
+    if book_html.count('class="card-link"') != 4:
+        fail(f"tonight strip should have exactly 4 sponsored cards, got {book_html.count('class=\"card-link\"')}")
+    if book_html.count('data-partner="viator"') != 2 or book_html.count('data-partner="klook"') != 2:
+        fail("tonight strip should be two Viator cards and two Klook cards")
+    if book_html.count('data-placement="tonight"') != 2 or book_html.count('data-placement="klook:tonight"') != 2:
         fail("tonight booking placement")
-    if book_html.count('rel="sponsored nofollow noopener"') != 6 or "Affiliate disclosure." not in book_html:
+    tonight_links = re.findall(r'<a class="card-link"[^>]*>', book_html)
+    if len(tonight_links) != 4 or any('rel="sponsored nofollow noopener"' not in tag or 'target="_blank"' not in tag for tag in tonight_links):
+        fail("tonight affiliate links missing sponsored rel or target")
+    if book_html.count('rel="sponsored nofollow noopener"') != 4 or "Affiliate disclosure." not in book_html:
         fail("tonight booking block missing sponsored rel or disclosure")
+    if book_html.count('class="aff-note"') != 1 or 'href="/affiliate-disclosure.html"' not in book_html:
+        fail("tonight strip should have one visible affiliate disclosure")
     if "affiliate.klook.com" not in book_html or "campaign=nynightlife-tonight" not in book_html:
         fail("tonight booking block lost a Klook portal link or the Viator campaign")
-    if tonight.find("<h2>Book a night out</h2>", book + 1) != -1:
+    if "text=New+York+City+comedy+show+tickets" not in book_html or "text=New+York+City+night+tours" not in book_html:
+        fail("tonight strip missing Comedy shows or NYC night tours")
+    if "aff_adid=1599976" not in book_html or "aff_adid=1599975" not in book_html or "aid=145278" not in book_html:
+        fail("tonight strip missing The Lion King or Harbor Lights")
+    if "bar+crawl" in tonight or "NYC bar crawls" in tonight or "open+bar" in tonight:
+        fail("tonight page still links a bar crawl")
+    if tonight.find('id="book"', book + 1) != -1:
         fail("tonight page repeated the booking block")
     for label, text in (("home", home), ("tonight", tonight)):
         if re.search(r"\b(list|lists) 0\b", text) or re.search(r"\b0 events\b", text) or re.search(r"\b0 tonight\b", text):
