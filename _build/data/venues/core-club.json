@@ -1,0 +1,102 @@
+{
+ "slug": "core-club",
+ "name": "CORE:",
+ "type": "club",
+ "neighborhood": "Midtown East",
+ "borough": "Manhattan",
+ "address": "711 Fifth Avenue, New York, NY 10022",
+ "phone": "(212) 486-6600",
+ "website": "https://thecoreclub.com/",
+ "instagram": "",
+ "status": "open",
+ "status_note": "Official CORE: site lists the New York club at 711 Fifth Avenue with phone (212) 486-6600 (checked 2026-12-28). The homepage title calls it a private members club. Hours, a door age rule, and a guest policy were not on the official pages we opened.",
+ "dress": {
+  "answer": "No published dress code",
+  "detail": "CORE:'s official vision page says the club moved beyond the old model of rule books and dress codes, and that it does not have rules.",
+  "status": "confirmed",
+  "sources": [
+   {
+    "name": "CORE: official vision page",
+    "url": "https://thecoreclub.com/our-vision"
+   }
+  ]
+ },
+ "age": {
+  "value": "",
+  "status": "unknown",
+  "sources": []
+ },
+ "cover": {
+  "value": "",
+  "status": "unknown",
+  "sources": []
+ },
+ "getting_in": {
+  "value": "CORE: is a private members club. The official site asks prospective members to submit an inquiry. It does not publish a walk-in door or a public booking page.",
+  "status": "confirmed",
+  "sources": [
+   {
+    "name": "CORE: official homepage",
+    "url": "https://thecoreclub.com/"
+   },
+   {
+    "name": "CORE: official membership page",
+    "url": "https://thecoreclub.com/membership"
+   },
+   {
+    "name": "CORE: official contact page",
+    "url": "https://thecoreclub.com/contact"
+   }
+  ],
+  "booking_platform": "venue site",
+  "booking_url": "https://thecoreclub.com/membership"
+ },
+ "hours": {
+  "value": "",
+  "status": "unknown",
+  "sources": []
+ },
+ "price": {
+  "value": "",
+  "status": "unknown",
+  "sources": []
+ },
+ "accessibility": {
+  "value": "",
+  "status": "unknown",
+  "sources": []
+ },
+ "subway": {
+  "value": "",
+  "status": "unknown",
+  "sources": []
+ },
+ "skip_if": [
+  "You are not a member: CORE: presents itself as a private members club, and the official site does not offer a walk-in visit.",
+  "You need posted hours or a published door age: those rules were not on the official pages we checked."
+ ],
+ "hotel_bar": false,
+ "photo": {
+  "url": "https://commons.wikimedia.org/wiki/Special:FilePath/711_Fifth_Avenue_(55283844469).jpg?width=1280",
+  "page": "https://commons.wikimedia.org/wiki/File:711_Fifth_Avenue_(55283844469).jpg",
+  "license": "CC BY 4.0",
+  "credit": "Ajay Suresh / Wikimedia Commons",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "kind": "venue",
+  "depicts": "The limestone exterior of 711 Fifth Avenue, the building CORE: lists as its New York home. This is the street facade, not the members' rooms upstairs."
+ },
+ "checked": "2026-12-28",
+ "chat": {
+  "tags": [
+   "club",
+   "dress_rule"
+  ],
+  "aliases": [
+   "core club",
+   "core club nyc",
+   "the core club",
+   "core nyc",
+   "core: new york"
+  ]
+ }
+}

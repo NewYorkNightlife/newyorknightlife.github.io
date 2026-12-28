@@ -1,6 +1,6 @@
 {
  "schema": 3,
- "generated": "2026-12-28T00:21:47-05:00",
+ "generated": "2026-12-28T00:23:34-05:00",
  "feed_fetched_at": "2026-11-10T21:40:29-05:00",
  "venues": [
   {
@@ -219,6 +219,46 @@
    "photo": "img/brooklyn-mirage-640.webp",
    "lat": 40.710631,
    "lng": -73.926183
+  },
+  {
+   "slug": "core-club",
+   "name": "CORE:",
+   "hood": "Midtown East",
+   "borough": "Manhattan",
+   "type": "club",
+   "status": "open",
+   "status_note": "",
+   "url": "venues/core-club.html",
+   "tags": [
+    "club",
+    "dress_rule"
+   ],
+   "aliases": [
+    "core club",
+    "core club nyc",
+    "the core club",
+    "core nyc",
+    "core: new york"
+   ],
+   "cover": "Not found yet",
+   "dress": "No published dress code",
+   "age": "Not found yet",
+   "hours": "Not found yet",
+   "week": {},
+   "hours_kind": "",
+   "hours_status": "unknown",
+   "hours_note": "",
+   "howto": "CORE: is a private members club. The official site asks prospective members to submit an inquiry. It does not publish a walk-in door or a public booking page.",
+   "price": "Not found yet",
+   "subway": "Not found yet",
+   "skip": [
+    "You are not a member: CORE: presents itself as a private members club, and the official site does not offer a walk-in visit.",
+    "You need posted hours or a published door age: those rules were not on the official pages we checked."
+   ],
+   "verified": "Dec 28, 2026",
+   "photo": "img/core-club-640.webp",
+   "lat": 40.761729,
+   "lng": -73.974366
   },
   {
    "slug": "death-and-co",
@@ -1460,7 +1500,7 @@
    "slug": "nyc-dress-codes",
    "title": "NYC bar & club dress codes (checked)",
    "url": "guides/nyc-dress-codes.html",
-   "blurb": "Dress code, age and cover for 31 NYC bars and clubs in one table, with the source for each fact and the date we checked it.",
+   "blurb": "Dress code, age and cover for 32 NYC bars and clubs in one table, with the source for each fact and the date we checked it.",
    "aliases": [
     "dress code",
     "dress codes",
@@ -1520,7 +1560,7 @@
    "slug": "under-21-nyc-bars-clubs",
    "title": "Under 21 in NYC bars and clubs",
    "url": "guides/under-21-nyc-bars-clubs.html",
-   "blurb": "Which NYC bars and clubs admit under-21s, with each venue's exact age policy and sources. Checked Dec 27, 2026.",
+   "blurb": "Which NYC bars and clubs admit under-21s, with each venue's exact age policy and sources. Checked Dec 28, 2026.",
    "aliases": [
     "under 21",
     "under-21",
