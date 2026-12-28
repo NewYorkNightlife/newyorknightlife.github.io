@@ -127,7 +127,8 @@ BY_ID = {o["id"]: o for o in OFFERS}
 
 # Homepage strip: all-ages evergreen searches only. No bar-crawl, drag, or open-bar cards.
 HOME = ("night-tours", "comedy")
-TONIGHT = ("night-tours", "bar-crawls", "comedy")
+# Tonight strip: same all-ages rule. Beyond the Bar is the crawl front door.
+TONIGHT = ("comedy", "night-tours")
 BACH = ("sunset-yacht", "sunset-dinner")
 # Search links only. The priced yacht product stays on home and the bachelorette page.
 CRUISES = ("sunset-cruise", "dinner-cruise", "nye", "jazz-brunch")
@@ -225,8 +226,8 @@ KLOOK_AHEAD = ("top-of-the-rock", "harbor-lights", "lion-king", "citypass", "goc
 KLOOK_VISITOR = KLOOK_AHEAD + ("ny-destination",)
 KLOOK_HARBOR = ("harbor-lights",)
 KLOOK_SHOW = ("lion-king",)
-# Tonight: evening cruise, night deck, Broadway. Search-free portal links only.
-KLOOK_TONIGHT = ("harbor-lights", "top-of-the-rock", "lion-king")
+# Tonight strip: Broadway ticket and the evening Harbor Lights cruise.
+KLOOK_TONIGHT = ("lion-king", "harbor-lights")
 # /venues/ directory strip: evening cruise and the night observation deck.
 KLOOK_VENUES = ("harbor-lights", "top-of-the-rock")
 # Homepage strip: same two all-ages Klook offers, Harbor Lights then Top of the Rock.

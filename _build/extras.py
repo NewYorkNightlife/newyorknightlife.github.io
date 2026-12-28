@@ -154,9 +154,10 @@ def tonight_page(H, vs):
 <p class="hero-live" data-night-line>{e(line)}</p>
 {present.answer_box(short, "tonight")}
 {present.route_html()}
+<section class="home-book" id="book">
+{affiliates.mixed_block(affiliates.TONIGHT, affiliates.KLOOK_TONIGHT, "nynightlife-tonight", "tonight", u, heading="Tickets and tours", note="Viator and Klook listings, separate from tonight's event feed. " + affiliates.NOTE, klook_placement="klook:tonight")}
+</section>
 {tonight_html}
-{affiliates.block(affiliates.TONIGHT, "nynightlife-tonight", "tonight", u, "Book a night out", "Viator listings for a night out, separate from tonight's event feed. " + affiliates.NOTE)}
-{affiliates.klook_block(affiliates.KLOOK_TONIGHT, "klook:tonight", u, "On Klook", "Klook listings for an evening cruise, Top of the Rock, and Broadway, separate from the Viator links above. " + affiliates.NOTE)}
 {present.events_html(later[:24], later_heading, week_note, "No later listings in this feed.", "data-week-events")}
 {present.faq_html(faqs)}
 <h2>Open now, from checked hours</h2>

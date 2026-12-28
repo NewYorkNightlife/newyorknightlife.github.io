@@ -30,6 +30,10 @@ def main():
         errors += _fail("HOME is not NYC night tours then Comedy shows")
     if affiliates.KLOOK_HOME != ("harbor-lights", "top-of-the-rock"):
         errors += _fail("KLOOK_HOME is not Harbor Lights then Top of the Rock")
+    if affiliates.TONIGHT != ("comedy", "night-tours"):
+        errors += _fail("TONIGHT is not Comedy shows then NYC night tours")
+    if affiliates.KLOOK_TONIGHT != ("lion-king", "harbor-lights"):
+        errors += _fail("KLOOK_TONIGHT is not The Lion King then Harbor Lights")
     home = affiliates.mixed_block(
         affiliates.HOME, affiliates.KLOOK_HOME,
         "nynightlife-home", "home", u, "Tickets and tours",
@@ -50,6 +54,28 @@ def main():
         errors += _fail("home mixed block invented a rating or price")
     if "bar+crawl" in home or "open+bar" in home or "Fabulous-Drag" in home:
         errors += _fail("home mixed block added a bar-crawl or open-bar link")
+    tonight_block = affiliates.mixed_block(
+        affiliates.TONIGHT, affiliates.KLOOK_TONIGHT,
+        "nynightlife-tonight", "tonight", u, "Tickets and tours",
+        klook_placement="klook:tonight")
+    if tonight_block.count("<a ") != 5:
+        errors += _fail(f"tonight block has {tonight_block.count('<a ')} anchors, want 4 offers + disclosure link")
+    if tonight_block.count('class="card-link"') != 4 or tonight_block.count('href="/affiliate-disclosure.html"') != 1:
+        errors += _fail("tonight block shape")
+    if tonight_block.count('data-partner="viator"') != 2 or tonight_block.count('data-partner="klook"') != 2:
+        errors += _fail("tonight mixed block should be 2 Viator and 2 Klook cards")
+    if tonight_block.count('data-placement="tonight"') != 2 or tonight_block.count('data-placement="klook:tonight"') != 2:
+        errors += _fail("tonight mixed block placement")
+    if tonight_block.count(REL) != 4 or tonight_block.count('target="_blank"') != 4:
+        errors += _fail("tonight mixed block missing sponsored rel or target")
+    if "campaign=nynightlife-tonight" not in tonight_block or "pid=P00330813" not in tonight_block or "mcid=42383" not in tonight_block:
+        errors += _fail("tonight mixed block lost the Viator campaign")
+    if "aid=145278" not in tonight_block or "aff_adid=1599976" not in tonight_block or "aff_adid=1599975" not in tonight_block:
+        errors += _fail("tonight mixed block lost a Klook portal link")
+    if re.search(r"\$\d|4\.\d", tonight_block):
+        errors += _fail("tonight mixed block invented a rating or price")
+    if "bar+crawl" in tonight_block or "NYC bar crawls" in tonight_block or "open+bar" in tonight_block or "Fabulous-Drag" in tonight_block:
+        errors += _fail("tonight mixed block added a bar-crawl or open-bar link")
     for offer in affiliates.OFFERS:
         url = affiliates.href(offer, "nynightlife-home")
         for key, val in (("pid", "P00330813"), ("mcid", "42383"), ("medium", "link"), ("campaign", "nynightlife-home")):
@@ -312,6 +338,45 @@ def main():
         errors += _fail("homepage strip still links a bar crawl or open-bar offer")
     if "$" in home_page or "4.9" in home_page or "reviews" in home_page:
         errors += _fail("homepage still shows a price, rating, or review count")
+    tonight_page = (root / "tonight" / "index.html").read_text(encoding="utf-8")
+    if tonight_page.count('data-partner="viator"') != 2 or tonight_page.count('data-partner="klook"') != 2:
+        errors += _fail("tonight page should have exactly 2 Viator and 2 Klook links")
+    if tonight_page.count('data-placement="tonight"') != 2 or tonight_page.count('data-placement="klook:tonight"') != 2:
+        errors += _fail("tonight placement is not tonight / klook:tonight on every affiliate link")
+    tonight_links = re.findall(r'<a class="card-link"[^>]*>', tonight_page)
+    if len(tonight_links) != 4:
+        errors += _fail(f"tonight page has {len(tonight_links)} affiliate cards, want 4")
+    for tag in tonight_links:
+        if REL not in tag or 'target="_blank"' not in tag or "data-track=" not in tag or "data-partner=" not in tag:
+            errors += _fail(f"tonight strip link missing rel, target, partner, or track: {tag}")
+        if 'data-placement="tonight"' not in tag and 'data-placement="klook:tonight"' not in tag:
+            errors += _fail(f"tonight strip link missing placement: {tag}")
+    if tonight_page.count(REL) != 4:
+        errors += _fail("tonight sponsored rel count is not 4")
+    if "Affiliate disclosure." not in tonight_page or 'href="/affiliate-disclosure.html"' not in tonight_page:
+        errors += _fail("tonight page missing the visible affiliate disclosure")
+    if tonight_page.count('class="aff-note"') != 1:
+        errors += _fail("tonight page should have one visible affiliate disclosure")
+    if "campaign=nynightlife-tonight" not in tonight_page or "pid=P00330813" not in tonight_page:
+        errors += _fail("tonight page lost the Viator campaign")
+    route = tonight_page.find('id="line"')
+    tonight_book = tonight_page.find('id="book"')
+    tonight_feed = tonight_page.find('data-night-page="tonight"')
+    if route < 0 or tonight_book < 0 or tonight_feed < 0 or not (route < tonight_book < tonight_feed):
+        errors += _fail("tonight affiliate strip is not after the route line and before the Tonight feed")
+    if "<h2>Book a night out</h2>" in tonight_page or ">On Klook</h2>" in tonight_page:
+        errors += _fail("old tonight Book a night out / On Klook blocks are still present")
+    if tonight_page.count("<h2>Tickets and tours</h2>") != 1:
+        errors += _fail("tonight page should have one Tickets and tours heading")
+    tonight_strip = tonight_page[tonight_book:tonight_feed] if tonight_book >= 0 and tonight_feed > tonight_book else ""
+    if "bar+crawl" in tonight_page or "NYC bar crawls" in tonight_page or "open+bar" in tonight_page or "Fabulous-Drag" in tonight_strip:
+        errors += _fail("tonight strip still links a bar crawl or open-bar offer")
+    if re.search(r"\$\d|4\.\d", tonight_strip) or "reviews" in tonight_strip:
+        errors += _fail("tonight strip still shows a price, rating, or review count")
+    if "text=New+York+City+comedy+show+tickets" not in tonight_strip or "text=New+York+City+night+tours" not in tonight_strip:
+        errors += _fail("tonight strip missing Comedy shows or NYC night tours")
+    if "aff_adid=1599976" not in tonight_strip or "aff_adid=1599975" not in tonight_strip:
+        errors += _fail("tonight strip missing The Lion King or Harbor Lights")
     if "href.indexOf(AFFILIATE" in js:
         errors += _fail("analytics.js still matches affiliate links by substring")
     probe = subprocess.run(["node", str(root / "_build" / "test_analytics.js")], capture_output=True, text=True)
