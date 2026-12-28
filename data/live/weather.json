@@ -1,12 +1,12 @@
 {
- "end": "2026-12-28T06:00:00-05:00",
- "fetched": "2026-12-27T22:51:36+00:00",
- "issued": "2026-12-27T18:22:48+00:00",
+ "end": "2026-12-29T06:00:00-05:00",
+ "fetched": "2026-12-28T11:25:00+00:00",
+ "issued": "2026-12-28T06:55:02+00:00",
  "period": "Tonight",
- "rain_pct": 96,
+ "rain_pct": 100,
  "short": "Light Rain",
  "source": "National Weather Service (weather.gov)",
- "start": "2026-12-27T18:00:00-05:00",
- "temp_f": 42,
- "wind": "5 to 23 mph NE"
+ "start": "2026-12-28T18:00:00-05:00",
+ "temp_f": 41,
+ "wind": "15 to 26 mph NW"
 }
