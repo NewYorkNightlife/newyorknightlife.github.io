@@ -75,6 +75,7 @@
   "You are not a member: CORE: presents itself as a private members club, and the official site does not offer a walk-in visit.",
   "You need posted hours or a published door age: those rules were not on the official pages we checked."
  ],
+ "walk_in": false,
  "hotel_bar": false,
  "photo": {
   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/711_Fifth_Avenue_(55283844469).jpg?width=1280",

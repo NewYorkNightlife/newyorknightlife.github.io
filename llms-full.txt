@@ -64,4 +64,5 @@ Each venue page repeats only the facts checked for that place. Guides and plans 
 - [The Back Room](https://nynightlife.com/venues/the-back-room.html): cocktail bar in Lower East Side, Manhattan. Checked 2026-10-18.
 - [The Box](https://nynightlife.com/venues/the-box.html): club in Lower East Side, Manhattan. Checked 2026-10-18.
 - [The Dead Rabbit](https://nynightlife.com/venues/the-dead-rabbit.html): cocktail bar in Financial District, Manhattan. Checked 2026-10-18.
+- [The DL](https://nynightlife.com/venues/the-dl.html): club in Lower East Side, Manhattan. Checked 2026-12-28.
 - [Westlight](https://nynightlife.com/venues/westlight.html): rooftop bar in Williamsburg, Brooklyn. Checked 2026-10-18.

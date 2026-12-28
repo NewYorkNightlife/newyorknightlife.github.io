@@ -1,0 +1,161 @@
+{
+ "slug": "the-dl",
+ "name": "The DL",
+ "type": "club",
+ "neighborhood": "Lower East Side",
+ "borough": "Manhattan",
+ "address": "95 Delancey St, New York, NY 10002",
+ "phone": "(212) 228-0909",
+ "website": "https://www.thedl-nyc.com/",
+ "instagram": "@thedlnyc_",
+ "status": "open",
+ "status_note": "Official site lists the address, phone, 21+ ID rule, dress code, Friday and Saturday night hours, and free RSVP (checked 2026-12-28). Weeknight hours are not listed as a regular schedule.",
+ "dress": {
+  "answer": "Neat, casual and trendy-chic",
+  "detail": "The official contact page says dress to impress. A collared shirt is preferred for men and strictly enforced after 7 PM. No athletic or baggy wear, cargo pants or camouflage; no hoodies, white or graphic tees or jerseys. No construction boots of any kind (including UGGs, Timberland, ACG or Polo boots), hats, caps or snapbacks. No backpacks, flip-flops, shorts or tanks. Entry is always at the discretion of the door team.",
+  "status": "confirmed",
+  "sources": [
+   {
+    "name": "The DL official contact page",
+    "url": "https://www.thedl-nyc.com/contact"
+   },
+   {
+    "name": "The DL official rooftop club page",
+    "url": "https://www.thedl-nyc.com/nyc-rooftop-club"
+   }
+  ]
+ },
+ "age": {
+  "value": "21+ (government photo ID or passport; no ID, no entry)",
+  "status": "confirmed",
+  "sources": [
+   {
+    "name": "The DL official contact page",
+    "url": "https://www.thedl-nyc.com/contact"
+   },
+   {
+    "name": "The DL official homepage",
+    "url": "https://www.thedl-nyc.com/"
+   },
+   {
+    "name": "The DL official about page",
+    "url": "https://www.thedl-nyc.com/about-us"
+   }
+  ]
+ },
+ "cover": {
+  "value": "Free RSVP; skip-the-line and some promoter nights are ticketed. No standing cover listed.",
+  "status": "confirmed",
+  "sources": [
+   {
+    "name": "The DL official contact page",
+    "url": "https://www.thedl-nyc.com/contact"
+   },
+   {
+    "name": "The DL official events page",
+    "url": "https://www.thedl-nyc.com/events"
+   },
+   {
+    "name": "The DL official homepage",
+    "url": "https://www.thedl-nyc.com/"
+   }
+  ]
+ },
+ "getting_in": {
+  "value": "Open the night on the official calendar and RSVP free on that event's Posh page, or Eventbrite for some promoter events. Skip-the-line tickets are sold on the same pages. Free table reservations are listed for groups of 12 or more on Fridays and Saturdays, arriving between 10:00 and 10:30 PM, booked in advance. Bottle service is offered.",
+  "status": "confirmed",
+  "sources": [
+   {
+    "name": "The DL official events page",
+    "url": "https://www.thedl-nyc.com/events"
+   },
+   {
+    "name": "The DL official contact page",
+    "url": "https://www.thedl-nyc.com/contact"
+   },
+   {
+    "name": "The DL official homepage",
+    "url": "https://www.thedl-nyc.com/"
+   }
+  ],
+  "booking_platform": "venue site",
+  "booking_url": "https://www.thedl-nyc.com/events"
+ },
+ "hours": {
+  "value": "Fri–Sat 10pm–4am most weeks, plus rooftop day parties and special events.",
+  "status": "confirmed",
+  "sources": [
+   {
+    "name": "The DL official contact page",
+    "url": "https://www.thedl-nyc.com/contact"
+   },
+   {
+    "name": "The DL official rooftop club page",
+    "url": "https://www.thedl-nyc.com/nyc-rooftop-club"
+   }
+  ],
+  "kind": "fixed",
+  "week": {
+   "fri": "22:00-28:00",
+   "sat": "22:00-28:00"
+  },
+  "note": "The official hours note covers most weeks. Day parties and special events use the times on that night's event page. Sunday through Thursday are not listed as regular nightclub hours."
+ },
+ "price": {
+  "value": "",
+  "status": "unknown",
+  "sources": []
+ },
+ "accessibility": {
+  "value": "",
+  "status": "unknown",
+  "sources": []
+ },
+ "subway": {
+  "value": "F, J, M, Z to Delancey St – Essex St, one block away",
+  "status": "confirmed",
+  "sources": [
+   {
+    "name": "The DL official contact page",
+    "url": "https://www.thedl-nyc.com/contact"
+   },
+   {
+    "name": "The DL official about page",
+    "url": "https://www.thedl-nyc.com/about-us"
+   },
+   {
+    "name": "The DL official homepage",
+    "url": "https://www.thedl-nyc.com/"
+   }
+  ]
+ },
+ "skip_if": [
+  "You are under 21: The DL is 21+ with a strict no-ID, no-entry rule.",
+  "You want to wear shorts, tanks, hoodies, hats, flip-flops or a backpack: the official dress code rules those out."
+ ],
+ "hotel_bar": false,
+ "photo": {
+  "url": "https://live.staticflickr.com/8007/7539428584_7ce04cbea9_b.jpg",
+  "page": "https://www.flickr.com/photos/edenpictures/7539428584/",
+  "license": "CC BY 2.0",
+  "credit": "Eden, Janine and Jim / Flickr",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "kind": "venue",
+  "depicts": "The corner building at 95 Delancey Street in July 2012, with the glassed rooftop and roof plantings. The facade may have changed since."
+ },
+ "checked": "2026-12-28",
+ "chat": {
+  "tags": [
+   "club",
+   "rooftop",
+   "dress_rule"
+  ],
+  "aliases": [
+   "the dl",
+   "the dl nyc",
+   "dl nyc",
+   "delancey and ludlow",
+   "ludlow manor"
+  ]
+ }
+}

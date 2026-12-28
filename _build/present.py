@@ -189,8 +189,14 @@ def venue_faqs(v):
     gi = _one(v.get("getting_in"), "value")
     book = (v.get("getting_in") or {}).get("booking_url")
     if gi or book:
-        extra = " Booking link is the venue's own page." if book else ""
-        out.append((f"How do you get into {name}?", (gi or "See the venue's booking page.") + extra))
+        if book and v.get("walk_in") is False:
+            extra = " Membership inquiry is on the venue's own page."
+        elif book:
+            extra = " Booking link is the venue's own page."
+        else:
+            extra = ""
+        fallback = "See the venue's membership page." if v.get("walk_in") is False else "See the venue's booking page."
+        out.append((f"How do you get into {name}?", (gi or fallback) + extra))
     return out[:6]
 
 

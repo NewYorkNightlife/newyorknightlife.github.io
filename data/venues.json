@@ -1,6 +1,6 @@
 {
  "schema": 3,
- "generated": "2026-12-28T13:29:36-05:00",
+ "generated": "2026-12-28T13:43:12-05:00",
  "feed_fetched_at": "2026-11-10T21:40:29-05:00",
  "venues": [
   {
@@ -1319,6 +1319,50 @@
    "lng": -74.011024
   },
   {
+   "slug": "the-dl",
+   "name": "The DL",
+   "hood": "Lower East Side",
+   "borough": "Manhattan",
+   "type": "club",
+   "status": "open",
+   "status_note": "",
+   "url": "venues/the-dl.html",
+   "tags": [
+    "club",
+    "rooftop",
+    "dress_rule"
+   ],
+   "aliases": [
+    "the dl",
+    "the dl nyc",
+    "dl nyc",
+    "delancey and ludlow",
+    "ludlow manor"
+   ],
+   "cover": "Free RSVP; skip-the-line and some promoter nights are ticketed. No standing cover listed.",
+   "dress": "Neat, casual and trendy-chic",
+   "age": "21+ (government photo ID or passport; no ID, no entry)",
+   "hours": "Fri–Sat 10pm–4am most weeks, plus rooftop day parties and special events.",
+   "week": {
+    "fri": "22:00-28:00",
+    "sat": "22:00-28:00"
+   },
+   "hours_kind": "fixed",
+   "hours_status": "confirmed",
+   "hours_note": "The official hours note covers most weeks. Day parties and special events use the times on that night's event page. Sunday through Thursday are not listed as regular nightclub hours.",
+   "howto": "Open the night on the official calendar and RSVP free on that event's Posh page, or Eventbrite for some promoter events. Skip-the-line tickets are sold on the same pages. Free table reservations are listed for groups of 12 or more on Fridays and Saturdays, arriving between 10:00 and 10:30 PM, booked in advance. Bottle service is offered.",
+   "price": "Not found yet",
+   "subway": "F, J, M, Z to Delancey St – Essex St, one block away",
+   "skip": [
+    "You are under 21: The DL is 21+ with a strict no-ID, no-entry rule.",
+    "You want to wear shorts, tanks, hoodies, hats, flip-flops or a backpack: the official dress code rules those out."
+   ],
+   "verified": "Dec 28, 2026",
+   "photo": "img/the-dl-640.webp",
+   "lat": 40.718601,
+   "lng": -73.989385
+  },
+  {
    "slug": "westlight",
    "name": "Westlight",
    "hood": "Williamsburg",
@@ -1500,7 +1544,7 @@
    "slug": "nyc-dress-codes",
    "title": "NYC bar & club dress codes (checked)",
    "url": "guides/nyc-dress-codes.html",
-   "blurb": "Dress code, age and cover for 32 NYC bars and clubs in one table, with the source for each fact and the date we checked it.",
+   "blurb": "Dress code, age and cover for 33 NYC bars and clubs in one table, with the source for each fact and the date we checked it.",
    "aliases": [
     "dress code",
     "dress codes",
