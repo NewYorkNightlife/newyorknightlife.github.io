@@ -145,6 +145,9 @@ def split(venues: list) -> tuple[list, list]:
         if not has_photo(venue):
             skipped.append({"slug": slug, "reason": "no licensed photo"})
             continue
+        if venue.get("walk_in") is False:
+            skipped.append({"slug": slug, "reason": "private club, no walk-in visit"})
+            continue
         if not address_still_matches(venue, geo[slug]):
             skipped.append({"slug": slug, "reason": "address point does not match the venue address"})
             continue
@@ -364,7 +367,7 @@ def markup(venues: list, u, js_src: str) -> str:
     return f"""<section class="night-map" id="night-map" data-night-map data-proj="{proj}" data-svg="{e(u('/img/night-map.svg'))}" aria-labelledby="night-map-title">
 <p class="eyebrow"><span class="line-mark" aria-hidden="true">N</span>Five boroughs</p>
 <h2 id="night-map-title">Night map</h2>
-<p class="night-map-lede">Rooms whose address matches a city address point.</p>
+<p class="night-map-lede">Walk-in rooms whose address matches a city address point.</p>
 <div class="night-map-layout">
 <div class="night-map-stage" style="aspect-ratio:{w}/{h}" tabindex="0" aria-label="Night map. Drag or use two fingers to move. Pinch, or Ctrl or Command and scroll, to zoom. Arrow keys move. Plus and minus zoom.">
 <div class="night-map-canvas" data-canvas></div>

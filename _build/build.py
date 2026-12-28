@@ -541,29 +541,27 @@ def venue_hero(v, chips):
     )
 
 
+def is_private_visit(v):
+    """True when the checked getting-in facts say the room is members-only or has no walk-in door."""
+    if v.get("walk_in") is False:
+        return True
+    text = " ".join((
+        ((v.get("getting_in") or {}).get("value") or ""),
+        (v.get("status_note") or ""),
+    )).lower()
+    return "private members club" in text or "no walk-in" in text or "no-walk-in" in text
+
+
 def _event_rank(ev, v, here):
+    """Tonight here only lists events matched to this venue. Nearby or same-borough
+    fallback shows belong on /tonight/, not under a venue heading."""
     if ev.get("venue_slug") and ev.get("venue_slug") == v.get("slug"):
         return 0
-    hood = (v.get("neighborhood") or "").strip().lower()
-    ev_hood = (ev.get("neighborhood") or "").strip().lower()
-    if hood and ev_hood and hood == ev_hood:
-        return 1
-    if here.get("lat") is not None and ev.get("lat") not in (None, "") and ev.get("lng") not in (None, ""):
-        try:
-            dist = _km(here["lat"], here["lng"], ev["lat"], ev["lng"])
-        except (TypeError, ValueError):
-            dist = None
-        if dist is not None and dist <= 2.5:
-            return 2
-    boro = (v.get("borough") or "").strip().lower()
-    ev_boro = (ev.get("borough") or "").strip().lower()
-    if boro and ev_boro and boro == ev_boro:
-        return 3
     return None
 
 
 def tonight_here(v, now):
-    """Today's checked hours, plus up to three events from the feed that are actually nearby tonight."""
+    """Today's checked hours, plus up to three feed events matched to this venue tonight."""
     if v.get("status") != "open":
         return ""
     parts = []
@@ -621,6 +619,8 @@ def _nearby_venues(v, vs, limit=3):
     rows = []
     for other in vs or []:
         if other.get("slug") == v.get("slug") or other.get("status") == "closed":
+            continue
+        if is_private_visit(other):
             continue
         if not has_photo(other):
             continue
@@ -821,8 +821,12 @@ def venue_page(v, vs=None):
 {fact('Accessibility', v.get('accessibility'), full=True)}
 </dl>""" + extras.week_table(v)
         if gi.get("booking_url"):
-            body += f'<a class="card-link" href="{e(gi["booking_url"])}" rel="nofollow noopener">' \
-                    f'<span>Book or check availability<span class="sub">{e(gi.get("booking_platform", "").title())} · venue&#39;s own booking page</span></span><span class="go">Open →</span></a>'
+            if is_private_visit(v):
+                body += f'<a class="card-link" href="{e(gi["booking_url"])}" rel="nofollow noopener">' \
+                        f'<span>Membership inquiry<span class="sub">{e(gi.get("booking_platform", "").title())} · venue&#39;s own inquiry page</span></span><span class="go">Open →</span></a>'
+            else:
+                body += f'<a class="card-link" href="{e(gi["booking_url"])}" rel="nofollow noopener">' \
+                        f'<span>Book or check availability<span class="sub">{e(gi.get("booking_platform", "").title())} · venue&#39;s own booking page</span></span><span class="go">Open →</span></a>'
         # Stay22 is not an approved partner, so the hotel card (href="#") is not
         # rendered. hotel_bar stays on the venue JSON for when a real URL exists.
         # if v.get("hotel_bar"):

@@ -341,6 +341,18 @@
    "source": "nycpad",
    "query": "112 W 25th St, Manhattan, NY 10001"
   },
+  "the-dl": {
+   "lat": 40.718601,
+   "lng": -73.989385,
+   "label": "95 DELANCEY STREET, New York, NY, USA",
+   "housenumber": "95",
+   "street": "DELANCEY STREET",
+   "borough": "Manhattan",
+   "postalcode": "10002",
+   "confidence": 0.8,
+   "source": "nycpad",
+   "query": "95 Delancey St, Manhattan, NY 10002"
+  },
   "the-back-room": {
    "lat": 40.718744,
    "lng": -73.986957,
