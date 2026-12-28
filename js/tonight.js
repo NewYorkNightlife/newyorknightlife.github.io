@@ -353,7 +353,8 @@ data-night-page="weekend" uses the same clock for Friday 5am through Monday
       if (isFree(ev)) chips.appendChild(chipEl('Free', '', 'is-free'));
       body.appendChild(chips);
     }
-    if (ev.price_min != null && isFinite(+ev.price_min)) {
+    var hideHomePrice = (section.getAttribute('data-night-page') || '') === 'home';
+    if (!hideHomePrice && ev.price_min != null && isFinite(+ev.price_min)) {
       var price = +ev.price_min;
       var width = Math.max(4, Math.min(100, price / 150 * 100));
       var bar = el('span', 'pbar');

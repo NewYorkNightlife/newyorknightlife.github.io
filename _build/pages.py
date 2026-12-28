@@ -262,9 +262,10 @@ def home(page, write, u, vs, H):
     shown = (tonight + week)[:6]
     if tonight:
         events_block = present.events_html(shown, "What's on in NYC tonight / this week", note,
-                                           "No evening parks, festival, or ticketed listings are in the latest feed.", attrs)
+                                           "No evening parks, festival, or ticketed listings are in the latest feed.", attrs,
+                                           show_price=False)
     else:
-        events_block = present.empty_night(week[:6], posters, note, attrs)
+        events_block = present.empty_night(week[:6], posters, note, attrs, show_price=False)
     body = f"""<section class="hero route-hero">{hero}<div class="hero-copy"><p class="eyebrow"><span class="line-mark" aria-hidden="true">N</span>New York City</p><h1>Tonight in New York</h1>
 <p class="hero-live" data-night-line>{e(live)}</p>
 <div class="inline-actions"><a class="btn primary" href="{u('/tonight/')}">What's on tonight</a></div>
@@ -288,7 +289,7 @@ def home(page, write, u, vs, H):
          "publisher": {"@id": SITE + "/#organization"}},
         present.item_list("What's on", [(ev["title"], "/tonight/") for ev in shown]),
     ]
-    schema += [s for s in (present.event_schema(ev) for ev in shown) if s]
+    schema += [s for s in (present.event_schema(ev, home=True) for ev in shown) if s]
     write("/index.html", page("Tonight in NYC: bars, events, door facts | NY Nightlife",
                               "What's on in NYC tonight and this week: comedy, music, cruises and late bars, plus dress code, age and cover for checked NYC bars and clubs.",
                               "/", body, schema, "no-bar", image="/img/og/site.jpg",

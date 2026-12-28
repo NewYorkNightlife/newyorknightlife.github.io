@@ -359,11 +359,13 @@ def _event_description(ev):
     return text
 
 
-def event_schema(ev):
+def event_schema(ev, home=False):
     """Event JSON-LD only when we have a real start time from the source.
 
     endDate, description, price, currency, and availability are omitted when
     the source did not provide them. image falls back to the site card.
+    Homepage schema leaves out Ticketmaster notes and ticket prices: those
+    notes can carry a dollar amount, and the homepage is not a price list.
     """
     if not ev.get("start") or ev.get("listing") or ev.get("source") == "viator":
         return None
@@ -392,7 +394,7 @@ def event_schema(ev):
     }
     if ev.get("end"):
         data["endDate"] = ev["end"]
-    desc = _event_description(ev)
+    desc = "" if home else _event_description(ev)
     if desc:
         data["description"] = desc
     url = _https(ev.get("url"))
@@ -407,10 +409,10 @@ def event_schema(ev):
         data["organizer"] = organizer
     if url:
         offer = {"@type": "Offer", "url": url}
-        if ev.get("price_min") is not None:
+        if not home and ev.get("price_min") is not None:
             offer["price"] = ev["price_min"]
         currency = (ev.get("price_currency") or "").strip()
-        if currency:
+        if not home and currency:
             offer["priceCurrency"] = currency
         availability = (ev.get("offer_availability") or "").strip()
         if availability.startswith("https://schema.org/"):
@@ -540,7 +542,7 @@ def when_block(clock):
     )
 
 
-def event_card(ev):
+def event_card(ev, show_price=True):
     cat = ev.get("category") or "parks"
     label = CAT_LABEL.get(cat, "Event")
     where = " · ".join(x for x in (ev.get("venue_name"), ev.get("borough")) if x)
@@ -564,7 +566,7 @@ def event_card(ev):
         media = night_poster(title, label, poster_meta)
         media_cls = f"pcard-media cat-{e(cat)} is-poster"
     price = ""
-    if ev.get("price_min") is not None:
+    if show_price and ev.get("price_min") is not None:
         width = max(4, min(100, float(ev["price_min"]) / 150 * 100))
         price = (f'<span class="pbar" role="img" aria-label="from ${ev["price_min"]:.0f} on a $0 to $150 scale">'
                  f'<i style="left:0;width:{width:.1f}%"></i></span>'
@@ -601,11 +603,11 @@ def _section_open(attrs):
     return f'<section class="whats-on"{extra}>'
 
 
-def events_html(rows, heading, note, empty, attrs=""):
+def events_html(rows, heading, note, empty, attrs="", show_price=True):
     if not rows:
         return (_section_open(attrs) + f"<h2>{e(heading)}</h2><p>{e(empty)}</p>"
                 f"<p class=\"small\">{e(note)}</p></section>")
-    cards = "".join(event_card(ev) for ev in rows)
+    cards = "".join(event_card(ev, show_price) for ev in rows)
     return (_section_open(attrs) + f"<h2>{e(heading)}</h2>"
             f"<p class=\"small\">{e(note)}</p><div class=\"pcards\">{cards}</div></section>")
 
@@ -702,7 +704,7 @@ def venue_poster(v, when):
     )
 
 
-def empty_night(next_rows, posters, note, attrs):
+def empty_night(next_rows, posters, note, attrs, show_price=True):
     """No bare zero. The night section shows what is next and who is open late."""
     parts = [_section_open(attrs), "<h2>Tonight</h2>",
              '<div class="signal-clear" aria-hidden="true"><i></i><i></i><i></i><i></i></div>',
@@ -710,7 +712,7 @@ def empty_night(next_rows, posters, note, attrs):
              f'<p class="small">{e(note)}</p>']
     if next_rows:
         parts.append('<h2 class="as-h3">Next up</h2>')
-        parts.append('<div class="pcards">' + "".join(event_card(ev) for ev in next_rows) + "</div>")
+        parts.append('<div class="pcards">' + "".join(event_card(ev, show_price) for ev in next_rows) + "</div>")
     if posters:
         parts.append('<h2 class="as-h3">Open past midnight</h2>')
         parts.append(f'<div class="pcards">{posters}</div>')
