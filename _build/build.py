@@ -25,6 +25,7 @@ import urllib.parse
 import affiliates
 import events
 import extras
+import nye_line
 import present
 
 ROOT = pathlib.Path(__file__).resolve().parent
@@ -250,8 +251,10 @@ def page(title, desc, path, body, schema=None, body_class="", robots="index,foll
     else:
         upd = ""
     signal = f'<script defer src="{u("/js/signal.js")}?v={SIGNAL_V}"></script>\n'
+    nye = nye_line.markup(path, u)
     return (head(title, desc, path, blocks, robots, image, img_alt) +
             f'<body class="{body_class}">\n<div class="lamp" aria-hidden="true"></div>\n' + header(path) +
+            nye +
             f'<main class="wrap">\n{upd}{crumb_html}\n{body}\n</main>\n' + footer() + signal + "</body>\n</html>\n")
 
 
