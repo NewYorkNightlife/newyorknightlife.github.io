@@ -15,6 +15,10 @@
 # is often late or skipped (on 2026-11-18 the 09:17 and 14:41 UTC runs never
 # started). The 09:17 and 14:41 schedules stay. These three schedules, plus a
 # run after each successful Live data job, refresh the week snapshot.
+# 05:05 UTC on 1 January is 00:05 America/New_York, just after the New Year's
+# Eve line expires. None of the daily crons, and none of the Live data crons,
+# run between 00:00 and 04:17 ET that morning, so this yearly slot rebuilds
+# the static HTML without the line.
 # Overlapping production runs queue on one group and each run rewrites the
 # events snapshot in place.
 name: Daily build
@@ -24,6 +28,7 @@ on:
     - cron: "17 9 * * *"
     - cron: "5 14 * * *"
     - cron: "41 14 * * *"
+    - cron: "5 5 1 1 *"
   workflow_dispatch:
   workflow_run:
     workflows: ["Live data"]
@@ -114,6 +119,7 @@ jobs:
           python _build/test_events.py
           node _build/test_tonight.js
           python _build/test_html.py
+          python _build/test_nye_line.py
           python _build/test_nyla_data.py
           python _build/test_nyla_audio.py
           node _build/test_nyla.js . --links

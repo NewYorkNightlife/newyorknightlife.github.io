@@ -219,7 +219,8 @@ def inputs_for(path: str) -> list:
         fn("_build/present.py", "signal_section_group")
         fn("_build/present.py", "signal_section_guides")
         fn("_build/extras.py", "late_posters")
-        files(["_build/img/home.jpg", "_build/data/boroughs.geojson", "_build/data/venue_geo.json"])
+        files(["_build/img/home.jpg", "_build/data/boroughs.geojson", "_build/data/venue_geo.json",
+               "_build/nye_line.py"])
         files(_files_named_in("_build/present.py", "signal_section_beyond"))
         files(_files_named_in("_build/present.py", "signal_section_group"))
         files(_files_named_in("_build/present.py", "signal_section_guides"))
@@ -230,6 +231,8 @@ def inputs_for(path: str) -> list:
         fn("_build/present.py", "events_html")
         fn("_build/extras.py", "late_posters" if path == "/tonight/" else "weekend_late")
         files(_all_venue_files())
+        if path == "/tonight/":
+            files(["_build/nye_line.py"])
         return specs
 
     guides = {
