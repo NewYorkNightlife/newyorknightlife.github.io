@@ -148,7 +148,7 @@ def main():
         "/this-weekend/": "NYC this weekend | NY Nightlife",
         "/guides/nyc-speakeasies.html": "NYC speakeasies | NY Nightlife",
         "/guides/nyc-rooftop-bars.html": "NYC rooftop bars | NY Nightlife",
-        "/guides/nyc-new-years-eve.html": "NYC New Year's Eve 2026 | NY Nightlife",
+        "/guides/nyc-new-years-eve.html": "New Year's Eve NYC 2026: Cruises & Ball Drop | NY Nightlife",
         "/guides/nyc-holiday-nights.html": "NYC holiday nights 2026 | NY Nightlife",
     }
     for path, want in guide_pages.items():
