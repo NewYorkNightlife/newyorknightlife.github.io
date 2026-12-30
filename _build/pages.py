@@ -1556,7 +1556,7 @@ def new_years_eve(page, write, u, actions, H, vs):
         ("How much is an NYE cruise?",
          "Circle Line's New Year's Eve page does not print a price, and this guide does not invent one. The page describes two Pier 83 sailings for ringing in 2027 and does not print a calendar date. Read the operator's listing. Viator links below are a separate search. Klook cards below are separate labeled booking links, and this page does not copy a price from them."),
     ]
-    body = present.guide_hero("New Year's Eve 2026", f"Guide · official pages checked {NYE_CHECKED}", NYE_CHECKED,
+    body = present.guide_hero("New Year's Eve NYC 2026", f"Guide · official pages checked {NYE_CHECKED}", NYE_CHECKED,
                               ["Times Square", "Midtown", "Pier 83"]) + f"""
 <p class="lede">The ball drop, two cruises, and the 4am rule. Only what an official page or a checked venue page actually says. No prices.</p>
 <p>The weeks before this, from Thanksgiving through New Year's Day, are on <a href="{u('/guides/nyc-holiday-nights.html')}">holiday nights 2026</a>.</p>
@@ -1596,8 +1596,8 @@ def new_years_eve(page, write, u, actions, H, vs):
     btns = (f'<a class="btn primary" href="#book">NYE cruises</a>'
             f'<a class="btn quiet" href="{u("/guides/nyc-bar-closing-time.html")}">4am rule</a>')
     _money_page(page, write, path,
-                "NYC New Year's Eve 2026 | NY Nightlife",
-                "New Year's Eve 2026 in NYC: Times Square ball drop basics, Circle Line's NYE cruises, and the 4am close. No invented prices.",
+                "New Year's Eve NYC 2026: Cruises & Ball Drop | NY Nightlife",
+                "New Year's Eve NYC 2026 things to do: ball drop tips for Times Square, Circle Line NYE cruises, and the 4am last call. Book a cruise or night tour.",
                 body + actions(btns, f"Affiliate links are labeled. Official pages checked {NYE_CHECKED}. No prices copied."),
                 faqs, "New Year's Eve in NYC", checked=NYE_CHECKED)
     return path, NYE_CHECKED
