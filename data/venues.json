@@ -1,6 +1,6 @@
 {
  "schema": 3,
- "generated": "2026-12-29T13:34:29-05:00",
+ "generated": "2026-12-31T03:21:53-05:00",
  "feed_fetched_at": "2026-11-10T21:40:29-05:00",
  "venues": [
   {
@@ -781,7 +781,7 @@
    "aliases": [
     "nebula"
    ],
-   "cover": "Ticketed per event on SpeakeasyGo; no prices visible in our checks (1 source)",
+   "cover": "Ticketed per event on SpeakeasyGo (1 source)",
    "dress": "Upscale; enforced at the door",
    "age": "21+",
    "hours": "Tue, Fri and Sat 11pm-4am (event nights)",
@@ -1451,7 +1451,7 @@
    "title": "NYC Bachelor Party Ideas 2026",
    "url": "plans/bachelor-party.html",
    "group": null,
-   "blurb": "NYC bachelor party ideas we could verify: an 18+ DJ cruise from Pier 83, comedy clubs, and nightclubs with checked door facts. No package price.",
+   "blurb": "NYC bachelor party ideas: an 18+ DJ cruise from Pier 83, comedy clubs, and nightclubs with checked door facts.",
    "options": [],
    "combo": null
   },
@@ -1460,7 +1460,7 @@
    "title": "NYC Birthday Party Ideas 2026",
    "url": "plans/birthday-night.html",
    "group": null,
-   "blurb": "Birthday night out in NYC for adults: a dinner cruise, a comedy show, a speakeasy crawl, or a rooftop and a club. No package price.",
+   "blurb": "Birthday night out in NYC for adults: a dinner cruise, a comedy show, a speakeasy crawl, or a rooftop and a club.",
    "options": [],
    "combo": null
   },
@@ -1478,7 +1478,7 @@
    "title": "NYC Dinner & Sunset Cruises",
    "url": "plans/nyc-dinner-cruises.html",
    "group": null,
-   "blurb": "Sunset, dinner, and New Year's Eve cruises in NYC: piers and timing we could verify, plus Viator listings. Checked Nov 11, 2026.",
+   "blurb": "Sunset, dinner, and New Year's Eve cruises in NYC: piers and sailing times, plus Viator listings. Checked Nov 11, 2026.",
    "options": [],
    "combo": null
   },
@@ -1487,7 +1487,7 @@
    "title": "NYC Night Tours After Dark",
    "url": "plans/nyc-night-tours.html",
    "group": null,
-   "blurb": "See New York after dark: an observation deck, Harbor Lights from Pier 83, then comedy or a night-tour search. No invented price or schedule.",
+   "blurb": "See New York after dark: an observation deck, Harbor Lights from Pier 83, then comedy or a night-tour search.",
    "options": [],
    "combo": null
   }
@@ -1497,7 +1497,7 @@
    "slug": "free-things-to-do-nyc-at-night",
    "title": "Free things to do in NYC at night",
    "url": "guides/free-things-to-do-nyc-at-night.html",
-   "blurb": "Free NYC nights we could verify: the Staten Island Ferry runs all night, Dyker Heights is a free walk, and Bryant Park lists free skate admission.",
+   "blurb": "Free NYC nights: the Staten Island Ferry runs all night, Dyker Heights is a free walk, and Bryant Park lists free skate admission.",
    "aliases": [
     "free things to do",
     "free nightlife",
@@ -1555,7 +1555,7 @@
    "slug": "nyc-holiday-nights",
    "title": "NYC holiday nights 2026",
    "url": "guides/nyc-holiday-nights.html",
-   "blurb": "Dyker Heights lights, the December 2 Rockefeller tree lighting, Bryant Park's late rink and lodge, and Christmas Eve hours we could verify. Checked 2026-11-25.",
+   "blurb": "Dyker Heights lights, the December 2 Rockefeller tree lighting, Bryant Park's late rink and lodge, and Christmas Eve bar hours. Checked 2026-11-25.",
    "aliases": [
     "holiday",
     "christmas lights",

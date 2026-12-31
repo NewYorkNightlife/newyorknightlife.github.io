@@ -760,9 +760,9 @@ def night_strip(v, url_for):
             klook_photos, partner="klook")
         note = (
             "A night-tour search, a comedy search, and Circle Line Harbor Lights. "
-            "Separate from this venue. The sidewalk photo is not a tour. "
+            "Separate from this venue. "
             "The comedy photo is the Comedy Cellar building. "
-            "The pier photo is Pier 83. This page does not copy a price from these listings. "
+            "The pier photo is Pier 83. "
             + affiliates.NOTE
         )
     else:
@@ -778,7 +778,7 @@ def night_strip(v, url_for):
         note = (
             "A comedy search, a bar-crawl search, and Circle Line Harbor Lights. Separate from this venue. "
             "The comedy photo is the Comedy Cellar building. The bar photo is Employees Only. The pier photo is Pier 83. "
-            "This page does not copy a price from these listings. " + affiliates.NOTE
+            + affiliates.NOTE
         )
     return present.poster_row(
         cards, "Make a night of it", note,
@@ -972,7 +972,7 @@ def dress_hub(vs):
     dress_row = present.poster_row(
         dress_book, "Book a night out",
         "Viator searches for night tours, a bar crawl, and a rooftop or speakeasy tour, separate from the dress-code table. "
-        "This page does not copy a price from them. " + affiliates.NOTE,
+        + affiliates.NOTE,
         u("/affiliate-disclosure.html"), "book")
     faqs = [
         ("What should you wear to a NYC cocktail bar?",
@@ -1167,30 +1167,30 @@ def write_meta(live_day):
         "# NY Nightlife\n\n"
         "> Know before you go for New York bars and clubs: dress code, age, cover, hours, and what is on tonight. "
         "Facts are sourced and dated. Event listings come from NYC Open Data and, when configured, Ticketmaster Discovery. "
-        "We do not invent missing facts, prices, hours, reviews, or ratings. There is no aggregate rating on this site.\n\n"
+        "Every fact is sourced and dated. There is no aggregate rating on this site.\n\n"
         "## Start here\n"
         "- [Home](https://nynightlife.com/): tonight in New York, the night map, and the checked door facts\n"
         "- [Tonight](https://nynightlife.com/tonight/): what's on tonight and this week, plus which checked venues are open\n"
-        "- [Beyond the bar](https://nynightlife.com/beyond-the-bar/): comedy, live music, harbor cruises, December lights, and observation decks for a New York night that is not a bar. No invented prices, hours, or ratings\n"
+        "- [Beyond the bar](https://nynightlife.com/beyond-the-bar/): comedy, live music, harbor cruises, December lights, and observation decks for a New York night that is not a bar. Hours, dress, and door details come from each venue's own sources\n"
         "- [This weekend](https://nynightlife.com/this-weekend/): Friday 5am through Monday 5am in New York, from the same feeds\n"
         "- [Venues](https://nynightlife.com/venues/): door facts for the checked bars and clubs\n"
         "- [Group nights](https://nynightlife.com/plans/): Group Nights HQ, with poster cards for a birthday night, a bachelorette night, a bachelor night, a boat party, and harbor cruises\n"
-        "- [Guides](https://nynightlife.com/guides/): nine checked guides for the door, where to go, and the season. Dress codes, the 4am close, under 21, speakeasies, rooftops, comedy, free nights, holiday nights, and New Year's Eve. No rankings\n"
+        "- [Guides](https://nynightlife.com/guides/): nine checked guides for the door, where to go, and the season. Dress codes, the 4am close, under 21, speakeasies, rooftops, comedy, free nights, holiday nights, and New Year's Eve.\n"
         "- [NYC speakeasies](https://nynightlife.com/guides/nyc-speakeasies.html): hidden doors and walk-in cocktail bars from checked venue pages\n"
         "- [NYC rooftop bars](https://nynightlife.com/guides/nyc-rooftop-bars.html): hours and dress for the rooftops we have checked\n"
         "- [Dress codes](https://nynightlife.com/guides/nyc-dress-codes.html): dress, age, and cover for every checked venue, in one table\n"
         "- [Closing time](https://nynightlife.com/guides/nyc-bar-closing-time.html): the 4am on-premises rule, and who lists later hours\n"
         "- [Under 21](https://nynightlife.com/guides/under-21-nyc-bars-clubs.html): the drinking age, and which checked rooms admit some under-21s\n"
         "- [Comedy clubs](https://nynightlife.com/guides/nyc-comedy-clubs.html): rooms the clubs publish, plus comedy in the feed\n"
-        "- [New Year's Eve 2026](https://nynightlife.com/guides/nyc-new-years-eve.html): Times Square ball drop and NYE cruises from official pages, no invented prices\n"
-        "- [Holiday nights 2026](https://nynightlife.com/guides/nyc-holiday-nights.html): Dyker Heights lights, the Rockefeller tree, winter villages, and festive bars, only what a 2026 source said\n"
-        "- [Free at night](https://nynightlife.com/guides/free-things-to-do-nyc-at-night.html): the Staten Island Ferry, Dyker Heights, Bryant Park skate admission, and free evening events from the feed. No invented museum hours\n"
+        "- [New Year's Eve 2026](https://nynightlife.com/guides/nyc-new-years-eve.html): Times Square ball drop, Circle Line NYE cruises, and the 4am last call\n"
+        "- [Holiday nights 2026](https://nynightlife.com/guides/nyc-holiday-nights.html): Dyker Heights lights, the Rockefeller tree, winter villages, and festive bars\n"
+        "- [Free at night](https://nynightlife.com/guides/free-things-to-do-nyc-at-night.html): the Staten Island Ferry, Dyker Heights, Bryant Park skate admission, and free evening events from the feed\n"
         "- [Bachelorette night](https://nynightlife.com/plans/bachelorette-night.html): NYC bachelorette party ideas for 10. Cruise, party bus, or yacht, priced per person from listings checked October 18, 2026. The route links venue pages\n"
-        "- [NYC dinner and sunset cruises](https://nynightlife.com/plans/nyc-dinner-cruises.html): piers and timing we could verify. No dinner-cruise price\n"
+        "- [NYC dinner and sunset cruises](https://nynightlife.com/plans/nyc-dinner-cruises.html): piers and timing for sunset, dinner, and New Year's Eve cruises\n"
         "- [NYC boat party](https://nynightlife.com/plans/nyc-boat-party.html): the 18+ DJ cruise and the dinner boat\n"
-        "- [NYC night tours](https://nynightlife.com/plans/nyc-night-tours.html): an observation deck, Harbor Lights from Pier 83, then comedy or a night-tour search. No invented price or schedule\n"
-        "- [Bachelor party](https://nynightlife.com/plans/bachelor-party.html): NYC bachelor party ideas. A boat, a comedy room, or a checked club. No package price\n"
-        "- [Birthday night](https://nynightlife.com/plans/birthday-night.html): NYC birthday party ideas for adults. A dinner cruise, a comedy room, a speakeasy crawl, or a rooftop and a club. No package price\n"
+        "- [NYC night tours](https://nynightlife.com/plans/nyc-night-tours.html): an observation deck, Harbor Lights from Pier 83, then comedy or a night-tour search\n"
+        "- [Bachelor party](https://nynightlife.com/plans/bachelor-party.html): NYC bachelor party ideas. A boat, a comedy room, or a checked club\n"
+        "- [Birthday night](https://nynightlife.com/plans/birthday-night.html): NYC birthday party ideas for adults. A dinner cruise, a comedy room, a speakeasy crawl, or a rooftop and a club\n"
         "- [How we check](https://nynightlife.com/how-we-check.html): confirmed, one source, unconfirmed, and not found\n"
         "- [About](https://nynightlife.com/about.html): independent guide run by Dan Herlehy. No payment for coverage\n"
         "- [Affiliate disclosure](https://nynightlife.com/affiliate-disclosure.html): Viator partner ID P00330813 and Klook AID 145278\n"

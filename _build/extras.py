@@ -169,8 +169,8 @@ def tonight_page(H, vs):
 <li>NYC bars stop serving at 4am by state law. <a href="{u('/guides/nyc-bar-closing-time.html')}">Closing time, explained</a>.</li>
 <li>Under 21? <a href="{u('/guides/under-21-nyc-bars-clubs.html')}">Which venues let you in</a>.</li>
 <li>Dressing for the door: <a href="{u('/guides/nyc-dress-codes.html')}">every dress code in one table</a>.</li>
-<li>Comedy tonight: <a href="{u('/guides/nyc-comedy-clubs.html')}">clubs we could verify</a>, plus any comedy row in the feed above.</li>
-<li>Lights, winter villages, and Christmas Eve hours we could verify: <a href="{u('/guides/nyc-holiday-nights.html')}">holiday nights 2026</a>.</li>
+<li>Comedy tonight: <a href="{u('/guides/nyc-comedy-clubs.html')}">comedy clubs</a>, plus any comedy row in the feed above.</li>
+<li>Lights, winter villages, and Christmas Eve hours: <a href="{u('/guides/nyc-holiday-nights.html')}">holiday nights 2026</a>.</li>
 <li>Free after 5pm: the ferry, the lights walk, Bryant Park skating, and free rows in this feed. <a href="{u('/guides/free-things-to-do-nyc-at-night.html')}">Free things to do in NYC at night</a>.</li></ul>
 {newsletter_block(H)}
 <script defer src="{u('/js/live.js')}?v={H['LIVE_V']}"></script>
@@ -354,7 +354,7 @@ def guide_under21(H, vs):
         book, "Not a bar: under-21 nights out you can book tonight",
         "Viator links for NYC night tours, sunset cruises, comedy shows, and a holiday lights bus. "
         "Klook links for Top of the Rock, Harbor Lights, The Lion King, and New York CityPASS. "
-        "This page does not copy a price or an age rule from those listings. "
+        "Check each listing for prices and age rules. "
         "Photos are the sidewalk, Pier 83, the Comedy Cellar building, the 2020 Saks lights, "
         "the 2023 Rockefeller tree (not the deck), and the harbor skyline. "
         + affiliates.NOTE,
