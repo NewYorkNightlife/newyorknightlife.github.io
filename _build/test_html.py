@@ -977,6 +977,7 @@ def main():
         n = len(html.unescape(desc.group(1))) if desc else 0
         if n < 70 or n > 160:
             fail(f"{rel} description length {n}")
+    venue_meta_question_checks()
     seo_checks()
     import build
     try:
@@ -988,6 +989,40 @@ def main():
         return 1
     print("ok")
     return 0
+
+
+def venue_meta_question_checks():
+    """Venue snippets answer the dress-code/cover query from stored fields."""
+    cases = {
+        "death-and-co": (
+            "Does Death & Co have a dress code or cover? No dress code is posted. "
+            "No cover is listed. Hours, door policy and how to get in, checked 2026-10-18."
+        ),
+        "mr-purple": (
+            "Does Mr. Purple have a dress code or cover? Dress code: Upscale / smart casual. "
+            "Cover: None listed; walk-ins welcome, and the door host has final say."
+        ),
+    }
+    for slug, expected in cases.items():
+        path = ROOT / "venues" / f"{slug}.html"
+        text = path.read_text(encoding="utf-8")
+        found = {}
+        for attr, pattern in (
+            ("description", r'<meta name="description" content="([^"]*)"'),
+            ("og:description", r'<meta property="og:description" content="([^"]*)"'),
+            ("twitter:description", r'<meta name="twitter:description" content="([^"]*)"'),
+        ):
+            m = re.search(pattern, text)
+            got = html.unescape(m.group(1)) if m else ""
+            found[attr] = got
+            if got != expected:
+                fail(f"{slug} {attr} {got!r} != {expected!r}")
+        if len(set(found.values())) != 1:
+            fail(f"{slug} meta/og/twitter descriptions differ: {found}")
+        blob = " ".join(found.values()).lower()
+        for banned in ("not a listing", "we don't invent", "no prices", "none published"):
+            if banned in blob:
+                fail(f"{slug} description still has internal wording {banned!r}")
 
 
 def seo_checks():

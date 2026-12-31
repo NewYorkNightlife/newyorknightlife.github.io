@@ -467,24 +467,106 @@ def _chip(label, value, late=False):
             f'<span class="door-v">{e(value)}</span></li>')
 
 
+def _stored_fact(fact, field):
+    return ((fact or {}).get(field) or "").strip().rstrip(".")
+
+
+def _dress_answer(v):
+    """Visitor dress line from the venue's stored dress fields only."""
+    fact = v.get("dress") or {}
+    val = _stored_fact(fact, "answer")
+    status = (fact.get("status") or "").strip()
+    if (not val) or status == "unknown" or val.lower() == "none published":
+        return "No dress code is posted"
+    return f"Dress code: {val}"
+
+
+def _cover_answer(v):
+    """Visitor cover line from the venue's stored cover fields only."""
+    fact = v.get("cover") or {}
+    val = _stored_fact(fact, "value")
+    status = (fact.get("status") or "").strip()
+    if (not val) or status == "unknown" or val.lower() == "none listed":
+        return "No cover is listed", ""
+    return f"Cover: {val}", val
+
+
+_CLIP_TAIL = {"a", "an", "the", "to", "of", "for", "and", "or", "by", "with", "on", "at", "in"}
+
+
+def _balanced(text):
+    return text.count("(") == text.count(")")
+
+
+def _clip_stored(value, budget, min_len=0):
+    """Readable prefix of a stored fact. Prefer a full sentence or clause."""
+    value = (value or "").strip().rstrip(".")
+    if budget <= 0:
+        return ""
+    if len(value) <= budget:
+        return value
+    window = value[:budget]
+
+    def clause_at(sep):
+        idx = window.rfind(sep)
+        if idx < 12:
+            return ""
+        cand = window[:idx].rstrip(" ,;:.")
+        return cand if cand and _balanced(cand) else ""
+
+    sentence = clause_at(". ")
+    if sentence and len(sentence) >= min_len:
+        return sentence
+    for sep in ("; ", ", "):
+        cand = clause_at(sep)
+        if cand and len(cand) >= min_len:
+            return cand
+    chunk = window
+    backed_up = False
+    while chunk and not _balanced(chunk):
+        cut = chunk.rfind("(")
+        chunk = chunk[:cut].rstrip(" ,;:.") if cut > 0 else ""
+        backed_up = True
+    # If the window ended mid-word, drop that partial word. A paren backup
+    # already lands on a complete stored prefix.
+    if (not backed_up) and budget < len(value) and value[budget] != " " and " " in chunk:
+        chunk = chunk.rsplit(" ", 1)[0]
+    chunk = chunk.rstrip(" ,;:.")
+    words = chunk.split()
+    while words and words[-1].lower().strip(".,;:()") in _CLIP_TAIL:
+        words.pop()
+    chunk = " ".join(words).rstrip(" ,;:.")
+    if sentence and len(sentence) > len(chunk):
+        return sentence
+    return chunk or sentence
+
+
 def venue_desc(v, name, hood, checked):
-    """Meta description that answers first: whole checked values only, never cut
-    mid-fact, 110 to 160 characters. Unconfirmed facts stay out of the snippet."""
-    def fact(key, field):
-        f = v.get(key) or {}
-        val = (f.get(field) or "").strip().rstrip(".")
-        return val if val and f.get("status") not in ("unconfirmed", "unknown") else ""
-    age, dress, cover = fact("age", "value"), fact("dress", "answer"), fact("cover", "value")
-    parts = [p for p in (age and f"Age: {age}", dress and f"Dress: {dress}", cover and f"Cover: {cover}") if p]
-    tail = f" How to get in, checked {checked} with sources."
-    for n in range(len(parts), 0, -1):
-        for combo in ([parts[:n]] if n == len(parts) else [parts[:n], parts[:1] + parts[2:3]]):
-            text = f"{name} ({hood}). " + ". ".join(combo) + "." + tail
-            if 110 <= len(text) <= 160:
-                return text
-    boro = (v.get("borough") or "").strip()
-    text = f"{name} ({hood}{', ' + boro if boro else ''}): dress code, age policy, cover and how to get in, checked {checked} with sources."
-    return text if len(text) <= 160 else f"{name} ({hood}): dress code, age, cover and how to get in, checked {checked}."
+    """Answer the dress-code/cover query from this venue's stored fields.
+
+    Format: Does <Venue> have a dress code or cover? <dress>. <cover>.
+    Hours, door policy and how to get in, checked <YYYY-MM-DD>.
+    Drop the trailing hours clause first when the snippet would run past
+    160 characters. If the stored cover line is still too long, keep a
+    readable prefix of that stored value. hood is unused; callers still pass it.
+    """
+    dress = _dress_answer(v)
+    cover, cover_stored = _cover_answer(v)
+    question = f"Does {name} have a dress code or cover?"
+    tail = f" Hours, door policy and how to get in, checked {checked}."
+    full = f"{question} {dress}. {cover}.{tail}"
+    if len(full) <= 160:
+        return full
+    short = f"{question} {dress}. {cover}."
+    if len(short) <= 160:
+        return short
+    prefix = f"{question} {dress}. Cover: "
+    budget = 160 - len(prefix) - 1
+    min_keep = max(12, 105 - len(prefix) - 1)
+    clipped = _clip_stored(cover_stored, budget, min_len=min_keep)
+    if not clipped:
+        clipped = _clip_stored(cover_stored, budget)
+    return f"{prefix}{clipped}."
 
 
 def door_chips(v, now):
@@ -889,7 +971,7 @@ def venue_page(v, vs=None):
         boro = (v.get("borough") or "").strip()
         desc = f"{name} ({hood}{', ' + boro if boro else ''}): we could not confirm this venue is still operating. Checked {checked}."
     else:
-        desc = venue_desc(v, name, hood, checked)
+        desc = venue_desc(v, name, hood, checked_iso)
     # Keep the descriptive title, then drop clauses until it is 60 characters or under.
     title = next(t for t in (
         f"{name} dress code, age & cover | NY Nightlife",
