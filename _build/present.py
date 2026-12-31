@@ -124,7 +124,7 @@ def short_answer(v):
     if v.get("status") == "closed":
         note = (v.get("status_note") or "It is marked closed on this site.").strip()
         text = (f"{v['name']} in {v.get('neighborhood', 'New York')} is marked closed. {note} "
-                f"This page does not list it as open. Facts checked {v.get('checked', '')}.")
+                f"Check before you go. Facts checked {v.get('checked', '')}.")
     else:
         place = ", ".join(x for x in (v.get("neighborhood"), v.get("borough")) if x) or "New York"
         dress = _one(v.get("dress"), "answer")
@@ -861,7 +861,7 @@ def route_html(heading=True):
     if not heading:
         return line
     return """<section class="route-block" id="line"><h2>The night, as a line</h2>
-<p class="small">A route line, not a listing. Stops run from 5pm to the 4am close. The lit stop is the current part of the evening in New York.</p>
+<p class="small">How the night unfolds, from 5pm to the 4am close. The lit stop shows where the evening is right now in New York.</p>
 """ + line + "</section>"
 
 
@@ -1003,7 +1003,7 @@ def route_stops(stops, label, section_id="route", heading="The night, stop by st
     A page with several plans passes its own section_id and heading.
     `note` replaces the default caption. `line_class` adds a modifier, such as a door route.
     """
-    blurb = note or "A route line, not a walking map. Each stop is a venue page on this site."
+    blurb = note or "Follow the stops in order. Each one opens its own page on this site."
     items = []
     for letter, name, when, href in stops:
         items.append(
@@ -1066,11 +1066,11 @@ def signal_section_beyond(u):
          "photo": "bryant-winter-village", "line": signal_line("nightlife"), "pos": "50% 42%",
          "alt": "The rink at Bank of America Winter Village in Bryant Park, with the New York Public Library behind it."},
         {"slot": "t-comedy", "href": u("/guides/nyc-comedy-clubs.html"), "chip": "Comedy",
-         "title": "NYC comedy clubs", "hook": "Rooms we could verify, plus the feed", "cta": "Read →",
+         "title": "NYC comedy clubs", "hook": "Four classic clubs, plus the feed", "cta": "Read →",
          "photo": "comedy-cellar", "line": signal_line("comedy"), "pos": "50% 28%",
          "alt": "The Comedy Cellar building"},
         {"slot": "t-cruise", "href": u("/plans/nyc-dinner-cruises.html"), "chip": "Harbor",
-         "title": "Dinner and sunset cruises", "hook": "Piers and timing we could verify", "cta": "Read →",
+         "title": "Dinner and sunset cruises", "hook": "Piers and sailing times", "cta": "Read →",
          "photo": "pier-16-seaport", "line": signal_line("cruise"), "pos": "50% 45%",
          "alt": "Pier 16 at the South Street Seaport."},
         {"slot": "t-tours", "href": u("/plans/nyc-night-tours.html"), "chip": "After dark",
@@ -1082,7 +1082,7 @@ def signal_section_beyond(u):
         '<section class="signal-posters">'
         '<p class="eyebrow"><span class="line-mark" aria-hidden="true">B</span>Not a bar</p>'
         '<h2>Beyond the bar</h2>'
-        '<p class="lede">Comedy, cruises, and night tours. Each page only states what we could verify.</p>'
+        '<p class="lede">Comedy, cruises, and night tours for a night out beyond the bar.</p>'
         f'{signal_rail(tiles, "beyond")}'
         '</section>'
     )
@@ -1213,7 +1213,7 @@ def vibe_row(cards):
     """Three existing listings. The tier is a reading order, not a new ranking of rooms."""
     return (
         '<section class="vibe" id="vibe"><h2>Pick your vibe</h2>'
-        '<p class="small">Good, better, and best are three listings already on this page. Not a ranking of rooms.</p>'
+        '<p class="small">Three ways to spend the night, from easy to all-out.</p>'
         f'<div class="vibe-row">{cards}</div></section>'
     )
 

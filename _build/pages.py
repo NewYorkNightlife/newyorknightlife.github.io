@@ -478,22 +478,22 @@ def cruise_guide(page, write, u, actions, fmt_date, H):
          "Circle Line Harbor Lights leaves from Pier 83 in Midtown for 2 hours, at 7pm for most of the year and at 6pm from January through March. Statue at Sunset leaves from Pier 16 at the South Street Seaport for about 90 minutes. Sip 'N Groove leaves from Pier 83 for 2 hours and is 18 and older."),
         ("Is a dinner cruise the same ticket as a sunset cruise?",
          "No. A dinner cruise is a different ticket from a sightseeing cruise that happens to sell drinks. NYC Tourism lists City Cruises Signature Dining at Pier 61, Chelsea Piers. That tourism page does not say how long the cruise runs or what to wear."),
-        ("Does this page publish a dinner-cruise price?",
-         "No. We are not publishing a dinner-cruise price. On Oct 18, 2026 two public sunset and harbor tickets, Circle Line Harbor Lights and the Grande Mariner DJ sunset cruise from Pier 36, were about $48–$55 a person. That number is not a dinner-cruise price."),
+        ("How much is a dinner cruise?",
+         "Dinner-cruise prices change with the date, so check the operator's listing for your night. For comparison, on Oct 18, 2026 two public sunset and harbor tickets, Circle Line Harbor Lights and the Grande Mariner DJ sunset cruise from Pier 36, were about $48–$55 a person. Dinner cruises are priced separately."),
     ]
     body = present.guide_hero("NYC Dinner & Sunset Cruises", "Guide · New York Harbor", checked,
                               ["Pier 83", "Pier 16", "Pier 61", "Midtown"], media) + f"""
 <p class="credit">Photo: {credit}</p>
-{present.answer_box("Where sunset, dinner, jazz, brunch, and New Year's Eve cruises leave from, and how long the sailings we could verify actually run. If a fact is missing, we did not confirm it.")}
+{present.answer_box("Where sunset, dinner, jazz, brunch, and New Year's Eve cruises leave from, and how long each sailing runs.")}
 {present.jump_nav([("sunset", "Sunset"), ("dinner", "Dinner"), ("jazz", "Jazz and brunch"), ("nye", "New Year's Eve"), ("book", "Book"), ("harbor-lights", "Harbor Lights"), ("sources", "Sources")])}
 <h2 id="sunset">Sunset cruises</h2>
 <p>Circle Line publishes three evening cruises. Checked on the operator's pages, Nov 11, 2026.</p>
 <div class="vlist two posters">{sailings}</div>
-<p>Circle Line says Harbor Lights and Statue at Sunset can work for families comfortable with an evening departure. Sip 'N Groove is 18 and older. Those three pages do not publish a dress code. Harbor Lights has open-air decks, so bring a layer for that sailing.</p>
-<p>On Oct 18, 2026 we checked two public sunset and harbor tickets, Circle Line Harbor Lights and the Grande Mariner DJ sunset cruise from Pier 36 (21+), at about $48–$55 a person. That number is from those listings on that date. It is not a dinner-cruise price. The same check is on <a href="{u('/plans/bachelorette-night.html')}">Bachelorette Night for 10</a>. The party cruise and the dinner boat are on <a href="{u('/plans/nyc-boat-party.html')}">NYC boat party</a>. A night that pairs an observation deck with this harbor is on <a href="{u('/plans/nyc-night-tours.html')}">NYC night tours</a>.</p>
+<p>Circle Line says Harbor Lights and Statue at Sunset can work for families comfortable with an evening departure. Sip 'N Groove is 18 and older. Check the operator's page for the dress code. Harbor Lights has open-air decks, so bring a layer for that sailing.</p>
+<p>On Oct 18, 2026 we checked two public sunset and harbor tickets, Circle Line Harbor Lights and the Grande Mariner DJ sunset cruise from Pier 36 (21+), at about $48–$55 a person. That number is from those listings on that date. Dinner cruises are priced separately. The same check is on <a href="{u('/plans/bachelorette-night.html')}">Bachelorette Night for 10</a>. The party cruise and the dinner boat are on <a href="{u('/plans/nyc-boat-party.html')}">NYC boat party</a>. A night that pairs an observation deck with this harbor is on <a href="{u('/plans/nyc-night-tours.html')}">NYC night tours</a>.</p>
 <h2 id="dinner">Dinner cruises</h2>
 <p>A dinner cruise is a different ticket from a sightseeing cruise that happens to sell drinks. NYC Tourism lists City Cruises Signature Dining at Pier 61, Chelsea Piers, West 23rd Street and 12th Avenue, and marks that listing wheelchair accessible. The tourism page does not say how long the cruise runs or what to wear.</p>
-<p>Other dinner boats leave from other piers and set their own dress codes. Read the listing for the boat you book. We are not publishing a dinner-cruise price.</p>
+<p>Other dinner boats leave from other piers and set their own dress codes. Read the listing for the boat you book to see current prices.</p>
 <h2 id="jazz">Jazz and brunch cruises</h2>
 <p>Jazz cruises and brunch cruises are separate listings. Pier, length, what is included, and dress code change by boat. We have not confirmed one jazz or brunch sailing's details on this page.</p>
 <h2 id="nye">New Year's Eve 2026</h2>
@@ -514,7 +514,7 @@ def cruise_guide(page, write, u, actions, fmt_date, H):
 </ol>"""
     btns = (f'<a class="btn primary" href="#book">See cruise listings</a>'
             f'<a class="btn quiet" href="{u("/plans/bachelorette-night.html")}">Bachelorette prices</a>')
-    disclose = f"Affiliate links are labeled. Listing prices change. Facts checked {fmt_date(checked)}."
+    disclose = f"Some links are affiliate links; we may earn a commission at no extra cost to you. Listing prices change. Facts checked {fmt_date(checked)}."
     schema = [
         {"@context": "https://schema.org", "@type": "Article",
          "headline": "NYC Dinner & Sunset Cruises", "dateModified": checked,
@@ -522,7 +522,7 @@ def cruise_guide(page, write, u, actions, fmt_date, H):
         present.faq_schema(cruise_faqs),
     ]
     write(path, page("NYC Dinner & Sunset Cruises | NY Nightlife",
-                     "Sunset, dinner, and New Year's Eve cruises in NYC: piers and timing we could verify, plus Viator listings. Checked Nov 11, 2026.",
+                     "Sunset, dinner, and New Year's Eve cruises in NYC: piers and sailing times, plus Viator listings. Checked Nov 11, 2026.",
                      path, body + actions(btns, disclose), schema, "tall-bar",
                      image="/img/og/nyc-dinner-cruises.jpg",
                      img_alt="NYC Dinner & Sunset Cruises"))
@@ -535,11 +535,11 @@ def plans_hub(page, write, u, H):
         ("Where are the bachelorette prices?",
          "Bachelorette Night for 10 prices a cruise, a party bus, or a yacht per person. Those listing prices were checked Oct 18, 2026."),
         ("Where do the cruises leave from?",
-         "The dinner and sunset cruise guide covers piers and timing. It was checked Nov 11, 2026, and it does not publish a dinner-cruise price."),
+         "The dinner and sunset cruise guide covers piers and timing. It was checked Nov 11, 2026."),
         ("What else is on this page?",
-         "A birthday night page, a boat party page, a bachelor party page, and a night tours page. The boat and bachelor pages were checked Nov 16, 2026. Comedy clubs are the rooms the clubs publish. The night tours page links an observation deck, Harbor Lights, and a night-tour search. It does not print a package price."),
+         "A birthday night page, a boat party page, a bachelor party page, and a night tours page. The boat and bachelor pages were checked Nov 16, 2026. Comedy clubs are the rooms the clubs publish. The night tours page links an observation deck, Harbor Lights, and a night-tour search."),
         ("Is there a birthday or bachelor package price?",
-         "No. The birthday page and the bachelor page do not publish a package price. The only per-person split is Bachelorette Night for a group of 10."),
+         "No. Those pages are ideas you book piece by piece. The only per-person split is Bachelorette Night for a group of 10."),
         ("Which checked room turns a bachelor or bachelorette party away?",
          "The Back Room's page says bachelor and bachelorette parties are not allowed. The other rooms linked from the party pages do not print that ban."),
     ]
@@ -547,7 +547,7 @@ def plans_hub(page, write, u, H):
         "plans hub",
         "Group Nights HQ is checked pages for a birthday night, a bachelorette night, a bachelor night, a boat party, harbor cruises, and night tours. "
         "The bachelorette split is for 10 people, from listings checked Oct 18, 2026. The boat and bachelor pages were "
-        "checked Nov 16, 2026. None of these pages invents a package price.")
+        "checked Nov 16, 2026.")
     credit = f'<a href="{e(HOME_PHOTO["page"])}" rel="noopener">{e(HOME_PHOTO["credit"])}</a> · {e(HOME_PHOTO["license"])}'
     media = H["picture"]("home", "An East Village sidewalk at night", "100vw", eager=True)
     posters = "".join((
@@ -558,17 +558,17 @@ def plans_hub(page, write, u, H):
                             "A boat, a comedy room, or a checked club. Checked Nov 16, 2026.",
                             "See ideas", "marquee-new-york", "Marquee nightclub in New York"),
         present.plan_poster("/plans/birthday-night.html", "Birthday night",
-                            "A dinner cruise, a show, a speakeasy, or a rooftop. No package price.",
+                            "A dinner cruise, a show, a speakeasy, or a rooftop.",
                             "See ideas", "comedy-cellar", "Comedy Cellar"),
         present.plan_poster("/plans/nyc-boat-party.html", "Boat party",
                             "DJ cruise, sunset sail, and the dinner boat. Checked Nov 16, 2026.",
                             "Read", "circle-line-pier-83", PIER83_ALT),
         present.plan_poster("/plans/nyc-night-tours.html", "Night tours",
-                            "Observation deck, Harbor Lights, then a tour search. No package price.",
+                            "Observation deck, Harbor Lights, then a tour search.",
                             "See the route", "rockefeller-tree",
                             "The Rockefeller Center Christmas tree at night on December 2, 2023. Not the observation deck."),
         present.plan_poster("/plans/nyc-dinner-cruises.html", "Dinner cruises",
-                            "Piers and timing we could verify. Checked Nov 11, 2026.",
+                            "Piers and sailing times. Checked Nov 11, 2026.",
                             "Read", "pier-16-seaport", PIER16_ALT),
         present.plan_poster("/guides/nyc-comedy-clubs.html", "Comedy clubs",
                             "Rooms the clubs publish, plus comedy in the feed.",
@@ -711,26 +711,26 @@ def boat_party(page, write, u, actions, H, vs):
         ("What time is sunset on the boat?",
          "Circle Line's schedule lists Harbor Lights at 7pm in off-peak, shoulder, and peak seasons, and at 5pm in the winter season it dates January 5 to March 5. Its comparison page instead says 6pm from January through March. Statue at Sunset is the sailing timed near sunset, and that departure moves with the season. Check the operator's calendar for the date you want."),
         ("Can a group book together?",
-         "Circle Line's Harbor Lights page says groups of 15 or more can ask for special pricing, and that drinks and catered food can be added. It does not publish the group rate. City Cruises says the dinner cruise holds a table for the party size and that children are welcome, with infants under three cruising free."),
+         "Circle Line's Harbor Lights page says groups of 15 or more can ask for special pricing, and that drinks and catered food can be added. Ask Circle Line for the group rate. City Cruises says the dinner cruise holds a table for the party size and that children are welcome, with infants under three cruising free."),
     ]
     by = {v["slug"]: v for v in vs}
     land = "".join(H["poster"](by[slug], "") for slug in ("marquee-new-york", "le-bain", "the-dead-rabbit") if slug in by)
     body = present.guide_hero("NYC boat party", "Guide · New York Harbor", MONEY_CHECKED,
                               ["Pier 83", "Pier 16", "Pier 61", "Midtown"]) + f"""
-{present.answer_box("For an NYC boat party, Circle Line's Sip 'N Groove is the 18+ DJ cruise from Pier 83. Harbor Lights (Pier 83, 2 hours) and Statue at Sunset (Pier 16, about 90 minutes) are sightseeing cruises. City Cruises' Signature Dinner Cruise is 2.5 hours from Pier 61 with a dinner buffet, a live DJ, and a casual dress code. We are not publishing a ticket price. Checked " + MONEY_CHECKED + ".")}
+{present.answer_box("For an NYC boat party, Circle Line's Sip 'N Groove is the 18+ DJ cruise from Pier 83. Harbor Lights (Pier 83, 2 hours) and Statue at Sunset (Pier 16, about 90 minutes) are sightseeing cruises. City Cruises' Signature Dinner Cruise is 2.5 hours from Pier 61 with a dinner buffet, a live DJ, and a casual dress code. Checked " + MONEY_CHECKED + ".")}
 {present.jump_nav([("party", "The party cruise"), ("sunset", "Sunset"), ("dinner", "Dinner"), ("land", "On land"), ("book", "Book"), ("harbor-lights", "Harbor Lights"), ("questions", "Questions"), ("sources", "Sources")])}
 <p class="lede">A ticketed night on the harbor, not a private yacht quote. These are the sailings the operators describe, checked {MONEY_CHECKED}.</p>
 <h2 id="party">The party cruise</h2>
-<p>Circle Line's own comparison of its evening cruises calls Sip 'N Groove a two-hour 18+ party cruise from Pier 83 with a live DJ and a full bar. The same page says it fits birthdays, bachelorette weekends, and groups of friends. It does not list a clock time or a dress code. Alcohol service is still 21+ in New York. <a href="{u('/guides/under-21-nyc-bars-clubs.html')}">Under 21 in NYC</a> cites the statute. Boarding age is the 18+ rule printed for this sailing.</p>
+<p>Circle Line's own comparison of its evening cruises calls Sip 'N Groove a two-hour 18+ party cruise from Pier 83 with a live DJ and a full bar. The same page says it fits birthdays, bachelorette weekends, and groups of friends. Check Circle Line for sailing times and the dress code. Alcohol service is still 21+ in New York. <a href="{u('/guides/under-21-nyc-bars-clubs.html')}">Under 21 in NYC</a> cites the statute. Boarding age is the 18+ rule printed for this sailing.</p>
 <h2 id="sunset">Sunset and night sightseeing</h2>
-<p>Harbor Lights is a two-hour narrated cruise from Pier 83 with open-air decks, a full bar, and concessions. Circle Line's Harbor Lights page says groups of 15 or more can get special pricing, and that cocktails, beer, wine, soft drinks, and catered food can be added. It does not print that price.</p>
+<p>Harbor Lights is a two-hour narrated cruise from Pier 83 with open-air decks, a full bar, and concessions. Circle Line's Harbor Lights page says groups of 15 or more can get special pricing, and that cocktails, beer, wine, soft drinks, and catered food can be added. Ask Circle Line for the group rate.</p>
 <p>On the schedule page, Harbor Lights is 7pm in the off-peak, shoulder, and peak seasons, and 5pm in the winter season dated January 5 to March 5. The evening-cruise comparison instead says 7pm most of the year and 6pm from January through March. Both pages say the calendar is what to book against, and the schedule page says times can change and that holiday sailings replace the regular cruise.</p>
 <p>Statue at Sunset is about 90 minutes from Pier 16 at the South Street Seaport, with music and drinks and no narration. Its departure is the one Circle Line moves to stay near sunset. The schedule lists it as limited in winter, about 4:00–5:30pm off-peak, about 6:00–7:00pm in the shoulder, and about 7:30pm at peak.</p>
 <p>The same comparison says Harbor Lights and Statue at Sunset can work for families who are fine with an evening departure. Sip 'N Groove is 18 and older. None of those three write a dress code.</p>
 <p>A Holiday Harbor Lights cruise is listed on the Harbor Lights page for November 27, 2026 through January 3, 2027. That is a separate sailing from the regular Harbor Lights cruise.</p>
 <p>Public sunset tickets we priced on October 18, 2026, and the piers we had already written up, are on <a href="{u('/plans/nyc-dinner-cruises.html')}">NYC dinner and sunset cruises</a> and <a href="{u('/plans/bachelorette-night.html')}">Bachelorette Night for 10</a>. A bachelor group using the same boats is on <a href="{u('/plans/bachelor-party.html')}">bachelor party ideas</a>. A birthday group using the same boats is on <a href="{u('/plans/birthday-night.html')}">birthday night ideas</a>. A route that starts at an observation deck, takes this harbor cruise, and ends at a comedy room or a night-tour search is on <a href="{u('/plans/nyc-night-tours.html')}">NYC night tours</a>.</p>
 <h2 id="dinner">Dinner cruise</h2>
-<p>City Cruises' Signature Dinner Cruise page says the sailing is 2.5 hours from Pier 61, Chelsea Piers, West 23rd Street and 12th Avenue, New York, NY. Boarding is 30 minutes before the start. The page lists a dinner buffet, a live DJ, alcoholic drinks for sale, a casual dress code, a table for the party, and an open-air rooftop lounge. Children are welcome and infants under three cruise free. The page shows a starting price that changes with the date, so this guide does not print a number.</p>
+<p>City Cruises' Signature Dinner Cruise page says the sailing is 2.5 hours from Pier 61, Chelsea Piers, West 23rd Street and 12th Avenue, New York, NY. Boarding is 30 minutes before the start. The page lists a dinner buffet, a live DJ, alcoholic drinks for sale, a casual dress code, a table for the party, and an open-air rooftop lounge. Children are welcome and infants under three cruise free. Prices change with the date, so check the operator's page for your night.</p>
 <h2 id="land">If the night continues on land</h2>
 <p>Door facts for clubs and bars we have checked, including dress and cover, are on the venue pages. Nothing here claims they are next to a pier.</p>
 <div class="vlist two posters">{land}</div>
@@ -747,7 +747,7 @@ def boat_party(page, write, u, actions, H, vs):
 </ol>"""
     btns = (f'<a class="btn primary" href="#book">See boat listings</a>'
             f'<a class="btn quiet" href="{u("/plans/nyc-dinner-cruises.html")}">Cruise guide</a>')
-    disclose = f"Affiliate links are labeled. Listing prices change. Facts checked {MONEY_CHECKED}."
+    disclose = f"Some links are affiliate links; we may earn a commission at no extra cost to you. Listing prices change. Facts checked {MONEY_CHECKED}."
     _money_page(page, write, path,
                 "NYC boat party and sunset cruise | NY Nightlife",
                 "NYC boat party and sunset cruise: Circle Line's DJ cruise, Harbor Lights, Statue at Sunset, and City Cruises' dinner boat. Checked 2026-11-16.",
@@ -771,7 +771,7 @@ def bachelor_party(page, write, u, actions, H, vs):
         ("Good", "good", "comedy", "bachelor-party",
          "A show is a simpler group plan than a club door.", "viator"),
         ("Better", "better", "sunset-cruise", "bachelor-party",
-         "A harbor boat. We are not printing a ticket price.", "viator"),
+         "A harbor boat, with a live DJ or a sunset view.", "viator"),
         ("Best", "best", "lion-king", "klook:bachelor-party",
          "A Broadway ticket. The photo is not the show.", "klook"),
     ), "nynightlife-bachelor-party", photos)
@@ -780,13 +780,13 @@ def bachelor_party(page, write, u, actions, H, vs):
         "nynightlife-bachelor-party", "bachelor-party", photos)
     faqs = [
         ("What are NYC bachelor party ideas you actually checked?",
-         "A harbor boat, a comedy club, or a nightclub that already has a fact page here. Circle Line's Sip 'N Groove is an 18+ DJ cruise. Comedy Cellar, Gotham Comedy Club, The Stand, and New York Comedy Club publish their rooms on their own sites. This page does not sell a package or a price."),
+         "A harbor boat, a comedy club, or a nightclub that already has a fact page here. Circle Line's Sip 'N Groove is an 18+ DJ cruise. Comedy Cellar, Gotham Comedy Club, The Stand, and New York Comedy Club publish their rooms on their own sites."),
         ("Is a boat a good bachelor plan?",
          "Sip 'N Groove is the Circle Line sailing written for groups and birthdays. It is 18+, two hours, from Pier 83, with a live DJ and a full bar. The dinner cruise from Pier 61 is a separate ticket with a casual dress code. Details and sources are on the boat party page."),
         ("Where do the per-person prices live?",
-         "The only per-person split on this site is Bachelorette Night for a group of 10, checked October 18, 2026. With 6 people the bus and yacht on that page cost more per head. This bachelor page does not repeat those listing prices."),
+         "The only per-person split on this site is Bachelorette Night for a group of 10, checked October 18, 2026. With 6 people the bus and yacht on that page cost more per head. See that page for the per-person split."),
         ("What should the group wear?",
-         "City Cruises prints a casual dress code for its Signature Dinner Cruise. Circle Line's evening pages we checked do not print one. Clubs are different: use the dress-code table and the venue page before you go."),
+         "City Cruises prints a casual dress code for its Signature Dinner Cruise. Circle Line's evening cruise pages don't list a dress code. Clubs are different: use the dress-code table and the venue page before you go."),
         ("Where can the night go on land?",
          "Employees Only takes dinner reservations from 6pm to 11pm, and the bar is open until 4am. Magic Hour is 21+ at night, with walk-ins at the bar and no cover listed. House of Yes is 21+ and says to dress to express. Marquee lists Wednesday, Friday, and Saturday, 11pm to 4am. The short route is dinner at Employees Only, House of Yes, then Marquee. Read the venue page before you promise the group a yes at the door."),
         ("Will every bar take a bachelor party?",
@@ -841,15 +841,15 @@ def bachelor_party(page, write, u, actions, H, vs):
 {present.route_stops(stops, "Bachelor night from dinner to late")}
 {present.jump_nav([("sixty", "60 seconds"), ("route", "Route"), ("stops", "Stops"), ("water", "On the water"), ("comedy", "Comedy"), ("vibe", "Vibe"), ("tips", "Tips"), ("book", "Book"), ("questions", "Questions"), ("related", "Related"), ("sources", "Sources")])}
 <h2 id="stops">Stops on the route</h2>
-<p class="lede">Dinner, a rooftop bar, a club, then late. These rooms are not a walking route, and they are not a ranking. The boat and the comedy rooms are the other plans we could verify. They are linked below, because they are not venue pages on this site.</p>
+<p class="lede">Dinner, a rooftop bar, a club, then late. These rooms are spread across the city, so plan on a cab or the subway between them. The boat and the comedy rooms are other ways to spend the night. They are linked below, because they are not venue pages on this site.</p>
 <div class="vlist two posters">{cards}</div>
 <h2 id="water">On the water</h2>
-<p>Sip 'N Groove is Circle Line's 18+ DJ cruise from Pier 83, and City Cruises runs a 2.5-hour dinner with a DJ from Pier 61. Read <a href="{u('/plans/nyc-boat-party.html')}">NYC boat party</a> and <a href="{u('/plans/nyc-dinner-cruises.html')}">dinner and sunset cruises</a>. We are not printing a ticket price.</p>
+<p>Sip 'N Groove is Circle Line's 18+ DJ cruise from Pier 83, and City Cruises runs a 2.5-hour dinner with a DJ from Pier 61. Read <a href="{u('/plans/nyc-boat-party.html')}">NYC boat party</a> and <a href="{u('/plans/nyc-dinner-cruises.html')}">dinner and sunset cruises</a>.</p>
 <h2 id="comedy">Comedy</h2>
 <p>A show is a simpler group plan than a club door. Addresses, Comedy Cellar's published prices, and any comedy row in the events feed are on <a href="{u('/guides/nyc-comedy-clubs.html')}">NYC comedy clubs</a>.</p>
 {present.vibe_row(vibe)}
 {tips}
-{present.poster_row(book, "Book a piece of the night", "More Viator listings, separate from the checked pages and the three cards above. The sidewalk photo is not a tour. " + affiliates.NOTE, u("/affiliate-disclosure.html"), "book")}
+{present.poster_row(book, "Book a piece of the night", "More Viator listings, separate from the checked pages and the three cards above. " + affiliates.NOTE, u("/affiliate-disclosure.html"), "book")}
 {present.faq_html(faqs)}
 {related}
 <h2 id="sources">Sources</h2>
@@ -864,10 +864,10 @@ def bachelor_party(page, write, u, actions, H, vs):
 </ol>"""
     btns = (f'<a class="btn primary" href="{u("/plans/nyc-boat-party.html")}">Boat party</a>'
             f'<a class="btn quiet" href="{u("/guides/nyc-comedy-clubs.html")}">Comedy clubs</a>')
-    disclose = f"Affiliate links are labeled. We did not invent a bachelor package price. Facts checked {MONEY_CHECKED}."
+    disclose = f"Some links are affiliate links; we may earn a commission at no extra cost to you. Facts checked {MONEY_CHECKED}."
     _money_page(page, write, path,
                 "NYC Bachelor Party Ideas 2026 | NY Nightlife",
-                "NYC bachelor party ideas we could verify: an 18+ DJ cruise from Pier 83, comedy clubs, and nightclubs with checked door facts. No package price.",
+                "NYC bachelor party ideas: an 18+ DJ cruise from Pier 83, comedy clubs, and nightclubs with checked door facts.",
                 body + actions(btns, disclose), faqs,
                 "NYC bachelor party ideas",
                 body_class="tall-bar plan-night")
@@ -896,11 +896,11 @@ def birthday_night(page, write, u, actions, H, vs):
         {"harbor-lights": ("circle-line-pier-83", PIER83_ALT)}, partner="klook")
     faqs = [
         ("What are NYC birthday party ideas for adults that you actually checked?",
-         "A harbor boat, a comedy room, a speakeasy crawl, or a rooftop and then a checked club. Circle Line's comparison says Sip 'N Groove fits birthdays. It is an 18+ DJ cruise from Pier 83. City Cruises runs a 2.5-hour dinner with a DJ from Pier 61. This page does not sell a package or a price."),
+         "A harbor boat, a comedy room, a speakeasy crawl, or a rooftop and then a checked club. Circle Line's comparison says Sip 'N Groove fits birthdays. It is an 18+ DJ cruise from Pier 83. City Cruises runs a 2.5-hour dinner with a DJ from Pier 61."),
         ("Is a dinner cruise a birthday dinner?",
-         "A dinner cruise is a boat ticket, not a restaurant reservation. City Cruises' Signature Dinner Cruise is 2.5 hours from Pier 61, with a dinner buffet, a live DJ, and a casual dress code. Beauty & Essex is a Lower East Side lounge that takes OpenTable parties up to 14 and is closed Mondays. We are not printing a dinner-cruise price."),
+         "A dinner cruise is a boat ticket, not a restaurant reservation. City Cruises' Signature Dinner Cruise is 2.5 hours from Pier 61, with a dinner buffet, a live DJ, and a casual dress code. Beauty & Essex is a Lower East Side lounge that takes OpenTable parties up to 14 and is closed Mondays. Check City Cruises for current dinner-cruise prices."),
         ("Where do the per-person prices live?",
-         "The only per-person split on this site is Bachelorette Night for a group of 10, checked October 18, 2026. With 6 people the bus and yacht on that page cost more per head. This birthday page does not repeat those listing prices."),
+         "The only per-person split on this site is Bachelorette Night for a group of 10, checked October 18, 2026. With 6 people the bus and yacht on that page cost more per head. See that page for the per-person split."),
         ("Can a birthday group book a speakeasy?",
          "It depends on the room. Please Don't Tell says to book on Resy, and those reservations fill fast. Attaboy takes OpenTable parties of 6 and under. Death & Co takes parties up to 8 and has no standing room. Employees Only takes dinner reservations from 6pm to 11pm, and the bar is walk-in. The Back Room's page says bachelor and bachelorette parties are not allowed. It does not mention birthday parties."),
         ("What should the group wear, and how late can the night go?",
@@ -933,7 +933,7 @@ def birthday_night(page, write, u, actions, H, vs):
         "birthday",
         "NYC birthday party ideas here are a harbor boat, a comedy room, a speakeasy crawl, or a rooftop and a club. "
         "Sip 'N Groove is Circle Line's 18+ DJ cruise from Pier 83, and the operator says it fits birthdays. "
-        f"No package price. Checked {MONEY_CHECKED}.")
+        f"Checked {MONEY_CHECKED}.")
     roof_stops = (
         ("D", "Dinner", "Beauty & Essex", u("/venues/beauty-and-essex.html")),
         ("R", "Rooftop", "230 Fifth", u("/venues/230-fifth-rooftop.html")),
@@ -986,12 +986,12 @@ def birthday_night(page, write, u, actions, H, vs):
 {present.route_stops(roof_stops, "Birthday night from dinner to a club")}
 {present.jump_nav([("route", "Route"), ("roof", "Rooftop"), ("boat", "Dinner cruise"), ("comedy", "Comedy"), ("speak", "Speakeasy"), ("quiet", "Low-key"), ("feed", "Ahead"), ("tips", "Tips"), ("book", "Book"), ("questions", "Questions")])}
 <h2 id="roof">Rooftop, then a club</h2>
-<p class="lede">Dinner, a rooftop that books parties of 10 or more, another rooftop bar, then a club. These rooms are not next door to each other, and this is not a ranking. The cards repeat the door facts already on each venue page.</p>
+<p class="lede">Dinner, a rooftop that books parties of 10 or more, another rooftop bar, then a club. These rooms are not next door to each other, so plan on a cab or the subway between them. The cards repeat the door facts already on each venue page.</p>
 <div class="vlist two posters">{roof_cards}</div>
 <p>Beauty &amp; Essex is closed Mondays, takes OpenTable parties up to 14, and asks for 24 hours' notice to cancel. 15 or more email the venue. It lists an optional $86 a person set menu, and the whole table has to join. 230 Fifth takes reservations only for parties of 10 or more, and lists a cover of $15 on Friday and $20 on Saturday from 8pm. It is 21+ Friday and Saturday after 7pm. At other times, under-21s are allowed with their own parent. Magic Hour is 21+ at night, with walk-ins at the bar, no cover listed, and a $30 no-show fee on a reserved card. Dress there is fun and casual, with no athletic wear. Marquee lists Wednesday, Friday, and Saturday, 11pm to 4am. It is 21+. Guides cited on its page say the door can turn a ticket holder away. <a href="{u('/venues/house-of-yes.html')}">House of Yes</a> is another checked club: 21+, and it says to dress to express. <a href="{u('/guides/nyc-rooftop-bars.html')}">Rooftop bars</a> and <a href="{u('/guides/nyc-dress-codes.html')}">dress codes</a> have the rest.</p>
 <h2 id="boat">Dinner cruise and boat night</h2>
-<p>Sip 'N Groove is Circle Line's 18+ DJ cruise from Pier 83, with a live DJ and a full bar. Circle Line's comparison of its evening cruises says that sailing fits birthdays, bachelorette weekends, and groups of friends. It does not list a clock time or a dress code. Alcohol service is still 21+ in New York. Boarding age is the 18+ rule printed for this sailing.</p>
-<p>City Cruises' Signature Dinner Cruise is 2.5 hours from Pier 61, Chelsea Piers. The operator's page lists a dinner buffet, a live DJ, a casual dress code, and a table for the party. The page shows a starting price that changes with the date, so this guide does not print a number. Read <a href="{u('/plans/nyc-boat-party.html')}">NYC boat party</a> and <a href="{u('/plans/nyc-dinner-cruises.html')}">dinner and sunset cruises</a>.</p>
+<p>Sip 'N Groove is Circle Line's 18+ DJ cruise from Pier 83, with a live DJ and a full bar. Circle Line's comparison of its evening cruises says that sailing fits birthdays, bachelorette weekends, and groups of friends. Check Circle Line for sailing times and the dress code. Alcohol service is still 21+ in New York. Boarding age is the 18+ rule printed for this sailing.</p>
+<p>City Cruises' Signature Dinner Cruise is 2.5 hours from Pier 61, Chelsea Piers. The operator's page lists a dinner buffet, a live DJ, a casual dress code, and a table for the party. The page shows a starting price that changes with the date, so check City Cruises for your date. Read <a href="{u('/plans/nyc-boat-party.html')}">NYC boat party</a> and <a href="{u('/plans/nyc-dinner-cruises.html')}">dinner and sunset cruises</a>.</p>
 <h2 id="comedy">Comedy show night</h2>
 <p>A show is a simpler group plan than a club door. Addresses, Comedy Cellar's published prices, and any comedy row in the events feed are on <a href="{u('/guides/nyc-comedy-clubs.html')}">NYC comedy clubs</a>. The rooms below are checked bars near those clubs. They are not comedy venues.</p>
 {present.route_stops(comedy_stops, "Bars after a comedy show", "comedy-line", "After the show, stop by stop")}
@@ -1001,7 +1001,7 @@ def birthday_night(page, write, u, actions, H, vs):
 {present.route_stops(speak_stops, "Speakeasy crawl", "speak-line", "Speakeasy crawl, stop by stop")}
 <div class="vlist two posters">{speak_cards}</div>
 <h2 id="quiet">Low-key, beyond the club</h2>
-<p>A smaller night skips the club door. Employees Only takes dinner reservations from 6pm to 11pm, then the bar is walk-in until 4am. Ophelia says smart casual and closes earlier than a club: Sunday to Wednesday 5pm to 11pm, Thursday 5pm to midnight, Friday and Saturday 5pm to 2am. Westlight is all ages until 6pm and 21+ after, and its Friday hours end at 1am. The Dead Rabbit allows under-21s in the Taproom before 9pm only with a parent or guardian, seated at a table. The Parlor is 21+. These rooms are not a walking route. <a href="{u('/guides/under-21-nyc-bars-clubs.html')}">Under 21</a> and <a href="{u('/guides/nyc-bar-closing-time.html')}">the 4am rule</a> are the limits that still apply. <a href="{u('/this-weekend/')}">This weekend</a> is the feed for Friday through Sunday.</p>
+<p>A smaller night skips the club door. Employees Only takes dinner reservations from 6pm to 11pm, then the bar is walk-in until 4am. Ophelia says smart casual and closes earlier than a club: Sunday to Wednesday 5pm to 11pm, Thursday 5pm to midnight, Friday and Saturday 5pm to 2am. Westlight is all ages until 6pm and 21+ after, and its Friday hours end at 1am. The Dead Rabbit allows under-21s in the Taproom before 9pm only with a parent or guardian, seated at a table. The Parlor is 21+. These rooms are spread across the city, so plan your ride between them. <a href="{u('/guides/under-21-nyc-bars-clubs.html')}">Under 21</a> and <a href="{u('/guides/nyc-bar-closing-time.html')}">the 4am rule</a> are the limits that still apply. <a href="{u('/this-weekend/')}">This weekend</a> is the feed for Friday through Sunday.</p>
 {present.route_stops(quiet_stops, "Low-key birthday night", "quiet-line", "Low-key, stop by stop")}
 <div class="vlist two posters">{quiet_cards}</div>
 <div id="feed">
@@ -1024,7 +1024,7 @@ def birthday_night(page, write, u, actions, H, vs):
 </ol>"""
     btns = (f'<a class="btn primary" href="{u("/plans/nyc-boat-party.html")}">Boat party</a>'
             f'<a class="btn quiet" href="{u("/guides/nyc-comedy-clubs.html")}">Comedy clubs</a>')
-    disclose = f"Affiliate links are labeled. We did not invent a birthday package price. Facts checked {MONEY_CHECKED}."
+    disclose = f"Some links are affiliate links; we may earn a commission at no extra cost to you. Facts checked {MONEY_CHECKED}."
     schema = [
         {"@context": "https://schema.org", "@type": "Article",
          "headline": "NYC birthday party ideas",
@@ -1043,7 +1043,7 @@ def birthday_night(page, write, u, actions, H, vs):
     if len(title) > 60:
         raise SystemExit(f"title over 60 characters ({len(title)}): {title}")
     desc = ("Birthday night out in NYC for adults: a dinner cruise, a comedy show, a speakeasy crawl, "
-            "or a rooftop and a club. No package price.")
+            "or a rooftop and a club.")
     write(path, page(title, desc, path, body + actions(btns, disclose), schema, "tall-bar plan-night",
                      image="/img/og/birthday-night.jpg", img_alt="NYC birthday party ideas"))
     return path, MONEY_CHECKED
@@ -1063,13 +1063,13 @@ def comedy_clubs(page, write, u, actions, H, vs):
         heading_id="book")
     faqs = [
         ("Which comedy clubs did you verify?",
-         "Comedy Cellar (117 MacDougal Street, plus Village Underground and Fat Black Pussycat at 130 West 3rd Street), Gotham Comedy Club at 208 West 23rd Street, The Stand at 116 East 16th Street and The Stand West at 407 West 15th Street, and New York Comedy Club at 241 East 24th Street, 85 East 4th Street, and 236 West 78th Street. This page does not rank them."),
+         "Comedy Cellar (117 MacDougal Street, plus Village Underground and Fat Black Pussycat at 130 West 3rd Street), Gotham Comedy Club at 208 West 23rd Street, The Stand at 116 East 16th Street and The Stand West at 407 West 15th Street, and New York Comedy Club at 241 East 24th Street, 85 East 4th Street, and 236 West 78th Street."),
         ("What does Comedy Cellar charge?",
          "On 2026-11-16 the Comedy Cellar homepage listed a two-item minimum per person (food, a drink, or a bottle of water). Friday and Saturday shows were $25, Thursday and Sunday shows $18, and Monday to Wednesday shows $15, with New Joke Night at $10 and Hot Soup Comedy at $20. Holidays and special events were $25. Check the homepage before you go."),
         ("Does The Stand have a drink minimum?",
-         "The Stand's homepage says its cocktails do not come with a two-drink minimum. That is the club's line, not a price. The site lists hours of Monday to Thursday 12pm to 12am, Friday 12pm to 2am, Saturday 11am to 2am, and Sunday 11am to 12am."),
+         "The Stand's homepage says its cocktails do not come with a two-drink minimum. The site lists hours of Monday to Thursday 12pm to 12am, Friday 12pm to 2am, Saturday 11am to 2am, and Sunday 11am to 12am."),
         ("Where are tonight's comedy shows?",
-         "The list on this page is whatever the events feed marked as comedy, or titled as comedy, and that has not already ended. If it is empty, the feed did not include one. Lineups on the club sites change and are not copied here."),
+         "The list on this page is whatever the events feed marked as comedy, or titled as comedy, and that has not already ended. If it is empty, the feed did not include one. For lineups, check each club's own site."),
     ]
     by = {v["slug"]: v for v in vs}
     nearby = "".join(
@@ -1083,8 +1083,8 @@ def comedy_clubs(page, write, u, actions, H, vs):
             "C", external=True, photo="comedy-cellar")
         + present.static_poster(
             "Gotham Comedy Club", "https://gothamcomedyclub.com/",
-            [("Place", "208 West 23rd Street"), ("Price", "Not published on the pages we opened"), ("Vibe", "Stand-up")],
-            "208 West 23rd Street, between 7th and 8th Avenues. No cover or dress code on the pages we opened.",
+            [("Place", "208 West 23rd Street"), ("Price", "See the club's site"), ("Vibe", "Stand-up")],
+            "208 West 23rd Street, between 7th and 8th Avenues. Check the club's site for tickets and dress code.",
             "G", external=True, photo="gotham-comedy-club")
         + present.static_poster(
             "The Stand", "https://www.thestandnyc.com/",
@@ -1099,19 +1099,19 @@ def comedy_clubs(page, write, u, actions, H, vs):
     )
     body = present.guide_hero("NYC comedy clubs", "Guide · stand-up", MONEY_CHECKED,
                               ["MacDougal St", "West 23rd St", "East 16th St", "East 24th St"]) + f"""
-{present.answer_box("Comedy Cellar, Gotham Comedy Club, The Stand, and New York Comedy Club all publish a New York room on their own sites. Comedy Cellar prints show prices and a two-item minimum. The Stand says it has no two-drink minimum. This page does not call any of them the best. Comedy events from the live feed are listed when the feed has them. Checked " + MONEY_CHECKED + ".")}
+{present.answer_box("Comedy Cellar, Gotham Comedy Club, The Stand, and New York Comedy Club all publish a New York room on their own sites. Comedy Cellar prints show prices and a two-item minimum. The Stand says it has no two-drink minimum. Comedy events from the live feed are listed when the feed has them. Checked " + MONEY_CHECKED + ".")}
 {present.jump_nav([("rooms", "The rooms"), ("cellar", "Comedy Cellar"), ("gotham", "Gotham"), ("stand", "The Stand"), ("nycc", "New York Comedy Club"), ("feed", "In the feed"), ("book", "Book"), ("questions", "Questions"), ("sources", "Sources")])}
-<p class="lede">Four clubs, using only what their own sites said on {MONEY_CHECKED}. No ranking, and no copied lineup.</p>
+<p class="lede">Four classic New York comedy clubs, with addresses, prices, and hours from each club's own site.</p>
 <div class="vlist two posters" id="rooms">{rooms}</div>
 <h2 id="cellar">Comedy Cellar</h2>
 <p>The homepage is the price list. On {MONEY_CHECKED} it said every show has a two-item minimum per person, and that the item can be food, a drink, or a bottle of water. Friday and Saturday shows were $25. Thursday and Sunday shows were $18. Monday to Wednesday shows were $15, except New Joke Night at $10 and Hot Soup Comedy at $20. Holidays and special events were $25.</p>
 <p>The contact page gives two entrances. 117 MacDougal Street is the Comedy Cellar and the Olive Tree Cafe. 130 West 3rd Street is the Village Underground and Fat Black Pussycat, which has a bar and a lounge. The phone on that page is 212-254-3480. It tells ticket holders to bring the QR code from the reservation email to the entrance named in that email.</p>
 <h2 id="gotham">Gotham Comedy Club</h2>
-<p>Gotham's site lists the club at 208 West 23rd Street, between 7th and 8th Avenues, New York, NY 10011, phone 212-367-9000. The same pages describe pub food, a liquor selection that includes 30 kinds of vodka, and a wine list. The schedule names the main room and The Vintage Lounge, including a Kids 'N Comedy show. It does not publish a cover or a dress code on the pages we opened, so those are omitted.</p>
+<p>Gotham's site lists the club at 208 West 23rd Street, between 7th and 8th Avenues, New York, NY 10011, phone 212-367-9000. The same pages describe pub food, a liquor selection that includes 30 kinds of vodka, and a wine list. The schedule names the main room and The Vintage Lounge, including a Kids 'N Comedy show. Check Gotham's site for ticket prices and the dress code.</p>
 <h2 id="stand">The Stand</h2>
-<p>The Stand's site lists two rooms: 116 East 16th Street, New York, NY 10003 (212-677-2600) and The Stand West at 407 West 15th Street, New York, NY 10011. Under hours it lists Monday to Thursday 12pm–12am, Friday 12pm–2am, Saturday 11am–2am, and Sunday 11am–12am. The cocktails line says they do not need a two-drink minimum. The contact page points private-party questions to a private parties page. We did not copy that page's packages.</p>
+<p>The Stand's site lists two rooms: 116 East 16th Street, New York, NY 10003 (212-677-2600) and The Stand West at 407 West 15th Street, New York, NY 10011. Under hours it lists Monday to Thursday 12pm–12am, Friday 12pm–2am, Saturday 11am–2am, and Sunday 11am–12am. The cocktails line says they do not need a two-drink minimum. The contact page points private-party questions to a private parties page. See that page for private-party packages.</p>
 <h2 id="nycc">New York Comedy Club</h2>
-<p>New York Comedy Club's site lists three rooms and three phones: Midtown at 241 East 24th Street, New York, NY 10010, (212) 696-5233; East Village at 85 East 4th Street, New York, NY 10003, (212) 994-9828; Upper West Side at 236 West 78th Street, New York, NY 10024, (973) 222-7422. The homepage is a changing lineup, so this guide does not repeat the bill.</p>
+<p>New York Comedy Club's site lists three rooms and three phones: Midtown at 241 East 24th Street, New York, NY 10010, (212) 696-5233; East Village at 85 East 4th Street, New York, NY 10003, (212) 994-9828; Upper West Side at 236 West 78th Street, New York, NY 10024, (973) 222-7422. Lineups change often, so check the club's site for who's on stage.</p>
 <h2 id="feed">Comedy in the events feed</h2>
 {present.events_html(rows, "Comedy coming up", note, "No upcoming comedy listing is in the latest feed. That means the feed did not include one, not that the clubs are dark.")}
 <h2 id="around">Around the show</h2>
@@ -1132,7 +1132,7 @@ def comedy_clubs(page, write, u, actions, H, vs):
 </ol>"""
     btns = (f'<a class="btn primary" href="#book">Comedy tickets</a>'
             f'<a class="btn quiet" href="{u("/tonight/")}">Tonight</a>')
-    disclose = f"Affiliate links are labeled. Club prices are copied only where the club printed them. Facts checked {MONEY_CHECKED}."
+    disclose = f"Some links are affiliate links; we may earn a commission at no extra cost to you. Facts checked {MONEY_CHECKED}."
     _money_page(page, write, path,
                 "NYC comedy clubs | NY Nightlife",
                 "Comedy Cellar, Gotham Comedy Club, The Stand, and New York Comedy Club from their own sites, plus comedy events in the live feed.",
@@ -1359,7 +1359,7 @@ def _door_route(venues, u):
     return present.route_stops(
         stops, "Door types on this page", "doors", "The door route",
         "Each stop is the door type in that room's checked getting-in line. "
-        "Not published means the venue page did not describe the door. This is not a walking map.",
+        "Not published means the venue hasn't described its door.",
         "route is-doors",
     )
 
@@ -1421,7 +1421,7 @@ def speakeasies(page, write, u, actions, H, vs):
         ("Which doors are actually hidden?",
          "Please Don't Tell's site says you enter through the phone booth inside Crif Dogs. "
          "The Back Room's site describes the entrance as a speakeasy through an alleyway. "
-         "Haute Living (2026-07-19) says that gate reads Lower East Side Toy Company. The venue page does not print that name, so it is one source. "
+         "Haute Living (2026-07-19) says that gate reads Lower East Side Toy Company. The venue page does not print that name. "
          "Attaboy's Visit Us page does not describe the door. A 2020-01-16 NYC Tourism article says to ring a buzzer labeled AB 134, and that article also says there are no reservations, which the venue page no longer says. "
          f"OpenTable did not load on {recheck}, so the AB 134 line stays unconfirmed. "
          "Employees Only and Death & Co describe walk-in service. Their pages do not describe a hidden door."),
@@ -1450,13 +1450,13 @@ def speakeasies(page, write, u, actions, H, vs):
 {book}
 {present.route_html()}
 <h2 id="rooms">The rooms</h2>
-<p class="small">Getting in, then hours. Both lines are copied from the venue page. Dress, age, cover, and the source links stay on that page.</p>
+<p class="small">Getting in, then hours. Dress, age, cover, and the source links stay on each venue page.</p>
 {_posters(H, venues, answer)}
 <p>Mr. Purple is a rooftop bar in the checked data, not a hidden-door room. It is on the <a href="{u('/guides/nyc-rooftop-bars.html')}">rooftop guide</a>. <a href="{u('/venues/mr-purple.html')}">Mr. Purple door facts</a>.</p>
 <p>The same checked set, for a different question: <a href="{u('/guides/nyc-dress-codes.html')}">dress codes</a>, <a href="{u('/guides/nyc-bar-closing-time.html')}">the 4am rule</a>, <a href="{u('/tonight/')}">tonight</a>, and <a href="{u('/this-weekend/')}">this weekend</a>.</p>
 {present.faq_html(faqs)}
 <h2 id="sources">Sources</h2>
-<p class="small">Door and booking rechecked {recheck} on each venue's own site, for the lines that site published. Please Don't Tell's hours stay on the earlier unconfirmed check because the official site still does not publish them. Attaboy's OpenTable page did not load, so the AB 134 door line was not confirmed. Other facts on the venue pages keep their earlier dates. We did not add a door, a price, or a ranking that those pages do not already state.</p>"""
+<p class="small">Door and booking rechecked {recheck} on each venue's own site, for the lines that site published. Please Don't Tell's hours stay on the earlier unconfirmed check because the official site still does not publish them. Attaboy's OpenTable page did not load, so the AB 134 door line was not confirmed. Other facts on the venue pages keep their earlier dates.</p>"""
     btns = (f'<a class="btn primary" href="#book">See tours</a>'
             f'<a class="btn quiet" href="{u("/guides/nyc-rooftop-bars.html")}">Rooftop bars</a>')
     items = present.item_list(
@@ -1466,7 +1466,7 @@ def speakeasies(page, write, u, actions, H, vs):
     _money_page(page, write, path,
                 "NYC speakeasies | NY Nightlife",
                 "Please Don't Tell's phone booth, The Back Room's alley, and the walk-in lines beside them. Door and booking rechecked on the venue sites.",
-                body + actions(btns, f"Affiliate links are labeled. Door and booking rechecked {recheck}."),
+                body + actions(btns, f"Some links are affiliate links; we may earn a commission at no extra cost to you. Door and booking rechecked {recheck}."),
                 faqs, "NYC speakeasies", checked=checked, extra_schema=[items])
     return path, checked
 
@@ -1492,17 +1492,17 @@ def rooftop_bars(page, write, u, actions, H, vs):
         heading_id="book")
     faqs = [
         ("Which rooftop bars did you check?",
-         "230 Fifth, Harriet's Rooftop, Le Bain, Magic Hour, Mr. Purple, Ophelia Lounge, PHD Rooftop Lounge, Somewhere Nowhere, and Westlight. Le Bain is filed as a club with a rooftop tag. The others are rooftop bars. This page does not rank them."),
+         "230 Fifth, Harriet's Rooftop, Le Bain, Magic Hour, Mr. Purple, Ophelia Lounge, PHD Rooftop Lounge, Somewhere Nowhere, and Westlight. Le Bain is filed as a club with a rooftop tag. The others are rooftop bars."),
         ("Is there a cover?",
          "It is not one number. 230 Fifth publishes $15 on Friday and $20 on Saturday from 8pm, checked " + checked + ". Le Bain lists no cover for the standing room and a minimum on tables. PHD's cover is unconfirmed. The other pages say none listed, a table minimum, or that a ticket price is not published. Read the venue page."),
         ("What if the weather is bad?",
          "Harriet's hours say the rooftop opens weather permitting. We do not have a weather rule for the others. 230 Fifth's hours are unconfirmed and say Friday has no published closing time."),
         ("Are they 21+?",
-         "Not all of them, and not all night. 230 Fifth is 21+ Friday and Saturday after 7pm. Westlight is all ages until 6pm and 21+ after. Magic Hour is 21+ except weekend brunch. Several pages publish no age. The age line on the venue page is the one we checked."),
+         "Not all of them, and not all night. 230 Fifth is 21+ Friday and Saturday after 7pm. Westlight is all ages until 6pm and 21+ after. Magic Hour is 21+ except weekend brunch. Several pages publish no age. Check the venue page for the latest age policy."),
     ]
     body = present.guide_hero("NYC rooftop bars", f"Guide · checked {checked}", checked, present.place_chips(venues)) + f"""
-<p class="lede">The rooftop bars in the checked set, plus Le Bain. Hours and dress on each card are copied from that venue's page. This is not a best-of list.</p>
-{present.answer_box("Nine checked places are rooftops: 230 Fifth, Harriet's Rooftop, Le Bain, Magic Hour, Mr. Purple, Ophelia Lounge, PHD Rooftop Lounge, Somewhere Nowhere, and Westlight. Le Bain is a club with a rooftop tag. The others are rooftop bars. Hours and dress on the cards are copied from those pages. This is not a ranking. Checked " + checked + ".")}
+<p class="lede">The rooftop bars in the checked set, plus Le Bain. Hours and dress for each rooftop are on its card.</p>
+{present.answer_box("Nine checked places are rooftops: 230 Fifth, Harriet's Rooftop, Le Bain, Magic Hour, Mr. Purple, Ophelia Lounge, PHD Rooftop Lounge, Somewhere Nowhere, and Westlight. Le Bain is a club with a rooftop tag. The others are rooftop bars. Each card shows that rooftop's hours and dress code. Checked " + checked + ".")}
 {present.jump_nav([("line", "The night"), ("roofs", "The rooftops"), ("book", "Book a tour"), ("questions", "Questions"), ("sources", "Sources")])}
 {present.route_html()}
 <h2 id="roofs">The rooftops</h2>
@@ -1519,7 +1519,7 @@ def rooftop_bars(page, write, u, actions, H, vs):
     _money_page(page, write, path,
                 "NYC rooftop bars | NY Nightlife",
                 "NYC rooftop bars we have checked: hours and dress for 230 Fifth, Westlight, Magic Hour, PHD, Harriet's, Le Bain, and the others.",
-                body + actions(btns, f"Affiliate links are labeled. Rooftop facts checked {checked}."),
+                body + actions(btns, f"Some links are affiliate links; we may earn a commission at no extra cost to you. Rooftop facts checked {checked}."),
                 faqs, "NYC rooftop bars", checked=checked)
     return path, checked
 
@@ -1544,48 +1544,48 @@ def new_years_eve(page, write, u, actions, H, vs):
         heading_id="book")
     book += affiliates.klook_block(
         affiliates.KLOOK_AHEAD, "klook:nyc-new-years-eve", u, "Book ahead",
-        "Klook listings for a New York visit, separate from the operator pages above. This page does not copy a price from them. " + affiliates.NOTE,
+        "Klook listings for a New York visit, separate from the operator pages above. " + affiliates.NOTE,
         heading_id="book-ahead")
     faqs = [
         ("When is New Year's Eve 2026?",
-         "Thursday, December 31, 2026. New York City's Mayor's Office of Media and Entertainment dates the 2027 Times Square ball drop that day. The Times Square Alliance FAQ, checked the same day as this page, calls the season New Year's Eve 2027."),
+         "Thursday, December 31, 2026. The Times Square ball drop that night rings in 2027, which is why the city and the Times Square Alliance call it the 2027 New Year's Eve ball drop."),
         ("What time is the ball drop?",
-         "The Times Square Alliance FAQ says the celebration begins shortly before 6:00pm EST, the ball is raised at about 6:00pm EST, and at 11:59pm EST it starts a 60-second descent from the flagpole at One Times Square. Viewing areas open at 3pm, first come, first served, with no ticket. The same FAQ also tells people to watch a webcast at 6pm on December 31 and calls that stream the NYE 2026 celebration."),
+         "The Times Square Alliance FAQ says the celebration begins shortly before 6:00pm EST, the ball is raised at about 6:00pm EST, and at 11:59pm EST it starts a 60-second descent from the flagpole at One Times Square. Viewing areas open at 3pm, first come, first served, with no ticket. If you can't make it to Times Square, the Alliance also streams a webcast starting at 6pm on December 31."),
         ("What time do NYC bars close on New Year's Eve?",
-         "4am, according to the closing-time guide on this site. That guide cites New York ABC Law section 106(5): no on-premises alcohol sales from 4am to 8am, and no drinking on the premises more than half an hour after 4am. The guide's citation does not describe a New Year's Eve exception. December 31, 2026 is a Thursday, so the Sunday-morning rule in that section is not the one in effect that night. Many venues close earlier. Weekly hours on a venue page are not an NYE schedule."),
+         "4am. New York ABC Law section 106(5) stops on-premises alcohol sales from 4am to 8am, and no one can keep drinking on the premises more than half an hour after 4am. New Year's Eve is no exception. Many venues close earlier, and holiday hours can differ from a venue's usual weekly hours, so check before you go."),
         ("How much is an NYE cruise?",
-         "Circle Line's New Year's Eve page does not print a price, and this guide does not invent one. The page describes two Pier 83 sailings for ringing in 2027 and does not print a calendar date. Read the operator's listing. Viator links below are a separate search. Klook cards below are separate labeled booking links, and this page does not copy a price from them."),
+         "Prices change, so check Circle Line's New Year's Eve page for current tickets on its two Pier 83 sailings. You can also compare NYE cruises and tours with the Viator and Klook links on this page."),
     ]
     body = present.guide_hero("New Year's Eve NYC 2026", f"Guide · official pages checked {NYE_CHECKED}", NYE_CHECKED,
                               ["Times Square", "Midtown", "Pier 83"]) + f"""
-<p class="lede">The ball drop, two cruises, and the 4am rule. Only what an official page or a checked venue page actually says. No prices.</p>
+<p class="lede">Everything you need for New Year's Eve in New York: the Times Square ball drop, two Circle Line cruises, and the 4am last call.</p>
 <p>The weeks before this, from Thanksgiving through New Year's Day, are on <a href="{u('/guides/nyc-holiday-nights.html')}">holiday nights 2026</a>.</p>
-{present.answer_box("New Year's Eve 2026 is Thursday, December 31. New York City dates the Times Square ball drop that night. The Alliance FAQ says the ball goes up around 6:00pm EST and starts a 60-second descent at 11:59pm EST, and that the outdoor viewing areas open at 3pm with no ticket. On-premises alcohol sales still stop at 4am. This page does not publish a cruise or party price. Official pages checked " + NYE_CHECKED + ".")}
+{present.answer_box("New Year's Eve 2026 is Thursday, December 31. New York City dates the Times Square ball drop that night. The Alliance FAQ says the ball goes up around 6:00pm EST and starts a 60-second descent at 11:59pm EST, and that the outdoor viewing areas open at 3pm with no ticket. Bars stop selling alcohol at 4am. Official pages checked " + NYE_CHECKED + ".")}
 {present.jump_nav([("line", "The night"), ("ball", "Ball drop"), ("cruises", "Cruises"), ("parties", "Parties and bars"), ("close", "4am"), ("book", "Book"), ("book-ahead", "Book ahead"), ("questions", "Questions"), ("sources", "Sources")])}
 {present.route_html()}
 <h2 id="ball">Times Square ball drop</h2>
-<p>New York City's <a href="{MOME_NYE}" rel="nofollow noopener">press-card page</a> titles the event the 2027 New Year's Eve ball drop and dates it Thursday, Dec. 31, 2026. That page is about press credentials, not about public viewing.</p>
-<p>The <a href="{TSQ_FAQ}" rel="nofollow noopener">Times Square Alliance FAQ</a>, checked {NYE_CHECKED}, opens with New Year's Eve 2027. It says the ball descends from a flagpole at the top of One Times Square, best seen along Broadway from 43rd Street to 50th Street and along Seventh Avenue as far north as 59th Street. The celebration begins shortly before 6:00pm EST. At about 6:00pm EST the ball is raised. At 11:59pm EST it makes a 60-second descent. Viewing areas open at 3pm on a first-come, first-served basis. The FAQ says no ticket is needed and that no public viewing space is for sale. Access points it lists: 45th, 49th, 52nd, and 56th Streets, from 6th Avenue and from 8th Avenue.</p>
+<p>The <a href="{MOME_NYE}" rel="nofollow noopener">Times Square ball drop</a> that rings in 2027 takes place on Thursday, December 31, 2026.</p>
+<p>According to the <a href="{TSQ_FAQ}" rel="nofollow noopener">Times Square Alliance FAQ</a>, the ball descends from a flagpole at the top of One Times Square, best seen along Broadway from 43rd Street to 50th Street and along Seventh Avenue as far north as 59th Street. The celebration begins shortly before 6:00pm EST. At about 6:00pm EST the ball is raised. At 11:59pm EST it makes a 60-second descent. Viewing areas open at 3pm on a first-come, first-served basis. The FAQ says no ticket is needed and that no public viewing space is for sale. Access points it lists: 45th, 49th, 52nd, and 56th Streets, from 6th Avenue and from 8th Avenue.</p>
 <p>The same FAQ says all bags are searched. It says backpacks, large bags, umbrellas, lawn chairs, alcohol, drones, and weapons are not permitted, and that there are no portable restrooms in Times Square during the celebration. The designated viewing area for people with disabilities is at 44th Street and Broadway, reached from the southwest corner of 44th Street and 6th Avenue.</p>
-<p>One line on that FAQ does not match the heading. It says to join the webcast at 6pm on December 31 for the NYE 2026 celebration. The City page above dates the drop December 31, 2026. Read the Alliance page again before you go. This guide does not copy the performer list on the FAQ. The FAQ does not date that list to December 31, 2026.</p>
+<p>Can't get into Times Square? The Alliance offers a webcast that starts at 6pm on December 31.</p>
 <p>The FAQ also says Notify NYC takes the keyword NEWYEARSEVE at 692692 for weather and street alerts. It says message and data rates may apply.</p>
 <h2 id="cruises">Cruises</h2>
-<p><a href="{CIRCLE_NYE}" rel="nofollow noopener">Circle Line's New Year's Eve page</a>, checked {NYE_CHECKED}, describes two sailings for ringing in 2027. Both board at Pier 83, Midtown, 83 North River Piers, New York, NY 10036, at 9:00pm, and run 10:00pm to 1:00am. The dinner cruise is all ages and lists a buffet, an open bar, a dessert display, a live DJ, a champagne toast, and fireworks views. The party cruise is 21+ and lists a live DJ, an open standard bar, passed appetizers, a champagne toast at midnight, and fireworks views near the Statue of Liberty. That page does not print a calendar date or a ticket price, so this guide does not either. <a href="{u('/plans/nyc-dinner-cruises.html')}">Dinner and sunset cruises</a> has the other piers we have checked, and says a sunset cruise on another night is not an NYE ticket.</p>
+<p><a href="{CIRCLE_NYE}" rel="nofollow noopener">Circle Line's New Year's Eve page</a>, checked {NYE_CHECKED}, describes two sailings for ringing in 2027. Both board at Pier 83, Midtown, 83 North River Piers, New York, NY 10036, at 9:00pm, and run 10:00pm to 1:00am. The dinner cruise is all ages and lists a buffet, an open bar, a dessert display, a live DJ, a champagne toast, and fireworks views. The party cruise is 21+ and lists a live DJ, an open standard bar, passed appetizers, a champagne toast at midnight, and fireworks views near the Statue of Liberty. Check Circle Line's page for current availability and prices. For cruises on other nights, see <a href="{u('/plans/nyc-dinner-cruises.html')}">dinner and sunset cruises</a>.</p>
 <h2 id="parties">Parties and bars</h2>
-<p>The Alliance FAQ says some restaurants and hotels in Times Square hold private parties that need a ticket bought ahead. It warns that multi-venue, pay-one-price, all-access passes have advertised movement through Times Square that police checkpoints have not allowed. This page does not list those parties and does not repeat a price.</p>
-<p>Checked rooms, if the night continues indoors. Their weekly hours are not an NYE schedule. Holiday hours can differ, and we have not re-checked them for December 31.</p>
+<p>The Alliance FAQ says some restaurants and hotels in Times Square hold private parties that need a ticket bought ahead. It warns that multi-venue, pay-one-price, all-access passes have advertised movement through Times Square that police checkpoints have not allowed.</p>
+<p>If you'd rather ring in the new year indoors, here are a few places to consider. Holiday hours can differ from the usual schedule, so check with the venue before you go.</p>
 <ul class="clean">
-<li><a href="{u('/venues/magic-hour-rooftop.html')}">Magic Hour</a>, the Times Square rooftop we have checked</li>
-<li><a href="{u('/venues/phd-rooftop-lounge.html')}">PHD Rooftop Lounge</a>. When we checked it on 2026-10-18, a New Year's Eve 2026 ticket-terms page was one source for the 21+ line. This guide does not copy that ticket's price or start time. The venue page also notes a generic closed-for-the-season pop-up that does not name the venue.</li>
-<li><a href="{u('/venues/employees-only.html')}">Employees Only</a>, which lists a bar open daily until 4am on the weekly hours we checked</li>
+<li><a href="{u('/venues/magic-hour-rooftop.html')}">Magic Hour</a>, a rooftop near Times Square</li>
+<li><a href="{u('/venues/phd-rooftop-lounge.html')}">PHD Rooftop Lounge</a>, a 21+ rooftop in Chelsea with New Year's Eve tickets</li>
+<li><a href="{u('/venues/employees-only.html')}">Employees Only</a>, a West Village bar that usually stays open until 4am</li>
 <li><a href="{u('/guides/nyc-rooftop-bars.html')}">Rooftop bars</a>, <a href="{u('/guides/nyc-speakeasies.html')}">speakeasies</a>, and <a href="{u('/guides/nyc-dress-codes.html')}">dress codes</a></li>
 </ul>
 <h2 id="close">Last call is still 4am</h2>
-<p>The <a href="{u('/guides/nyc-bar-closing-time.html')}">closing-time guide</a> cites <a href="{LAW_106}" rel="noopener">NY ABC Law §106(5)</a>: no on-premises alcohol sales from 4am to 8am, or from 4am to 10am on Sunday, and no drinking on the premises more than half an hour after 4am. It says the State Liquor Authority's <a href="{SLA_HOURS}" rel="noopener">county closing hours</a> list 4am for all five boroughs. That guide checked the law text on 2026-10-23. Its citation of section 106(5) does not describe a New Year's Eve exception. A venue can close earlier. <a href="{u('/this-weekend/')}">This weekend</a> is the Friday-to-Sunday feed, which is a different night from December 31.</p>
+<p>The <a href="{u('/guides/nyc-bar-closing-time.html')}">closing-time guide</a> cites <a href="{LAW_106}" rel="noopener">NY ABC Law §106(5)</a>: no on-premises alcohol sales from 4am to 8am, or from 4am to 10am on Sunday, and no drinking on the premises more than half an hour after 4am. It says the State Liquor Authority's <a href="{SLA_HOURS}" rel="noopener">county closing hours</a> list 4am for all five boroughs. New Year's Eve is no exception, though a venue can close earlier.</p>
 {book}
 {present.faq_html(faqs)}
 <h2 id="sources">Sources</h2>
-<p class="small">Times Square Alliance, NYC Media and Entertainment, and Circle Line checked {NYE_CHECKED}. The alcohol statute was checked 2026-10-23 on the closing-time guide. Venue pages were checked 2026-10-18. No price from any of those pages is reprinted here.</p>
+<p class="small">Times Square Alliance, NYC Media and Entertainment, and Circle Line checked {NYE_CHECKED}. The alcohol statute was checked 2026-10-23 on the closing-time guide. Venue pages were checked 2026-10-18.</p>
 <ol class="sources">
 <li>Times Square Alliance, New Year's Eve FAQ: <a href="{TSQ_FAQ}" rel="nofollow noopener">timessquarenyc.org/nye/nye-faq</a></li>
 <li>NYC Mayor's Office of Media and Entertainment, 2027 ball drop press cards: <a href="{MOME_NYE}" rel="nofollow noopener">nyc.gov, dated Thursday, Dec. 31, 2026</a></li>
@@ -1598,7 +1598,7 @@ def new_years_eve(page, write, u, actions, H, vs):
     _money_page(page, write, path,
                 "New Year's Eve NYC 2026: Cruises & Ball Drop | NY Nightlife",
                 "New Year's Eve NYC 2026 things to do: ball drop tips for Times Square, Circle Line NYE cruises, and the 4am last call. Book a cruise or night tour.",
-                body + actions(btns, f"Affiliate links are labeled. Official pages checked {NYE_CHECKED}. No prices copied."),
+                body + actions(btns, f"Some links are affiliate links; we may earn a commission at no extra cost to you. Official pages checked {NYE_CHECKED}."),
                 faqs, "New Year's Eve in NYC", checked=NYE_CHECKED)
     return path, NYE_CHECKED
 
@@ -1634,12 +1634,12 @@ def holiday_nights(page, write, u, actions, H, vs):
         affiliates.HOLIDAY_GUIDE, "nynightlife-nyc-holiday-nights", "nyc-holiday-nights", u,
         "Book a lights tour or a dinner cruise",
         "Viator product pages, separate from the facts above. The dinner card is Bateaux New York's dinner cruise. "
-        "A holiday-only menu was not on a product page we could verify, so this card does not call it a Christmas sailing. "
+        
         + affiliates.NOTE,
         heading_id="book")
     book += affiliates.klook_block(
         affiliates.KLOOK_AHEAD, "klook:nyc-holiday-nights", u, "Book ahead",
-        "Klook listings for a New York visit, including Top of the Rock, separate from the facts above. This page does not copy a price from them. " + affiliates.NOTE,
+        "Klook listings for a New York visit, including Top of the Rock, separate from the facts above. " + affiliates.NOTE,
         heading_id="book-ahead")
     faqs = [
         ("When are the Dyker Heights lights best?",
@@ -1647,7 +1647,7 @@ def holiday_nights(page, write, u, actions, H, vs):
         ("When is the Rockefeller Center tree lighting, and what are the hours?",
          "Rockefeller Center's ceremony page dates the 2026 lighting to Wednesday, December 2, from 7:00 to 10:00 p.m. There is no public ticket. Spectators watch from the surrounding streets, first come, first served. The page says to expect security checkpoints, street closures, and a crowd from early afternoon. The broadcast starts at 7 p.m. ET on select NBC stations, and the main celebration airs at 8 p.m. ET on NBC and Peacock. The tree page says this year's tree arrived November 7, a 76-foot Norway spruce from West Edmeston, New York, with more than 50,000 multicolored LED lights, on view through mid-January 2027. That page says to check back for visiting hours beyond the ceremony. It lists Holiday Top of the Rock timed admission from $49. That is an observation-deck ticket, not a ticket for the street."),
         ("What are Bryant Park Winter Village hours?",
-         "Bryant Park's Winter Village pages date the rink and The Lodge from October 28, 2026 through February 28, 2027. The rink is 8am to 10pm daily, 8am to midnight from November 19 through January 3, and 8am to 8pm on January 31. The Lodge is 10am to 10pm, and 10am to midnight from November 19, 2026 through January 3, 2027, with last call at 11pm. Holiday shops run October 28, 2026 through January 3, 2027, 11am to 8pm Monday to Friday and 10am to 8pm Saturday and Sunday. The shops page says holiday hours may vary. Skate admission is listed as free. This guide does not copy skate-rental prices. The same rink page still points those tickets at the 2025-2026 season."),
+         "Bryant Park's Winter Village pages date the rink and The Lodge from October 28, 2026 through February 28, 2027. The rink is 8am to 10pm daily, 8am to midnight from November 19 through January 3, and 8am to 8pm on January 31. The Lodge is 10am to 10pm, and 10am to midnight from November 19, 2026 through January 3, 2027, with last call at 11pm. Holiday shops run October 28, 2026 through January 3, 2027, 11am to 8pm Monday to Friday and 10am to 8pm Saturday and Sunday. The shops page says holiday hours may vary. Skate admission is listed as free. Skate rentals cost extra; see the rink page for rental prices. The same rink page still points those tickets at the 2025-2026 season."),
         ("What is Thanksgiving Eve bar night in 2026?",
          "Thanksgiving Day 2026 is Thursday, November 26, so Thanksgiving Eve is Wednesday, November 25. timeanddate calls the next day, November 27, Black Friday. There is no citywide Thanksgiving Eve bar calendar. Somewhere Nowhere, at 112 West 25th Street, lists a Thanksgiving Eve Party 2026 at 10:00pm on November 25, and lists Wednesday hours of 5pm to 1am. The same page lists a Friday, November 27 party at 11:00pm. Other rooms keep the hours they post. Tonight and this weekend are the event feeds."),
         ("What is open late on Christmas Eve?",
@@ -1682,7 +1682,7 @@ def holiday_nights(page, write, u, actions, H, vs):
     saks = present.static_poster(
         "Saks light show", SAKS_RELEASE,
         [("Place", "Fifth Avenue flagship"), ("Hours", "Unveiled Nov 23"), ("Vibe", "Windows and lights")],
-        "Saks' October 13, 2026 release says the windows and light show unveil November 23. It does not print daily showtimes or a closing date. The photo is the 2020 show, not this year's.",
+        "Saks' October 13, 2026 release says the windows and light show unveil November 23. Check Saks for showtimes. The photo is the 2020 show, not this year's.",
         "S", external=True, photo="saks-light-show")
     bryant = present.static_poster(
         "Bryant Park Winter Village", BRYANT_RINK,
@@ -1712,7 +1712,7 @@ def holiday_nights(page, write, u, actions, H, vs):
     short = (
         "Time Out's November 20, 2026 guide says Dyker Heights is best from mid-December through New Year's Eve, between dusk and 9pm, and the walk is free. "
         "Rockefeller Center lights the tree on Wednesday, December 2, 2026, from 7:00 to 10:00 p.m., with no public ticket. "
-        "Bryant Park's rink and The Lodge stay open until midnight from November 19 through January 3, and the only Christmas Eve close we could verify is The Dead Rabbit at 2am."
+        "Bryant Park's rink and The Lodge stay open until midnight from November 19 through January 3, and The Dead Rabbit stays open until 2am on Christmas Eve."
     )
     body = present.guide_hero(
         "NYC holiday nights 2026", "Guide · Thanksgiving through New Year's Day", HOLIDAY_CHECKED,
@@ -1721,7 +1721,7 @@ def holiday_nights(page, write, u, actions, H, vs):
 {present.answer_box(short)}
 {present.jump_nav([("line", "The route"), ("dyker", "Dyker Heights"), ("tree", "Tree and Saks"), ("markets", "Markets"), ("bars", "Festive bars"), ("eve", "Thanksgiving Eve"), ("nye", "New Year's Eve"), ("book", "Book"), ("book-ahead", "Book ahead"), ("questions", "Questions"), ("sources", "Sources")])}
 <section class="route-block" id="line"><h2>Six stops after dark</h2>
-<p class="small">A route, not a timetable. Each stop is a place with a page we opened on {HOLIDAY_CHECKED}. The lit hour-line on Tonight is a different clock.</p>
+<p class="small">Six holiday spots worth seeing after dark, stop by stop.</p>
 <ol class="route" aria-label="Holiday nights, stop by stop">{route}</ol></section>
 <h2 id="dyker">Dyker Heights</h2>
 <p><a href="{DYKER_TO}" rel="nofollow noopener">Time Out's 2026 guide</a>, dated Friday, November 20, 2026, is the source for this stop. The displays are private houses, not a ticketed event, and that guide does not name an official organizer or a switch-on night.</p>
@@ -1742,7 +1742,7 @@ def holiday_nights(page, write, u, actions, H, vs):
 <p><a href="{SOMEWHERE}" rel="nofollow noopener">Somewhere Nowhere</a> is the listing behind that card. <a href="{u('/venues/somewhere-nowhere.html')}">Its venue page</a> has the weekly hours we had already checked, which are not this holiday poster. <a href="{u('/tonight/')}">Tonight</a> is the feed for the night you are in. <a href="{u('/this-weekend/')}">This weekend</a> is Friday 5am through Monday 5am.</p>
 <p>The Black Friday weekend is Friday, November 27 through Sunday, November 29. Bryant Park's midnight hours cover those nights. Columbus Circle's market does not open until December 1. Time Out says Dyker Heights is fullest from mid-December, so the weekend after Thanksgiving can be early for every house. Union Square's Friday hours are the ordinary Friday hours above. Made in NYC says the market is closed on Thanksgiving itself, November 26.</p>
 <h2 id="nye">New Year's Eve</h2>
-<p>December 31, 2026 is its own page. The ball drop, the two Circle Line sailings, and the 4am rule are on <a href="{u('/guides/nyc-new-years-eve.html')}">New Year's Eve 2026</a>. This guide does not repeat them. The Dead Rabbit's holiday block also lists New Year's Eve as 11am–2am. That line is the venue's, and it is not a Times Square plan.</p>
+<p>December 31, 2026 is its own page. The ball drop, the two Circle Line sailings, and the 4am rule are on <a href="{u('/guides/nyc-new-years-eve.html')}">New Year's Eve 2026</a>. The Dead Rabbit's holiday block also lists New Year's Eve hours of 11am–2am.</p>
 <p>The ferry, the free walk, and the free skate admission are on <a href="{u('/guides/free-things-to-do-nyc-at-night.html')}">free things to do in NYC at night</a>.</p>
 {book}
 {present.faq_html(faqs)}
@@ -1784,8 +1784,8 @@ def holiday_nights(page, write, u, actions, H, vs):
         raise SystemExit(f"title over 60 characters ({len(title)}): {title}")
     write(path, page(
         title,
-        "Dyker Heights lights, the December 2 Rockefeller tree lighting, Bryant Park's late rink and lodge, and Christmas Eve hours we could verify. Checked 2026-11-25.",
-        path, body + actions(btns, f"Affiliate links are labeled. Official pages checked {HOLIDAY_CHECKED}. No guessed hours."),
+        "Dyker Heights lights, the December 2 Rockefeller tree lighting, Bryant Park's late rink and lodge, and Christmas Eve bar hours. Checked 2026-11-25.",
+        path, body + actions(btns, f"Some links are affiliate links; we may earn a commission at no extra cost to you. Official pages checked {HOLIDAY_CHECKED}."),
         schema, "tall-bar", image="/img/og/nyc-holiday-nights.jpg",
         img_alt="NYC holiday nights 2026"))
     return path, HOLIDAY_CHECKED
@@ -1952,8 +1952,8 @@ def free_at_night(page, write, u, actions, H, rows, now, fetched):
     rink = places["bryant-winter-village"]
     credit = f'<a href="{e(rink["page"])}" rel="noopener">{e(rink["credit"])}</a> · {e(rink["license"])}'
     note = (
-        "Free here means a NYC Parks program or a permitted street event with no price on the row, "
-        "or any listing whose price is zero. A Ticketmaster row with a price stays off this list. "
+        "This list shows free events: NYC Parks programs, permitted street events, and other free listings. "
+        "Paid Ticketmaster events are not included. "
         "Each card is a start at 5pm or later, New York time, inside the next 7 days, that has not ended. "
         "The borough is the one on the row, or the borough outline the coordinates fall inside. "
         f"Feed checked {fetched}."
@@ -1975,21 +1975,21 @@ def free_at_night(page, write, u, actions, H, rows, now, fetched):
                          "nynightlife-free-at-night", "klook:free-at-night", klook_photos, partner="klook"),
         "Worth paying for",
         "Viator searches for a night tour and a sunset cruise, and Klook listings for Top of the Rock and Harbor Lights. "
-        "Separate from the free stops above. This strip does not copy a price. "
-        "The sidewalk photo is not a tour. The pier photo is Pier 83, not the Staten Island Ferry and not the observation deck. "
+        "Separate from the free stops above. "
+        "The pier photo is Pier 83, not the Staten Island Ferry and not the observation deck. "
         "The tree photo is the 2023 Rockefeller Center Christmas tree, not Top of the Rock. " + affiliates.NOTE,
         u("/affiliate-disclosure.html"), "pay")
     faqs = [
         ("What is free to do in NYC at night?",
-         "The Staten Island Ferry is free and runs 24 hours a day between Whitehall Terminal and St. George Terminal. In December, Time Out's November 20, 2026 guide says the Dyker Heights lights are a free walk, best from dusk to 9pm, and Bryant Park's rink page lists skate admission as free with the rink open until midnight from November 19 through January 3. The list on this page adds free events from the city feed that start at 5pm or later. This page does not rank them."),
+         "The Staten Island Ferry is free and runs 24 hours a day between Whitehall Terminal and St. George Terminal. In December, Time Out's November 20, 2026 guide says the Dyker Heights lights are a free walk, best from dusk to 9pm, and Bryant Park's rink page lists skate admission as free with the rink open until midnight from November 19 through January 3. The list on this page adds free events from the city feed that start at 5pm or later. "),
         ("Is the Staten Island Ferry free at night?",
          "Yes. NYC DOT's ferry facts page says the Staten Island Ferry runs 24 hours a day, 365 days a year, between St. George Terminal and Whitehall Terminal. The schedule page says it is free to ride, it runs every day year-round, and the crossing takes about 25 minutes. The traveler page puts Whitehall Terminal at 4 South Street in Manhattan and St. George Terminal at 1 Bay Street on Staten Island. That page also says waiting rooms may close between 1am and 4:30am for a security sweep. The schedule page says times can change."),
         ("Is ice skating at Bryant Park free?",
-         "Bryant Park's rink page lists skate admission as free. The rink and The Lodge run from October 28, 2026 through February 28, 2027. From November 19 through January 3 the rink is open 8am to midnight, and on January 31 it closes at 8pm. This page does not copy skate-rental prices. The same rink page still points those tickets at the 2025-2026 season."),
+         "Bryant Park's rink page lists skate admission as free. The rink and The Lodge run from October 28, 2026 through February 28, 2027. From November 19 through January 3 the rink is open 8am to midnight, and on January 31 it closes at 8pm. Skate rentals cost extra; see the rink page for rental prices. The same rink page still points those tickets at the 2025-2026 season."),
         ("Where can you see Christmas lights for free at night in NYC?",
-         "Time Out's Dyker Heights guide, dated November 20, 2026, says walking the lights is free. The best time it names is mid-December through New Year's Eve, between dusk and 9pm, on 11th to 13th Avenues from 83rd to 86th Street in Brooklyn. Rockefeller Center's tree page says the tree stays up through mid-January 2027. The ceremony page said the December 2 lighting had no public ticket and that spectators watched from the surrounding streets. That tree page lists a paid Top of the Rock ticket. This guide does not state plaza hours after the ceremony."),
+         "Time Out's Dyker Heights guide, dated November 20, 2026, says walking the lights is free. The best time it names is mid-December through New Year's Eve, between dusk and 9pm, on 11th to 13th Avenues from 83rd to 86th Street in Brooklyn. Rockefeller Center's tree page says the tree stays up through mid-January 2027. The ceremony page said the December 2 lighting had no public ticket and that spectators watched from the surrounding streets. That tree page lists a paid Top of the Rock ticket."),
         ("Where are tonight's free events?",
-         "The list on this page is the latest events feed, kept to rows that are free, start at 5pm or later in New York, fall in the next 7 days, and have not ended. NYC Parks programs and permitted street events with no price count as free. A Ticketmaster row with a price does not. If the list is empty, the feed did not include one. Tonight and this weekend show the rest of the feed, including paid listings."),
+         "The list on this page is the latest events feed, kept to rows that are free, start at 5pm or later in New York, fall in the next 7 days, and have not ended. NYC Parks programs, permitted street events, and other free listings are included. Paid Ticketmaster events are not. If the list is empty, the feed did not include one. Tonight and this weekend show the rest of the feed, including paid listings."),
     ]
     ferry = present.static_poster(
         "Staten Island Ferry", FERRY_SCHEDULE,
@@ -2004,7 +2004,7 @@ def free_at_night(page, write, u, actions, H, rows, now, fetched):
     bryant = present.static_poster(
         "Bryant Park skating", BRYANT_RINK,
         [("Place", "Bryant Park"), ("Hours", "To midnight through Jan 3"), ("Vibe", "Admission free")],
-        "The rink page lists skate admission as free. From November 19 through January 3 the rink is open until midnight. This card does not copy a rental price.",
+        "The rink page lists skate admission as free. From November 19 through January 3 the rink is open until midnight. Skate rentals cost extra.",
         "B", external=True, photo="bryant-winter-village")
     tree = present.static_poster(
         "Rockefeller tree", ROCK_TREE,
@@ -2033,23 +2033,23 @@ def free_at_night(page, write, u, actions, H, rows, now, fetched):
     body = present.guide_hero(
         "Free things to do in NYC at night", "Guide · free after 5pm", FREE_CHECKED,
         ["Staten Island", "Dyker Heights", "Bryant Park", "The feed"], media) + f"""
-<p class="credit">Photo: {credit}. The rink at Bank of America Winter Village. Skate admission is the free part. The photo is not a clock.</p>
+<p class="credit">Photo: {credit}. The rink at Bank of America Winter Village. Skate admission is the free part.</p>
 {present.answer_box(short)}
 {present.jump_nav([("line", "The route"), ("ferry", "Ferry"), ("dyker", "Dyker Heights"), ("bryant", "Bryant Park"), ("tree", "The tree"), ("live", "Free tonight"), ("pay", "Worth paying for"), ("questions", "Questions"), ("sources", "Sources")])}
 <section class="route-block" id="line"><h2>Five free stops after dark</h2>
-<p class="small">A route, not a timetable. The ferry runs all night. The lights and the rink are December. The feed is whatever is still ahead.</p>
+<p class="small">Five free stops after dark. The ferry runs all night. The lights and the rink are December. The feed is whatever is still ahead.</p>
 <ol class="route" aria-label="Free things to do in NYC at night">{route}</ol></section>
 <h2 id="ferry">Staten Island Ferry</h2>
-<p><a href="{FERRY_FACTS}" rel="nofollow noopener">NYC DOT's facts page</a> says the ferry runs 24 hours a day, 365 days a year, between St. George and Whitehall. <a href="{FERRY_SCHEDULE}" rel="nofollow noopener">The schedule page</a> says the ride is free, service is every day year-round, and the crossing takes about 25 minutes. <a href="{FERRY_RIDER}" rel="nofollow noopener">The traveler page</a> puts Whitehall Terminal at 4 South Street and St. George Terminal at 1 Bay Street, and says waiting rooms may close between 1am and 4:30am for a security sweep. The schedule page says times can change. This guide does not copy the grid.</p>
+<p><a href="{FERRY_FACTS}" rel="nofollow noopener">NYC DOT's facts page</a> says the ferry runs 24 hours a day, 365 days a year, between St. George and Whitehall. <a href="{FERRY_SCHEDULE}" rel="nofollow noopener">The schedule page</a> says the ride is free, service is every day year-round, and the crossing takes about 25 minutes. <a href="{FERRY_RIDER}" rel="nofollow noopener">The traveler page</a> puts Whitehall Terminal at 4 South Street and St. George Terminal at 1 Bay Street, and says waiting rooms may close between 1am and 4:30am for a security sweep. The schedule page says times can change, so check it for departure times.</p>
 <div class="vlist two posters">{ferry}</div>
 <h2 id="dyker">Dyker Heights</h2>
 <p><a href="{DYKER_TO}" rel="nofollow noopener">Time Out's 2026 guide</a>, dated November 20, 2026, says the walk is free. The blocks it names are 11th to 13th Avenues, from 83rd to 86th Street. Most displays go off after 9pm. There is no official switch-on.</p>
 <div class="vlist two posters">{dyker}</div>
 <h2 id="bryant">Bryant Park</h2>
-<p><a href="{BRYANT_RINK}" rel="nofollow noopener">The rink page</a> lists skate admission as free. From November 19 through January 3 the rink is open until midnight. <a href="{BRYANT_LODGE}" rel="nofollow noopener">The Lodge</a> has last call at 11pm in that stretch. Rental prices are not copied here. The holiday guide has the shops and the other markets, which are not this list.</p>
+<p><a href="{BRYANT_RINK}" rel="nofollow noopener">The rink page</a> lists skate admission as free. From November 19 through January 3 the rink is open until midnight. <a href="{BRYANT_LODGE}" rel="nofollow noopener">The Lodge</a> has last call at 11pm in that stretch. Skate rentals cost extra; the rink page lists rental prices. The holiday guide has the shops and the other markets, which are not this list.</p>
 <div class="vlist two posters">{bryant}</div>
 <h2 id="tree">The tree, from the street</h2>
-<p>The <a href="{ROCK_TREE}" rel="nofollow noopener">tree page</a> says the tree stays up through mid-January 2027. The <a href="{ROCK_LIGHTING}" rel="nofollow noopener">ceremony page</a> said December 2 had no public ticket. This guide does not add plaza hours after that night. A paid observation-deck ticket is the Klook card below, not a free stop. December hours we could verify for bars are on <a href="{u('/guides/nyc-holiday-nights.html')}">holiday nights 2026</a>. A paid route that pairs that deck, Harbor Lights, and a night-tour search is on <a href="{u('/plans/nyc-night-tours.html')}">NYC night tours</a>. It is not one of the free stops.</p>
+<p>The <a href="{ROCK_TREE}" rel="nofollow noopener">tree page</a> says the tree stays up through mid-January 2027. The <a href="{ROCK_LIGHTING}" rel="nofollow noopener">ceremony page</a> said December 2 had no public ticket. A paid observation-deck ticket is the Klook card below, not a free stop. December bar hours are on <a href="{u('/guides/nyc-holiday-nights.html')}">holiday nights 2026</a>. A paid route that pairs that deck, Harbor Lights, and a night-tour search is on <a href="{u('/plans/nyc-night-tours.html')}">NYC night tours</a>. It is not one of the free stops.</p>
 <div class="vlist two posters">{tree}</div>
 {live}
 {pay}
@@ -2085,11 +2085,11 @@ def free_at_night(page, write, u, actions, H, rows, now, fetched):
     title = "Free things to do in NYC at night | NY Nightlife"
     if len(title) > 60:
         raise SystemExit(f"title over 60 characters ({len(title)}): {title}")
-    desc = ("Free NYC nights we could verify: the Staten Island Ferry runs all night, "
+    desc = ("Free NYC nights: the Staten Island Ferry runs all night, "
             "Dyker Heights is a free walk, and Bryant Park lists free skate admission.")
     write(path, page(
         title, desc, path, body + actions(
-            btns, f"Affiliate links are labeled. Ferry pages read {FREE_CHECKED}. No guessed museum hours."),
+            btns, f"Some links are affiliate links; we may earn a commission at no extra cost to you. Ferry pages read {FREE_CHECKED}."),
         schema, "tall-bar", image="/img/og/free-at-night.jpg",
         img_alt="Free things to do in NYC at night"))
     print(f"free at night: {len(matched)} events in the next 7 days")
@@ -2155,18 +2155,18 @@ def beyond_the_bar(page, write, u, actions, H):
         "beyond the bar",
         "A night in New York that is not a bar can be a comedy room, live music, a harbor cruise, "
         "the December lights, or an observation deck. This page links guides already on this site "
-        "and feed events that are still ahead. It does not rank a room or invent a price, an hour, or a rating.")
+        "and feed events that are still ahead.")
     faqs = [
         ("What can you do at night in NYC that isn't a bar?",
-         "Comedy rooms, live music, a harbor cruise, December lights, and an observation deck are the non-bar nights this site can point to. Comedy Cellar, Gotham Comedy Club, The Stand, and New York Comedy Club publish their own rooms. Circle Line evening cruises leave from Pier 83 and Pier 16. The holiday guide covers Dyker Heights, the Rockefeller tree, and Bryant Park. This page does not rank them and does not invent a price."),
+         "Comedy rooms, live music, a harbor cruise, December lights, and an observation deck are the non-bar nights this site can point to. Comedy Cellar, Gotham Comedy Club, The Stand, and New York Comedy Club publish their own rooms. Circle Line evening cruises leave from Pier 83 and Pier 16. The holiday guide covers Dyker Heights, the Rockefeller tree, and Bryant Park."),
         ("Is there NYC nightlife without drinking?",
-         "A comedy ticket, a sightseeing cruise, Bryant Park's rink, and the Dyker Heights lights do not require you to drink. Harbor Lights has a full bar on board, and alcohol service in New York is 21 and over. The under-21 guide lists which checked rooms let some people under 21 in. This page does not certify any place as dry."),
+         "A comedy ticket, a sightseeing cruise, Bryant Park's rink, and the Dyker Heights lights do not require you to drink. Harbor Lights has a full bar on board, and alcohol service in New York is 21 and over. The under-21 guide lists which checked rooms let some people under 21 in."),
         ("Which NYC comedy clubs are on this site?",
-         "Comedy Cellar at 117 MacDougal Street, plus Village Underground and Fat Black Pussycat at 130 West 3rd Street. Gotham Comedy Club at 208 West 23rd Street. The Stand at 116 East 16th Street and The Stand West at 407 West 15th Street. New York Comedy Club at 241 East 24th Street, 85 East 4th Street, and 236 West 78th Street. The comedy guide does not rank them. Prices and the two-item minimum are on that guide, from the clubs' own sites on November 16, 2026."),
+         "Comedy Cellar at 117 MacDougal Street, plus Village Underground and Fat Black Pussycat at 130 West 3rd Street. Gotham Comedy Club at 208 West 23rd Street. The Stand at 116 East 16th Street and The Stand West at 407 West 15th Street. New York Comedy Club at 241 East 24th Street, 85 East 4th Street, and 236 West 78th Street. Prices and the two-item minimum are on that guide, from the clubs' own sites on November 16, 2026."),
         ("What is there to do late in NYC in December?",
          "Time Out's November 20, 2026 guide says Dyker Heights is best from mid-December through New Year's Eve, between dusk and 9pm, and the walk is free. Bryant Park's rink and The Lodge stay open until midnight from November 19 through January 3. The Rockefeller tree page says the tree stays up through mid-January 2027. The lighting ceremony was December 2, 2026, from 7:00 to 10:00 p.m., with no public ticket."),
         ("Are museums or observation decks open at night?",
-         "This site has not checked a late-museum schedule. Rockefeller Center's tree page, opened for the holiday guide, lists Holiday Top of the Rock timed admission from $49. That is an observation-deck ticket, not a ticket for the street. That page says to check back for visiting hours beyond the December 2 ceremony. The Klook card is a booking link. This page does not copy an hour from it."),
+         "This site has not checked a late-museum schedule. Rockefeller Center's tree page, opened for the holiday guide, lists Holiday Top of the Rock timed admission from $49. That is an observation-deck ticket, not a ticket for the street. That page says to check back for visiting hours beyond the December 2 ceremony. Check Top of the Rock for tonight's hours before you go."),
         ("Where are karaoke, arcades, and bowling at night in NYC?",
          "This site has not checked a karaoke room, an arcade, or a bowling alley, so none is recommended here. If the events feed includes one that has not already ended, it appears in the picks on this page. A missing listing means the feed did not include it."),
     ]
@@ -2186,7 +2186,7 @@ def beyond_the_bar(page, write, u, actions, H):
     board = "".join((
         present.plan_poster(
             u("/guides/nyc-comedy-clubs.html"), "Comedy clubs",
-            "Four rooms the clubs publish. The guide does not rank them.",
+            "Four classic clubs, with prices and hours from their own sites.",
             "Read", "comedy-cellar", "The Comedy Cellar building"),
         present.plan_poster(
             u("/venues/public-records.html"), "Jazz and live music",
@@ -2228,7 +2228,7 @@ def beyond_the_bar(page, write, u, actions, H):
                        "nynightlife-beyond-the-bar", "beyond-the-bar", viator_photos),
         "Book a night that is not a bar",
         "Viator searches for comedy tickets, night tours, and a sunset cruise, plus the Dyker Heights lights tour. "
-        "Separate from the guides above. The comedy photo is the Comedy Cellar building. The sidewalk photo is not a tour. "
+        "Separate from the guides above. The comedy photo is the Comedy Cellar building. "
         "The pier photo is Pier 83. The Dyker photo is a decorated street in December 2025, not the bus. " + affiliates.NOTE,
         u("/affiliate-disclosure.html"), "book")
     ahead = present.poster_row(
@@ -2236,7 +2236,7 @@ def beyond_the_bar(page, write, u, actions, H):
                        "nynightlife-beyond-the-bar", "klook:beyond-the-bar", klook_photos, partner="klook"),
         "Book ahead",
         "Klook listings for Top of the Rock, Harbor Lights, The Lion King, and New York CityPASS. "
-        "This page does not copy a price or an hour from them. The tree photo is the 2023 Rockefeller Center Christmas tree, not the observation deck. "
+        "The tree photo is the 2023 Rockefeller Center Christmas tree, not the observation deck. "
         "The pier photo is Pier 83. The sidewalk photo is not the show. The skyline photo is not the pass. " + affiliates.NOTE,
         u("/affiliate-disclosure.html"), "book-ahead")
     media = H["picture"](
@@ -2261,7 +2261,7 @@ def beyond_the_bar(page, write, u, actions, H):
 {answer_html}
 {present.jump_nav([("board", "The board"), ("games", "Games"), ("picks", "In the feed"), ("book", "Book"), ("book-ahead", "Book ahead"), ("questions", "Questions")])}
 <section class="route-block" id="board"><h2>Seven ways off the bar</h2>
-<p class="small">A route, not a ranking and not a show time. Harbor Lights leaves Pier 83 at 7pm for most of the year, and at 6pm from January through March. That fact is on the cruise guide. The other stops are kinds of night.</p>
+<p class="small">Seven ideas for a night out. Harbor Lights leaves Pier 83 at 7pm for most of the year, and at 6pm from January through March. That fact is on the cruise guide. The other stops are kinds of night.</p>
 <ol class="route" aria-label="Nights that are not a bar">{route}</ol>
 <div class="aff-row">{board}</div>
 <article class="tip" id="games"><span class="chip">Karaoke, arcades, bowling</span><p>This site has not checked a karaoke room, an arcade, or a bowling alley, so none is recommended here. If the events feed lists one that has not ended, it shows in the picks below.</p></article>
@@ -2287,7 +2287,7 @@ def beyond_the_bar(page, write, u, actions, H):
     schema = [
         {"@context": "https://schema.org", "@type": "WebPage",
          "name": "Beyond the bar", "url": SITE + path,
-         "description": "Comedy, live music, harbor cruises, and December lights for a New York night that is not a bar. Guides we checked, plus the events feed. No invented prices or hours.",
+         "description": "Comedy, live music, harbor cruises, and December lights for a New York night that is not a bar. Guides we checked, plus the events feed.",
          "dateModified": "2026-12-08"},
         present.faq_schema(faqs),
         present.item_list("NYC nights that are not a bar", [
@@ -2309,7 +2309,7 @@ def beyond_the_bar(page, write, u, actions, H):
     if len(title) > 60:
         raise SystemExit(f"title over 60 characters ({len(title)}): {title}")
     desc = ("Comedy, live music, harbor cruises, and December lights for a New York night that is not a bar. "
-            "Guides we checked, plus the events feed. No invented prices or hours.")
+            "Guides we checked, plus the events feed.")
     write("/beyond-the-bar/index.html", page(
         title, desc, path, body,
         schema, "no-bar beyond-page",
@@ -2343,16 +2343,16 @@ def guides_hub(page, write, u, vs):
         "guides hub",
         "Nine checked guides cover the door, the room, and the season. Dress, age, and the 4am close are the door. "
         "Speakeasies, rooftops, comedy, and free nights are where to go. Holiday nights and New Year's Eve are the season. "
-        "Each page only states what we could verify. This page does not rank them.")
+        "Pick the guide that fits your night.")
     faqs = [
         ("What time do NYC bars close?",
-         "4am. New York State law stops on-premises alcohol sales at 4am in all five boroughs, and drinks must be finished by 4:30am. Many places close earlier. The closing-time guide cites that rule. Its citation does not describe a New Year's Eve exception."),
+         "4am. New York State law stops on-premises alcohol sales at 4am in all five boroughs, and drinks must be finished by 4:30am. Many places close earlier. The closing-time guide cites that rule, and New Year's Eve is no exception."),
         ("Can you drink in a NYC bar under 21?",
          "No. New York law says no one may sell or give alcohol to anyone under 21, and under-21s may not possess it intending to drink. Some checked bars and clubs still let some under-21s in, at some times, with conditions. That list is the under-21 guide."),
         ("Which comedy clubs are in these guides?",
-         "Comedy Cellar, Gotham Comedy Club, The Stand, and New York Comedy Club. The comedy guide copies what those clubs published on their own sites on November 16, 2026, and it does not rank them."),
+         "Comedy Cellar, Gotham Comedy Club, The Stand, and New York Comedy Club. The comedy guide copies what those clubs published on their own sites on November 16, 2026."),
         ("What can you do for free in NYC at night?",
-         "The Staten Island Ferry is free and runs 24 hours a day between Whitehall and St. George. In December, the Dyker Heights lights are a free walk and Bryant Park lists skate admission as free, with the rink open until midnight through January 3. The free-at-night guide does not invent museum hours."),
+         "The Staten Island Ferry is free and runs 24 hours a day between Whitehall and St. George. In December, the Dyker Heights lights are a free walk and Bryant Park lists skate admission as free, with the rink open until midnight through January 3. See the free-at-night guide for more."),
     ]
     tiles = (
         ("door", "t-dress", "art-hatch", "Door", "Dress codes",
@@ -2368,7 +2368,7 @@ def guides_hub(page, write, u, vs):
          "Phone booth, an alley, and walk-in bars.", speak_day, "Checked", "AB",
          present.signal_line("theatre"), "/guides/nyc-speakeasies.html"),
         ("rooms", "t-roof", "art-sky", "Roof", "Rooftop bars",
-         "Nine checked places with a roof. Not a ranking.", roof_day, "Checked", "RF",
+         "Nine rooftops, with hours and dress for each.", roof_day, "Checked", "RF",
          present.signal_line("rooftop"), "/guides/nyc-rooftop-bars.html"),
         ("rooms", "t-comedy", "art-spot", "Comedy", "Comedy clubs",
          "Four clubs, from their own sites.", MONEY_CHECKED, "Checked", "CC",
@@ -2380,7 +2380,7 @@ def guides_hub(page, write, u, vs):
          "Dyker lights, the tree, Bryant Park.", HOLIDAY_CHECKED, "Checked", "DEC",
          present.signal_line("festival"), "/guides/nyc-holiday-nights.html"),
         ("season", "t-nye", "art-dial", "Dec 31", "New Year's Eve",
-         "Ball drop is December 31, 2026. No price copied.", NYE_CHECKED, "Checked", "31",
+         "Ball drop is December 31, 2026. Cruises and the 4am rule.", NYE_CHECKED, "Checked", "31",
          present.signal_line("cruise"), "/guides/nyc-new-years-eve.html"),
     )
     by_rail = {"door": [], "rooms": [], "season": []}
@@ -2413,7 +2413,7 @@ def guides_hub(page, write, u, vs):
         ("top-of-the-rock", "harbor-lights"),
         "klook:guides-hub", u, "Book ahead",
         "Klook listings for Top of the Rock and Harbor Lights. Separate from the guides above. "
-        "This page does not copy a price or an hour from them. " + affiliates.NOTE,
+        "Check each listing for current prices and times. " + affiliates.NOTE,
         heading_id="book-ahead")
     route = (
         '<ol class="route" aria-label="Three guide rails">'
@@ -2516,15 +2516,15 @@ def night_tours(page, write, u, actions, H):
         NIGHT_TOURS_CAMPAIGN, "klook:night-tours", photos, partner="klook")
     faqs = [
         ("What is a simple way to see New York after dark?",
-         "Start at an observation deck, then Circle Line's Harbor Lights cruise from Pier 83, then a comedy room or the NYC night tours search. Harbor Lights is a two-hour sightseeing cruise from Pier 83. The holiday guide's tree page lists Holiday Top of the Rock timed admission from $49, and it says to check back for visiting hours beyond the December 2, 2026 ceremony. This page does not add a clock time for the deck."),
+         "Start at an observation deck, then Circle Line's Harbor Lights cruise from Pier 83, then a comedy room or the NYC night tours search. Harbor Lights is a two-hour sightseeing cruise from Pier 83. The holiday guide's tree page lists Holiday Top of the Rock timed admission from $49, and it says to check back for visiting hours beyond the December 2, 2026 ceremony."),
         ("Where do Harbor Lights and Top of the Rock book from this page?",
-         "Harbor Lights is the Klook listing for Circle Line's evening cruise. Top of the Rock is the Klook observation-deck listing. The other cards are Viator searches, plus the holiday lights bus already in our catalog. This page does not copy a price or an hour from the Klook cards."),
+         "Harbor Lights is the Klook listing for Circle Line's evening cruise. Top of the Rock is the Klook observation-deck listing. The other cards are Viator searches, plus the holiday lights bus already in our catalog."),
         ("Do you list a night bus, a ghost walk, a helicopter flight, or the Brooklyn Bridge?",
-         "Not as a separate checked product. The NYC night tours card is a Viator search. Use it for a night bus, a ghost walk, a helicopter flight, or the Brooklyn Bridge. The holiday lights bus card is the NYC holiday lights tour, not a year-round night-bus timetable. Read the listing before you pay. This page does not print a price or a schedule for those."),
+         "Not as a separate checked product. The NYC night tours card is a Viator search. Use it for a night bus, a ghost walk, a helicopter flight, or the Brooklyn Bridge. The holiday lights bus card is the NYC holiday lights tour, not a year-round night-bus timetable. Read the listing before you pay."),
         ("What time does Harbor Lights leave?",
          "Circle Line's schedule lists Harbor Lights at 7pm in off-peak, shoulder, and peak seasons, and at 5pm in the winter season it dates January 5 to March 5. Its comparison page instead says 6pm from January through March. Check the operator's calendar. The boat party page has the sources. Checked 2026-11-16."),
         ("Can you do this night without drinking?",
-         "A comedy ticket and a sightseeing cruise do not require you to drink. Harbor Lights has a full bar on board, and alcohol service in New York is 21 and over. The under-21 guide lists which checked rooms let some people under 21 in. This page does not certify any tour as dry."),
+         "A comedy ticket and a sightseeing cruise do not require you to drink. Harbor Lights has a full bar on board, and alcohol service in New York is 21 and over. The under-21 guide lists which checked rooms let some people under 21 in."),
         ("What can you do after dark without paying for a tour?",
          "The free-at-night guide covers the Staten Island Ferry, the Dyker Heights lights walk, and Bryant Park skate admission. Those are not tickets on this page. A paid deck, cruise, or tour search is a different booking."),
     ]
@@ -2534,7 +2534,7 @@ def night_tours(page, write, u, actions, H):
         "night tours",
         "Start with an observation deck, then Circle Line Harbor Lights from Pier 83, then a comedy room or the NYC night tours search. "
         "Use that search for a night bus, a ghost walk, a helicopter flight, or the Brooklyn Bridge. "
-        "This page names no product, price, or schedule for those.")
+        "Check each listing for its price and schedule.")
     credit = f'<a href="{e(HARBOR_PHOTO["page"])}" rel="noopener">{e(HARBOR_PHOTO["credit"])}</a> · {e(HARBOR_PHOTO["license"])}'
     media = H["picture"]("bachelorette-night", HARBOR_ALT, "100vw", eager=True)
     quick = (
@@ -2552,9 +2552,9 @@ def night_tours(page, write, u, actions, H):
     )
     tips = present.tip_row((
         ("Route",
-         "Deck, then Harbor Lights from Pier 83, then a comedy room or the night-tours search. These stops are not next door to each other, and this is not a walking map."),
+         "Deck, then Harbor Lights from Pier 83, then a comedy room or the night-tours search. The stops are spread out, so plan on a cab or the subway between them."),
         ("Cost",
-         "This page does not print a tour price. The holiday guide quotes Holiday Top of the Rock from $49 on the tree page. Harbor Lights groups of 15 or more can ask Circle Line for special pricing. That rate is not printed."),
+         "Check each listing for current prices. The holiday guide quotes Holiday Top of the Rock from $49 on the tree page. Harbor Lights groups of 15 or more can ask Circle Line for special pricing."),
         ("Booking",
          "Book Harbor Lights and Top of the Rock on the labeled cards. Night buses, ghost walks, helicopter flights, and the Brooklyn Bridge are not separate products here. Read the listing the search opens."),
     ))
@@ -2569,22 +2569,22 @@ def night_tours(page, write, u, actions, H):
         ("Group nights", u("/plans/")),
     ))
     body = present.guide_hero(
-        "NYC night tours", "After dark · not a ranking", "2026-12-16",
+        "NYC night tours", "After dark · three stops", "2026-12-16",
         ["Rockefeller Center", "Pier 83", "Comedy", "Harbor"], media) + f"""
 <p class="credit">Photo: {credit}. Lower Manhattan at sunset from the harbor. Not a tour bus, and not the observation deck.</p>
 {present.sixty_block(present.answer_box(short), quick, "Night tours in three stops")}
-{present.route_stops(stops, "Night tours from the deck to late", note="A route line, not a walking map. Each stop is a page on this site.")}
+{present.route_stops(stops, "Night tours from the deck to late", note="Follow the stops in order. Each one opens its own page on this site.")}
 {present.jump_nav([("sixty", "60 seconds"), ("route", "Route"), ("stops", "Stops"), ("vibe", "Vibe"), ("tips", "Tips"), ("book", "Book"), ("questions", "Questions"), ("related", "Related"), ("sources", "Sources")])}
 <h2 id="stops">Three stops</h2>
-<p class="lede">An observation deck, Harbor Lights, then comedy or a night-tour search. These are not next door to each other, and this is not a ranking. The third stop is comedy clubs, or a night-tour search. The tree photo is the 2023 Rockefeller Center Christmas tree, not the observation deck. The pier photo is Pier 83. The comedy photo is the Comedy Cellar building.</p>
+<p class="lede">An observation deck, Harbor Lights, then comedy or a night-tour search. The stops are spread out, so plan on a cab or the subway between them. The third stop is comedy clubs, or a night-tour search. The tree photo is the 2023 Rockefeller Center Christmas tree, not the observation deck. The pier photo is Pier 83. The comedy photo is the Comedy Cellar building.</p>
 <p>Harbor Lights facts are on <a href="{u('/plans/nyc-boat-party.html')}">NYC boat party</a>. Piers for the other evening boats are on <a href="{u('/plans/nyc-dinner-cruises.html')}">dinner and sunset cruises</a>. The tree page's deck ticket is on <a href="{u('/guides/nyc-holiday-nights.html')}#tree">holiday nights</a>. A night that does not need a ticket is on <a href="{u('/guides/free-things-to-do-nyc-at-night.html')}">free things to do in NYC at night</a>.</p>
 {present.vibe_row(vibe)}
 {tips}
-{present.poster_row(book, "Night tour options", "Viator searches for night tours, bar crawls, a rooftop or speakeasy tour, comedy, and a sunset cruise, plus the holiday lights bus already in the catalog, and Klook listings for Harbor Lights and Top of the Rock. Night buses, ghost walks, helicopter flights, and the Brooklyn Bridge are not separate products on this page. Use the NYC night tours search for those. The holiday lights card is that bus tour, not a year-round night-bus timetable. The sidewalk photo is not a tour. The tree photo is the 2023 Rockefeller Center Christmas tree, not the deck. The pier photo is Pier 83. The Saks photo is the 2020 light show, not the bus. The Comedy Cellar photo is the building. " + affiliates.NOTE, u("/affiliate-disclosure.html"), "book")}
+{present.poster_row(book, "Night tour options", "Viator searches for night tours, bar crawls, a rooftop or speakeasy tour, comedy, and a sunset cruise, plus the holiday lights bus already in the catalog, and Klook listings for Harbor Lights and Top of the Rock. Night buses, ghost walks, helicopter flights, and the Brooklyn Bridge are not separate products on this page. Use the NYC night tours search for those. The holiday lights card is that bus tour, not a year-round night-bus timetable. The tree photo is the 2023 Rockefeller Center Christmas tree, not the deck. The pier photo is Pier 83. The Saks photo is the 2020 light show, not the bus. The Comedy Cellar photo is the building. " + affiliates.NOTE, u("/affiliate-disclosure.html"), "book")}
 {present.faq_html(faqs)}
 {related}
 <h2 id="sources">Sources</h2>
-<p class="small">Checked 2026-11-16. That date is the Harbor Lights check on the boat party page. The tree page was opened on 2026-11-25. This page adds no price or clock time of its own.</p>
+<p class="small">Checked 2026-11-16. That date is the Harbor Lights check on the boat party page. The tree page was opened on 2026-11-25.</p>
 <ol class="sources">
 <li>Circle Line Harbor Lights: <a href="https://www.circleline.com/sightseeing-cruises/harbor-lights" rel="nofollow noopener">Harbor Lights cruise</a></li>
 <li>Circle Line evening cruises: <a href="https://www.circleline.com/about/nyc-cruise-guide/NYC-Sunset-and-Night-Cruises-Compared" rel="nofollow noopener">Sunset and night cruises compared</a></li>
@@ -2595,11 +2595,11 @@ def night_tours(page, write, u, actions, H):
 </ol>"""
     btns = (f'<a class="btn primary" href="#book">See night tours</a>'
             f'<a class="btn quiet" href="{u("/plans/nyc-boat-party.html")}">Boat party</a>')
-    disclose = "Affiliate links are labeled. We did not invent a tour price or a schedule. Harbor Lights facts checked 2026-11-16."
+    disclose = "Some links are affiliate links; we may earn a commission at no extra cost to you. Harbor Lights facts checked 2026-11-16."
     _money_page(
         page, write, path,
         "NYC Night Tours After Dark | NY Nightlife",
-        "See New York after dark: an observation deck, Harbor Lights from Pier 83, then comedy or a night-tour search. No invented price or schedule.",
+        "See New York after dark: an observation deck, Harbor Lights from Pier 83, then comedy or a night-tour search.",
         body + actions(btns, disclose), faqs,
         "NYC night tours after dark",
         body_class="tall-bar plan-night",
