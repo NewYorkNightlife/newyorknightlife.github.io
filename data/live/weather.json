@@ -1,12 +1,12 @@
 {
- "end": "2027-01-01T06:00:00-05:00",
- "fetched": "2027-01-01T03:47:45+00:00",
- "issued": "2026-12-31T23:49:41+00:00",
+ "end": "2027-01-02T06:00:00-05:00",
+ "fetched": "2027-01-01T21:19:20+00:00",
+ "issued": "2027-01-01T19:34:54+00:00",
  "period": "Tonight",
- "rain_pct": 0,
- "short": "Clear",
+ "rain_pct": 55,
+ "short": "Partly Cloudy then Light Snow Likely",
  "source": "National Weather Service (weather.gov)",
- "start": "2026-12-31T19:00:00-05:00",
- "temp_f": 29,
- "wind": "3 mph NW"
+ "start": "2027-01-01T18:00:00-05:00",
+ "temp_f": 35,
+ "wind": "2 to 6 mph NE"
 }
