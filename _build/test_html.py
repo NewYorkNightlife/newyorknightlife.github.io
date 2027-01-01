@@ -322,6 +322,40 @@ def main():
         fail("borough outline missed central Brooklyn")
     home = (ROOT / "index.html").read_text(encoding="utf-8")
     tonight = (ROOT / "tonight" / "index.html").read_text(encoding="utf-8")
+    home_title = "NYC nightlife: dress code, age, cover | NY Nightlife"
+    home_desc = ("Dress code, cover, age policy and hours for checked NYC bars and clubs. "
+                 "Know before you go, with each door fact listed beside the date it was last checked.")
+    tonight_title = "Tonight in NYC: things to do tonight | NY Nightlife"
+    tonight_desc = ("Things to do in NYC tonight: events from NYC Open Data and Ticketmaster, plus "
+                    "which checked bars and clubs are open tonight. Listings refresh daily.")
+    tonight_intro = ("This page shows what's on in New York tonight and later this week, with events "
+                     "from NYC Open Data and Ticketmaster. It also lists which checked bars and clubs "
+                     "are open tonight. The listings refresh daily.")
+    for label, text, title, desc in (
+        ("home", home, home_title, home_desc),
+        ("tonight", tonight, tonight_title, tonight_desc),
+    ):
+        got_title = html.unescape(re.search(r"<title>(.*?)</title>", text).group(1))
+        if got_title != title:
+            fail(f"{label} title {got_title!r}")
+        if label == "home" and "tonight" in got_title.lower():
+            fail("homepage title still targets tonight queries")
+        for attr, pattern in (
+            ("description", r'<meta name="description" content="([^"]*)"'),
+            ("og:title", r'<meta property="og:title" content="([^"]*)"'),
+            ("og:description", r'<meta property="og:description" content="([^"]*)"'),
+            ("twitter:title", r'<meta name="twitter:title" content="([^"]*)"'),
+            ("twitter:description", r'<meta name="twitter:description" content="([^"]*)"'),
+        ):
+            m = re.search(pattern, text)
+            got = html.unescape(m.group(1)) if m else ""
+            want = title if attr.endswith("title") else desc
+            if got != want:
+                fail(f"{label} {attr} {got!r}")
+    if f'<p class="lede">{tonight_intro}</p>' not in tonight:
+        fail("tonight page missing the evergreen intro paragraph")
+    if 'href="/tonight/"' not in home:
+        fail("homepage lost its link to /tonight/")
     if "59f0bf98-cda3-4aaf-9bd2-b750205147c8" not in home or "59f0bf98-cda3-4aaf-9bd2-b750205147c8" not in tonight:
         fail("impact site verification missing")
     if "js/tonight.js" not in home or "data-events=" not in home or "data-night-line" not in home:
