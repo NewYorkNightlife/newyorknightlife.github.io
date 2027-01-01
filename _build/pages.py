@@ -290,8 +290,8 @@ def home(page, write, u, vs, H):
         present.item_list("What's on", [(ev["title"], "/tonight/") for ev in shown]),
     ]
     schema += [s for s in (present.event_schema(ev, home=True) for ev in shown) if s]
-    write("/index.html", page("Tonight in NYC: bars, events, door facts | NY Nightlife",
-                              "What's on in NYC tonight and this week: comedy, music, cruises and late bars, plus dress code, age and cover for checked NYC bars and clubs.",
+    write("/index.html", page("NYC nightlife: dress code, age, cover | NY Nightlife",
+                              "Dress code, cover, age policy and hours for checked NYC bars and clubs. Know before you go, with each door fact listed beside the date it was last checked.",
                               "/", body, schema, "no-bar", image="/img/og/site.jpg",
                               img_alt="Tonight in New York",
                               updated=events.refresh_stamp(fetched_at) or fetched,

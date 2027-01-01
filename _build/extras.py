@@ -151,6 +151,7 @@ def tonight_page(H, vs):
     ]
     schemas += [s for s in (present.event_schema(ev) for ev in (tonight + week)[:24]) if s]
     body = f"""<p class="eyebrow" style="margin-top:8px"><span class="line-mark" aria-hidden="true">N</span>New York City</p><h1>Tonight</h1>
+<p class="lede">This page shows what's on in New York tonight and later this week, with events from NYC Open Data and Ticketmaster. It also lists which checked bars and clubs are open tonight. The listings refresh daily.</p>
 <p class="hero-live" data-night-line>{e(line)}</p>
 {present.answer_box(short, "tonight")}
 {present.route_html()}
@@ -175,8 +176,8 @@ def tonight_page(H, vs):
 {newsletter_block(H)}
 <script defer src="{u('/js/live.js')}?v={H['LIVE_V']}"></script>
 <script defer src="{H['tonight_js']}"></script>"""
-    H["write"]("/tonight/index.html", H["page"]("Tonight in NYC: what's on | NY Nightlife",
-                                                "What's on in NYC tonight and this week, from NYC Open Data and Ticketmaster, plus which checked NYC bars and clubs are open tonight.",
+    H["write"]("/tonight/index.html", H["page"]("Tonight in NYC: things to do tonight | NY Nightlife",
+                                                "Things to do in NYC tonight: events from NYC Open Data and Ticketmaster, plus which checked bars and clubs are open tonight. Listings refresh daily.",
                                                 "/tonight/", body, schemas, "no-bar",
                                                 updated=events.refresh_stamp(fetched_at) or fetched,
                                                 updated_iso=fetched_at or fetched))
